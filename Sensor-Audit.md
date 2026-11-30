@@ -184,14 +184,14 @@ Catalog hiện đặt `normal_kind: state_dependent` cho cả sáu tag mức và
 
 | Tag đề xuất | Tag dòng nguồn | kV / A định mức | cosφ không tải → định mức | Normal gần đúng / dải kW |
 |---|---|---:|---:|---:|
-| `CR-101.main_motor.power_kw` | `CR-101.main_motor.current_a` | 0,69 / 145 | 0,58 → 0,88 | 152,5 / 0–250 |
+| `CR-101.main_motor.power_kw` | `CR-101.main_motor.current_a` | 0,69 / 145 | 0,58 → 0,88 | 145,5 / 0–250 |
 | `RM-201.main_motor.power_kw` | `RM-201.main_motor.current_a` | 3,30 / 320 | 0,62 → 0,88 | 1.418,3 / 0–2.200 |
 | `KL-301.kiln_drive.power_kw` | `KL-301.kiln_drive.current_a` | 0,69 / 240 | 0,60 → 0,88 | 205,6 / 0–400 |
 | `CF-301.fan_drive.power_kw` | `CF-301.fan_drive.current_a` | 3,30 / 350 | 0,58 → 0,92 | 1.561,3 / 0–2.800 |
 | `FN-201.fan_drive.power_kw` | `FN-201.fan_drive.current_a` | 0,69 / 115 | 0,58 → 0,92 | 104,7 / 0–220 |
-| `RC-101.scraper_chain.power_kw` | `RC-101.scraper_chain.current_a` | 0,40 / 75 | 0,55 → 0,86 | 44,4 / 0–60 |
+| `RC-101.scraper_chain.power_kw` | `RC-101.scraper_chain.current_a` | 0,40 / 75 | 0,55 → 0,86 | 35,9 / 0–60 |
 
-CR-101 tính normal từ tag dòng 145 A. Dòng vật lý baseline bước 60 s có trung vị 143,70 A sau 10 phút, gần mốc này. RC-101 dùng normal dòng 74,6 A theo trung vị baseline 74,62 A, tương ứng 44,4 kW, dưới công suất điện 44,7 kW tại định mức. Điểm 85% dòng định mức tương ứng khoảng 35,9 kW. Điện áp, tải và công suất truyền động KL-301 đánh dấu `assumed`. CF-301 giữ H 390 A đã có, cao hơn 385 A là 110% của định mức giả định 350 A. Việc thêm chỉ thị kW giữ hành vi cảnh báo đã duyệt, chờ hiệu chỉnh bằng dữ liệu nhà máy. Quạt cooler CL-301 chờ nguồn dòng theo từng motor.
+CR-101 tính normal từ dòng tham chiếu 140 A, khoảng 97% định mức 145 A. Dòng vật lý baseline bước 60 s có trung vị 143,70 A sau 10 phút. RC-101 dùng dòng normal tham chiếu 63,75 A (85% định mức 75 A), tương ứng 35,9 kW. Trung vị dòng vật lý baseline vẫn khoảng 74,62 A. Điện áp, tải và công suất truyền động KL-301 đánh dấu `assumed`. CF-301 giữ H 390 A đã có, cao hơn 385 A là 110% của định mức giả định 350 A. Việc thêm chỉ thị kW giữ hành vi cảnh báo đã duyệt, chờ hiệu chỉnh bằng dữ liệu nhà máy. Quạt cooler CL-301 chờ nguồn dòng theo từng motor.
 
 | Equipment | A — Giữ | B — Hiệu chỉnh/định vị | C — Nội bộ | D — Bổ sung |
 |---|---|---|---|---|

@@ -1562,7 +1562,9 @@ PC-301 bổ sung áp gauge cửa ra, ΔP buồng và lưu lượng gió ba dư�
 
 ST-101 mặc định bắt đầu ở 48 t trên sức chứa 240 t (20%). Ngưỡng L/LL giữ 15%/8%. Sáu tag mức của ST-101, BN-101, SL-301, SL-302 và hai ô SL-401 có `normal_kind: state_dependent`. Giá trị 20% của ST-101 là mốc khởi động. Các fixture phát hành tiếp tục chạy với tồn đầu 35 t. Kiểm thử hành vi mặc định dùng 48 t.
 
-Ở baseline liên tục, lượng vào thấp hơn lượng ra khoảng 1,1 t/h. Từ 20%, ST-101 chạm L sau khoảng 11 giờ và LL sau khoảng 26 giờ theo ước tính cân bằng. Lượt chạy bước 60 s ghi nhận cảnh báo đầu tiên khoảng 10 giờ 16 phút và 25 giờ 01 phút. Dao động tín hiệu làm thời điểm báo khác thời điểm mức vật lý qua ngưỡng. CSV baseline lịch sử ghi riêng cấu hình 35 t trong 2 giờ.
+Ở baseline liên tục, lượng vào thấp hơn lượng ra khoảng 1,1 t/h. Từ 20%, lượt mô phỏng bước 60 s ghi nhận ST-101 báo L sau khoảng 10 giờ (10 giờ 16 phút) và LL sau khoảng 25 giờ (25 giờ 01 phút). Khoảng cách từ mức đầu 20% đến L 15% là 5 điểm phần trăm, lớn hơn tổng biên nhiễu đầu đo 0,015 và deadband 1 điểm phần trăm. Tính thêm dao động giả lập 0,12 và nửa bước lượng tử hóa 0,05, tổng biên là 1,185 điểm phần trăm. Dao động tín hiệu làm thời điểm báo khác thời điểm mức vật lý qua ngưỡng. CSV baseline lịch sử ghi riêng cấu hình 35 t trong 2 giờ.
+
+RC-101 ở baseline mặc định 2 giờ, bước 60 s và bỏ 10 phút đầu, công bố trung vị 74,71 A và 44,38 kW, với khoảng 72,74–76,60 A và 42,87–45,50 kW. Dòng lớn nhất còn cách ngưỡng H 82,5 A khoảng 5,9 A. Catalog dùng mốc tham chiếu 63,75 A và 35,9 kW (85% dòng định mức 75 A). Mô hình tải hiện tại vẫn chạy gần dòng định mức.
 
 Nếu bắt đầu ở 20%, lấy lượng ra khoảng 100 t/h và giả định lượng vào giảm ngay, thời gian ước tính như sau.
 
@@ -1586,11 +1588,14 @@ Các điểm giao xuyên zone thiếu tag đo đầu nhận được hoãn. Bỏ
 
 ### Công suất truyền động Z01/Z02
 
-CR-101, RM-201, RC-101, FN-201, KL-301 và CF-301 công bố kW ước tính theo `√3 × V_kV × I_A × cosφ(tải)`. Dòng nguồn lấy trước nhiễu đầu đo, kW có RNG theo tag riêng. KL-301 dùng giả định cho truyền động lò. Cảnh báo tiếp tục dùng dòng, gồm H 390 A hiện có của CF-301. [Thông số và cơ sở](Sensor-Audit.md#công-suất-điện-ước-tính-z01z02)
+CR-101, RM-201, RC-101, FN-201, KL-301 và CF-301 công bố kW ước tính theo `√3 × V_kV × I_A × cosφ(tải)`. Dòng nguồn lấy trước nhiễu đầu đo, kW có RNG theo tag riêng. KL-301 dùng giả định cho truyền động lò. Cảnh báo tiếp tục dùng dòng, gồm H 390 A đã duyệt cho CF-301. Mức này cao hơn 5 A so với 110% định mức giả định 350 A (385 A) và được giữ để duy trì hành vi cảnh báo hiện tại trong khi chờ hiệu chỉnh bằng dữ liệu nhà máy. [Thông số và cơ sở](Sensor-Audit.md#công-suất-điện-ước-tính-z01z02)
+
+CF-301 đưa lưu lượng khí về 0 ngay trong bước có trip và tính draft theo bình phương lưu lượng. Solver hiện chưa có hằng số thời gian riêng cho coast-down của quạt hoặc suy giảm áp suất ống. Hằng số 0,25 s của tag draft thuộc lớp công bố. Mốc giảm draft sau một bước 1 s là đặc trưng mô phỏng chưa hiệu chỉnh.
 
 ### Vòng thay đổi solver sau
 
 - Điều khiển cấp liệu hoặc thu hồi theo mức ST-101 và nhu cầu BN-101. Hiện kho thiếu cơ chế điều hòa chênh lệch cấp–rút theo mức.
+- Hiệu chỉnh quan hệ tải–dòng của RC-101 để tải baseline tiến về khoảng 85% định mức. Kiểm tra ảnh hưởng lên thu hồi liệu và các vân tay solver trong vòng thay đổi đó.
 - WFA-F02/WFB-F02 và định lượng thành phần theo từng tuyến.
 - Bảo vệ trip ổ trục CM-401A/B.
 - Buffer và vận chuyển từng bao.
