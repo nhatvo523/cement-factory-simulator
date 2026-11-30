@@ -1,0 +1,10 @@
+.git
+.venv
+runs
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/*.docx
+Silo-Level-Baseline.csv

@@ -55,6 +55,35 @@ py -3 -m unittest discover -s tests -v
 
 Đổi tên kịch bản thành `crusher_stop`, `fan_derate` hoặc `downstream_feed_stop` để sinh dữ liệu tương ứng. Các tệp JSON trong `runs/` có ID plant, ID kịch bản, đơn vị, danh mục tag và chuỗi số đo. Mốc thời gian của frame là cuối bước tính. Sự kiện được áp dụng từ đầu bước.
 
+## Chạy bằng Docker
+
+Chạy các lệnh từ thư mục gốc repo với Docker Engine ở chế độ Linux containers. Lần build đầu có thể cần tải image Python. Explorer và các ca mô phỏng dùng dữ liệu trong image, không cần kết nối Internet khi chạy.
+
+```bash
+docker build -t cement-factory-demo .
+docker run -d --name cement-factory-demo -p 127.0.0.1:8000:8000 --mount source=cement-factory-runs,target=/app/runs cement-factory-demo
+```
+
+Mở [Explorer](http://127.0.0.1:8000/) và dùng `docker ps` để xem trạng thái healthcheck. Container có một cổng HTTP. Nếu cổng 8000 trên máy đã được sử dụng, đổi phần ánh xạ thành `-p 127.0.0.1:8001:8000` và mở [cổng 8001](http://127.0.0.1:8001/).
+
+Để xuất kịch bản baseline vào volume và chép kết quả về thư mục hiện tại trên máy:
+
+```bash
+docker exec cement-factory-demo python -m factory_sim configs/scenarios/baseline.json --output /app/runs/baseline.json
+docker cp cement-factory-demo:/app/runs/baseline.json ./baseline.json
+```
+
+Dừng và gỡ container bằng `docker stop cement-factory-demo` và `docker rm cement-factory-demo`. Volume `cement-factory-runs` giữ kết quả để dùng lại lần sau.
+
+Để chạy 76 test, build đích `test`. Đích này có tests và fixture hồi quy. Image demo chỉ chứa các tệp cần cho vận hành.
+
+```bash
+docker build --target test -t cement-factory-test .
+docker run --rm --network none cement-factory-test
+```
+
+Các fixture V1 so sánh hash chính xác của kết quả số. Trên Linux, sai khác dấu phẩy động rất nhỏ có thể làm lệch hash chuẩn Windows. Xem kết quả `unittest` để phân biệt lỗi so khớp fixture với các bài kiểm tra hành vi.
+
 ## Hiện trạng mô phỏng
 
 - **4 zone, 7 dây chuyền, 33 cụm thiết bị, 68 kịch bản và 448 tag.**
