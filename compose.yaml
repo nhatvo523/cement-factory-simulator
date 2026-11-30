@@ -1,0 +1,25 @@
+name: cement-factory-sim
+
+services:
+  demo:
+    build:
+      context: .
+    image: cement-factory-demo
+    container_name: cement-factory-demo
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-8000}:8000"
+    volumes:
+      - cement-factory-runs:/app/runs
+
+  test:
+    build:
+      context: .
+      target: test
+    image: cement-factory-sim:test
+    network_mode: none
+    profiles: ["test"]
+
+volumes:
+  cement-factory-runs:
+    name: cement-factory-runs
+    external: true

@@ -84,6 +84,38 @@ docker run --rm --network none cement-factory-test
 
 Kiểm thử hồi quy so sánh từng trường với chuỗi tham chiếu V1. Giá trị dấu phẩy động dùng sai số tương đối `1e-9` và tuyệt đối `1e-12`. Sự kiện, cờ, trạng thái, số nguyên và cấu trúc phải khớp chính xác. Khi lệch, test báo tên ca, đường dẫn trường và sai số lớn nhất vượt dung sai.
 
+## Chạy bằng Docker Compose
+
+Từ thư mục gốc repo, tạo hoặc dùng lại volume `cement-factory-runs`, rồi khởi động demo:
+
+```bash
+docker volume create cement-factory-runs
+docker compose up -d --build
+docker compose ps
+docker compose logs -f demo
+```
+
+Khi trạng thái là `healthy`, mở [Explorer](http://localhost:8000/). Nếu còn container `cement-factory-demo` đã tạo bằng `docker run`, cần gỡ container đó trước khi chuyển sang Compose. Volume dùng chung giữ các JSON đã xuất.
+
+Để đổi cổng, đặt `DEMO_PORT` trước lệnh `up`. Ví dụ trên PowerShell:
+
+```powershell
+$env:DEMO_PORT = "8080"
+docker compose up -d
+```
+
+Với Bash, dùng `DEMO_PORT=8080 docker compose up -d`. Sau đó mở [Explorer ở cổng 8080](http://localhost:8080/).
+
+```bash
+docker compose exec demo python -m factory_sim configs/scenarios/baseline.json --output /app/runs/baseline.json
+docker compose cp demo:/app/runs/baseline.json ./baseline.json
+docker compose --profile test build test
+docker compose --profile test run --rm test
+docker compose down
+```
+
+Phiên live nằm trong RAM và mất khi dừng container. `docker compose down` gỡ container, còn các JSON xuất tại `/app/runs` nằm trong volume `cement-factory-runs`. Dùng `docker compose up -d` để mở lại demo.
+
 ## Hiện trạng mô phỏng
 
 - **4 zone, 7 dây chuyền, 33 cụm thiết bị, 68 kịch bản và 448 tag.**
