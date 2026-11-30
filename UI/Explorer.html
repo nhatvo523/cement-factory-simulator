@@ -40,7 +40,7 @@ header{background:#131a21;border-bottom:1px solid var(--line);padding:12px 18px;
 <body class="demo-off">
 <header>
   <div class="brand"><svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 21V10l7 4v-4l7 4V4h4l2 17ZM5 18h2m4 0h2m4 0h2"/></svg><div><h1>Cement Factory V1</h1><p class="subtitle">Industrial Production Explorer</p></div></div>
-  <div class="header-actions"><input id="search" class="search" type="search" aria-label="Tìm kiếm đối tượng" placeholder="Tìm thiết bị, process, model…"><div id="results" class="results" hidden></div><button id="demo" aria-pressed="false">DEMO MODE</button><button id="pause" aria-pressed="false">Tạm dừng hoạt ảnh</button></div>
+  <div class="header-actions"><input id="search" class="search" type="search" aria-label="Tìm kiếm đối tượng" placeholder="Tìm thiết bị, công đoạn, mô hình…"><div id="results" class="results" hidden></div><button id="demo" aria-pressed="false">Chế độ minh họa</button><button id="pause" aria-pressed="false">Tạm dừng hoạt ảnh</button></div>
 </header>
 <div id="startup" class="fallback"><h2>Luồng sản xuất nhà máy</h2><p>Chuẩn bị nguyên liệu → nghiền liệu → SL-301 → nung clinker → SL-302 → Mill A/B → SL-401 → đóng bao / xuất rời.</p><p><a href="../Specification.md">Mở đặc tả kỹ thuật</a></p><noscript>JavaScript cần được bật để tương tác với sơ đồ.</noscript></div>
 <div id="app" class="layout" hidden>
@@ -174,7 +174,7 @@ function buildRegistry() {
     faults.push(id);
     add(id,{type:'Fault',parent:'faults',name,chain:expected.split(/ → |; /),equipment:equipmentIds(name).length?equipmentIds(name):equipmentIds(expected).slice(0,1),models:[]});
   }
-  for (const [id,name] of [['models','Mô hình vật lý'],['faults','Lan truyền lỗi'],['controls','Điều khiển & liên động'],['reference','Đặc tả kỹ thuật']]) {
+  for (const [id,name] of [['models','Mô hình vật lý'],['faults','Lan truyền lỗi'],['controls','Điều khiển và liên động'],['reference','Đặc tả kỹ thuật']]) {
     add(id,{type:'Library',name,parent:factory});
   }
   const childList = (type,parent) => [...record.values()].filter(d => d.type === type && (!parent || d.parent === parent));
@@ -483,7 +483,7 @@ function componentGraph(d) {
     {...nd('@in',36,258,238,111),label:d.input || 'Chưa định nghĩa ở cấp component'},
     nd(d.id,404,258,251,111),
     {...nd('@out',787,258,238,111),label:d.output || 'Chưa định nghĩa ở cấp component'}
-  ],[ed('@in',d.id,'control'),ed(d.id,'@out','control'),ed(parent.id,d.id,'material','Component','M526 142V258',535,208)],1060,450);
+  ],[ed('@in',d.id,'control'),ed(d.id,'@out','control'),ed(parent.id,d.id,'material','Bộ phận','M526 142V258',535,208)],1060,450);
 }
 function faultGraph(d) {
   const steps = d.chain || [];
@@ -583,7 +583,7 @@ function renderNode(n) {
   const textWidth = n.w-24-leading;
   const caption = n.caption && n.h>=86 && textWidth>0;
   const labelLimit = Math.max(1,1+Math.floor((n.h-(caption?29:11)-43)/17));
-  const tag = custom ? ({'@in':'ĐẦU VÀO','@out':'ĐẦU RA','@grinding':'NGHIỀN','@drying':'SẤY'}[n.id] || 'LAN TRUYỀN') : (d.type==='Process'?d.id.slice(-3):d.type==='Line'?d.id.slice(-3):d.type==='Component'?'COMPONENT':d.id);
+  const tag = custom ? ({'@in':'ĐẦU VÀO','@out':'ĐẦU RA','@grinding':'NGHIỀN','@drying':'SẤY'}[n.id] || 'LAN TRUYỀN') : (d.type==='Process'?d.id.slice(-3):d.type==='Line'?d.id.slice(-3):d.type==='Component'?'BỘ PHẬN':d.id);
   return '<g class="diagram-node '+status+'" style="--node-color:'+color+'" data-node="'+esc(n.id)+'" '+(custom?'':'data-go="'+esc(n.id)+'" tabindex="0" role="button" aria-label="'+esc(d.id+' '+d.name)+'"')+'>'+
     '<title>'+esc(n.label || d?.name || n.id)+'</title><rect class="node-bg" x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="8"/>'+
     '<path d="M'+n.x+' '+(n.y+11)+'v'+(n.h-22)+'" stroke="'+color+'" stroke-width="3"/>'+
@@ -874,7 +874,7 @@ const typeLabel = {Factory:'Nhà máy',Zone:'Khu vực',Line:'Dây chuyền',Pro
 const related = d => (d.equipment || []).map(id=>link(id,id+' · '+title(id)));
 const codeLink = id => link(id,id+' · '+title(id));
 const chosenFaults = d => linked('Sự cố liên quan',(d.faultIds || []).map(codeLink));
-const preserveLegacyControl = () => table(['Vòng điều khiển','Thiết bị','SP → PV','Permissive','Alarm / Trip'],legacy.CONTROLS);
+const preserveLegacyControl = () => table(['Vòng điều khiển','Thiết bị','SP → PV','Điều kiện cho phép','Cảnh báo / dừng do bảo vệ'],legacy.CONTROLS);
 const equipmentFaults = {
   'WS-502':[["truck_scale_signal_loss","load_cell","unavailable","Mất tín hiệu cân"]],
   'FD-502':[["bulk_feeder_jam","feeder_drive","jam","Kẹt truyền động cấp liệu"]],
@@ -882,10 +882,10 @@ const equipmentFaults = {
   'BC-501':[["bag_conveyor_trip","belt","unavailable","Băng tải dừng"],["bc501_belt_slip_ramp","belt","slip","Trượt băng tăng dần"]],
   'FD-501':[["bag_feeder_jam","feeder_drive","jam","Kẹt truyền động cấp liệu"]],
   'SL-401':[["cement_silo_level_loss","level_sensor","signal_loss","Mất tín hiệu mức"],["cement_silo_gate_blockage","outlet_gate","unavailable","Cửa xả chung bị khóa"]],
-  'FN-401B':[["cement_fan_b_trip","fan_drive","trip","Trip quạt"]],
-  'FN-401A':[["cement_fan_a_trip","fan_drive","trip","Trip quạt"]],
-  'SP-401B':[["cement_separator_b_trip","separator_drive","trip","Trip rotor phân ly"],["cement_separator_b_efficiency_loss","separator_drive","efficiency_loss","Giảm dần hiệu quả phân ly"]],
-  'SP-401A':[["cement_separator_a_trip","separator_drive","trip","Trip rotor phân ly"],["cement_separator_a_efficiency_loss","separator_drive","efficiency_loss","Giảm dần hiệu quả phân ly"]],
+  'FN-401B':[["cement_fan_b_trip","fan_drive","trip","Quạt dừng do bảo vệ"]],
+  'FN-401A':[["cement_fan_a_trip","fan_drive","trip","Quạt dừng do bảo vệ"]],
+  'SP-401B':[["cement_separator_b_trip","separator_drive","trip","Rotor phân ly dừng do bảo vệ"],["cement_separator_b_efficiency_loss","separator_drive","efficiency_loss","Giảm dần hiệu quả phân ly"]],
+  'SP-401A':[["cement_separator_a_trip","separator_drive","trip","Rotor phân ly dừng do bảo vệ"],["cement_separator_a_efficiency_loss","separator_drive","efficiency_loss","Giảm dần hiệu quả phân ly"]],
   'WF-401B':[["cement_feeder_b_jam","feeder_drive","jam","Kẹt truyền động cấp liệu"]],
   'WF-401A':[["cement_feeder_a_jam","feeder_drive","jam","Kẹt truyền động cấp liệu"]],
   'CR-101':[
@@ -927,12 +927,12 @@ const equipmentFaults = {
     ['mill_vibration_signal_loss','mill_vibration_sensor','signal_loss','Mất tín hiệu rung']
   ],
   'SP-201':[
-    ['separator_underspeed','separator_drive','underspeed','Rotor thiếu tốc độ'],
-    ['separator_drive_trip','separator_drive','trip','Trip truyền động']
+    ['separator_underspeed','separator_drive','underspeed','Tốc độ rotor thấp'],
+    ['separator_drive_trip','separator_drive','trip','Truyền động dừng do bảo vệ']
   ],
   'FN-201':[
     ['fan_impeller_degradation','impeller','degradation','Suy giảm cánh quạt'],
-    ['fan_damper_stuck','damper','stuck_low','Kẹt ở độ mở thấp'],
+    ['fan_damper_stuck','damper','stuck_low','Van gió kẹt ở vị trí mở thấp'],
     ['fan_bearing_overheat','fan_bearing','overheating','Quá nhiệt ổ trục']
   ],
   'SL-301':[
@@ -949,7 +949,7 @@ const equipmentFaults = {
     ['calciner_fuel_loss','calciner_burner','fuel_loss','Mất cấp nhiên liệu']
   ],
   'KL-301':[
-    ['kiln_drive_trip','kiln_drive','trip','Trip truyền động lò'],
+    ['kiln_drive_trip','kiln_drive','trip','Truyền động lò dừng do bảo vệ'],
     ['kiln_burner_fuel_loss','main_burner','fuel_loss','Mất cấp nhiên liệu']
   ],
   'CL-301':[
@@ -957,28 +957,47 @@ const equipmentFaults = {
     ['cooler_grate_jam','grate_drive','jam','Kẹt ghi làm nguội']
   ],
   'CF-301':[
-    ['kiln_id_fan_trip','fan_drive','trip','Trip truyền động quạt hút'],
+    ['kiln_id_fan_trip','fan_drive','trip','Truyền động quạt hút dừng do bảo vệ'],
     ['kiln_id_fan_derate','impeller','degradation','Suy giảm cánh quạt']
   ],
   'SL-302':[
     ['clinker_silo_outlet_blockage','outlet_chute','bridging','Tắc cửa xả clinker'],
     ['clinker_silo_level_signal_loss','level_sensor','signal_loss','Mất tín hiệu mức']
   ],
-  'CM-401A':[["cement_mill_a_wear","bearing","wear","Mòn cơ khí (ổ trục/tấm lót)"],['cement_mill_a_trip','drive','unavailable','Trip truyền động']],
-  'CM-401B':[["cement_mill_b_wear","bearing","wear","Mòn cơ khí (ổ trục/tấm lót)"],['cement_mill_b_trip','drive','unavailable','Trip truyền động']],
+  'CM-401A':[["cement_mill_a_wear","bearing","wear","Mòn cơ khí (ổ trục/tấm lót)"],['cement_mill_a_trip','drive','unavailable','Truyền động dừng do bảo vệ']],
+  'CM-401B':[["cement_mill_b_wear","bearing","wear","Mòn cơ khí (ổ trục/tấm lót)"],['cement_mill_b_trip','drive','unavailable','Truyền động dừng do bảo vệ']],
   'PK-501':[['bag_packer_jam','filling_head','unavailable','Kẹt đầu nạp bao']],
   'SP-502':[['bulk_loading_stop','loading_spout','unavailable','Ống xuất rời không sẵn sàng']]
 };
 const operationLabels = {
-  RUNNING:'Đang chạy',STOPPED:'Đã dừng',TRIPPED:'Dừng do bảo vệ',IDLE:'Đang chờ',
+  RUNNING:'Đang chạy',STOPPED:'Đã dừng',TRIPPED:'Dừng do bảo vệ (trip)',IDLE:'Đang chờ',
   BLOCKED:'Tắc đường xả',INLET_BLOCKED:'Chặn nạp',OUTLET_BLOCKED:'Chặn xả',
   AVAILABLE:'Có liệu',FULL:'Đầy',EMPTY:'Cạn',CLEAR:'Thông',BRIDGING:'Tạo vòm',
-  ACTIVE:'Đã tác động',NORMAL:'Bình thường',GOOD:'Tốt',BAD:'Mất tín hiệu',
+  ACTIVE:'Đã tác động',NORMAL:'Bình thường',GOOD:'Tốt',BAD:'Tín hiệu không hợp lệ (BAD)',
   READY:'Sẵn sàng',NOT_READY:'Chưa sẵn sàng',FORWARD:'Tiến',REVERSE:'Lùi',STATIONARY:'Đứng yên',
   AT_START:'Đầu hành trình',AT_END:'Cuối hành trình'
 };
 const simulation = {tags:[],lab:{},asset:null,session:null,frame:null,faults:new Set(),loading:false,error:'',actionError:''};
-const simulationNumber = new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2});
+const measurementFormats = new Map();
+function formatMeasurement(value,tag) {
+  const resolution=tag.conditioning?.resolution;
+  const digits=resolution>0 ? (String(resolution).split('.')[1]?.length || 0) : 2;
+  if (!measurementFormats.has(digits)) {
+    measurementFormats.set(digits,new Intl.NumberFormat('vi-VN',{maximumFractionDigits:digits}));
+  }
+  return Number.isFinite(value) ? measurementFormats.get(digits).format(value) : '—';
+}
+function measurementLabel(tag) {
+  return tag.label
+    .replace(/^((?:LL|HH|L|H|BAD))\s*[-·]\s*/,'$1 · ')
+    .replace(/Lỗi đầu đo · Chất lượng tín hiệu/,'BAD · Lỗi đầu đo (chất lượng tín hiệu)')
+    .replace(/BAD · Chất lượng tín hiệu/,'BAD · Lỗi đầu đo (chất lượng tín hiệu)')
+    .replace(/Khí ra mill|khí ra mill/g,'khí ra máy nghiền')
+    .replace(/\bmill\b/gi,'máy nghiền')
+    .replace(/Áp suất gauge/g,'Áp suất tương đối')
+    .replace(/Free lime clinker/g,'Vôi tự do trong clinker')
+    .replace(/phòng lab/g,'phòng thí nghiệm');
+}
 function simulationPanel() {
   const available=record.get(simulation.asset)?.type==='Equipment' && location.protocol!=='file:';
   const assetFaults=equipmentFaults[simulation.asset];
@@ -1060,19 +1079,19 @@ function showSimulationFrame() {
   const rows=tags.filter(tag=>!tag.channel)
     .map(tag=>{
       const raw=readings[tag.tag_id];
-      const value=typeof raw==='number'?simulationNumber.format(raw):
+      const value=typeof raw==='number'?formatMeasurement(raw,tag):
         typeof raw==='boolean'?(raw?'Có':'Không'):(operationLabels[raw] || raw);
-      return [tag.label,value==null?'—':String(value)+(tag.unit?' '+tag.unit:'')];
+      return [measurementLabel(tag),value==null?'—':String(value)+(tag.unit?' '+tag.unit:'')];
     });
   const labRows=tags.filter(tag=>tag.channel==='lab').map(tag=>{
     const sample=simulation.lab[tag.tag_id];
-    return [tag.label,sample?simulationNumber.format(sample.value)+' '+tag.unit:'Chờ kết quả',
-      sample?sample.sampled_at_s+' s':'—',sample?sample.reported_at_s+' s':'—'];
+    return [measurementLabel(tag),sample?formatMeasurement(sample.value,tag)+' '+tag.unit:'Chờ kết quả',
+      sample?formatMeasurement(sample.sampled_at_s,tag)+' s':'—',sample?formatMeasurement(sample.reported_at_s,tag)+' s':'—'];
   });
   const activeAlarms=tags.filter(tag=>tag.channel==='alarm' && frame.alarms?.[simulation.asset]?.[tag.tag_id])
-    .map(tag=>note(tag.label));
+    .map(tag=>note(measurementLabel(tag)));
   target.innerHTML=activeAlarms.join('')+table(['Thông số','Giá trị đo'],rows)+
-    (labRows.length?table(['Kết quả lab','Giá trị','Lấy mẫu','Trả kết quả'],labRows):'');
+    (labRows.length?table(['Kết quả phòng thí nghiệm','Giá trị','Lấy mẫu','Trả kết quả'],labRows):'');
 }
 
 function updateFaultControls() {
@@ -1182,16 +1201,16 @@ function renderInspector(d) {
   if (d.type === 'Process' || d.type === 'Stream') {
     out+=linked('Thiết bị tham gia',related(d))+block('Mô hình vật lý','<div class="links">'+modelLinks(d.models)+'</div>');
     out+=block('Thông số / trạng thái',para(d.fields['Thông số vận hành / trạng thái']));
-    out+=block('Fault → tác động',para(d.fields['Fault → tác động']))+chosenFaults(d);
+    out+=block('Sự cố và tác động',para(d.fields['Fault → tác động']))+chosenFaults(d);
   }
   if (d.type==='Equipment') {
     const connections=equipmentEdges.filter(e=>[e.from,e.to].includes(d.id));
     out+=block('Loại thiết bị',para(d.typeLabel));
     out+=block('Thông số thiết kế và điều khiển',table(['Nhóm','Tín hiệu'],Object.entries(d.fields).filter(([k])=>!/^(Nhóm|-)/.test(k))));
-    out+=block('Fault theo thiết bị',para(d.body.match(/^Fault theo thiết bị:\s*(.*)/m)?.[1]));
+    out+=block('Sự cố theo thiết bị',para(d.body.match(/^Fault theo thiết bị:\s*(.*)/m)?.[1]));
     out+=block('Mô hình vật lý','<div class="links">'+modelLinks(d.models)+'</div>'+para(d.matrix?.[2]));
-    out+=linked('Component',list('Component',d.id).map(c=>link(c.id,c.name)));
-    out+=linked('Process tham gia',d.processes.map(codeLink));
+    out+=linked('Bộ phận',list('Component',d.id).map(c=>link(c.id,c.name)));
+    out+=linked('Công đoạn tham gia',d.processes.map(codeLink));
     out+=linked('Nguồn cấp vào thiết bị',unique(connections.filter(e=>e.to===d.id).map(e=>e.from)).map(codeLink));
     out+=linked('Thiết bị nhận dòng ra',unique(connections.filter(e=>e.from===d.id).map(e=>e.to)).map(codeLink))+chosenFaults(d);
   }
@@ -1199,13 +1218,13 @@ function renderInspector(d) {
     const parent=record.get(d.parent);
     out+=linked('Thiết bị cha',[codeLink(parent.id)]);
     out+=block('Vai trò vật lý',para(d.fn || 'Đặc tả chưa mô tả chức năng, đầu vào và đầu ra riêng cho bộ phận này.'));
-    out+=block('Thông số liên quan',para('Xem tín hiệu cấp thiết bị tại '+parent.id+'. Chưa có ánh xạ thông số riêng cho từng component trong đặc tả.'));
-    out+=block('Fault',para('Đối chiếu fault cấp thiết bị ở mục thiết bị cha.'));
-    if (d.input || d.output) out+=note('Mô tả cấp component từ Explorer cũ. Đối chiếu cấu hình thực tế với BOM và sơ đồ I/O.');
+    out+=block('Thông số liên quan',para('Xem tín hiệu cấp thiết bị tại '+parent.id+'. Chưa có ánh xạ thông số riêng cho từng bộ phận trong đặc tả.'));
+    out+=block('Sự cố',para('Xem sự cố liên quan tại thiết bị cha.'));
+    if (d.input || d.output) out+=note('Mô tả cấp bộ phận từ Explorer cũ. Đối chiếu cấu hình thực tế với BOM và sơ đồ I/O.');
   }
   if (d.type==='Model') {
     out+=block('Phương trình và giả định',para(d.formula)+para(d.application))+block('Giá trị đầu ra',para(d.output));
-    out+=linked('Process liên quan',list('Process').filter(x=>x.models.includes(d.id)).map(x=>codeLink(x.id)));
+    out+=linked('Công đoạn liên quan',list('Process').filter(x=>x.models.includes(d.id)).map(x=>codeLink(x.id)));
     out+=linked('Thiết bị liên quan',list('Equipment').filter(x=>x.models.includes(d.id)).map(x=>codeLink(x.id)));
   }
   if (d.type==='Fault') {
@@ -1215,12 +1234,12 @@ function renderInspector(d) {
     out+=block('Điều khiển / bảo vệ theo đặc tả',table(['Thiết bị','Điều kiện và phản ứng'],protections));
     if (d.reference) out+=block('Bảo vệ · tham khảo từ Explorer cũ',para(d.protect));
     out+=linked('Mô hình',(d.models || []).map(codeLink));
-    out+=linked('Process liên quan',list('Process').filter(x=>x.equipment?.some(id=>d.equipment.includes(id))).map(x=>codeLink(x.id)));
+    out+=linked('Công đoạn liên quan',list('Process').filter(x=>x.equipment?.some(id=>d.equipment.includes(id))).map(x=>codeLink(x.id)));
     const components = d.equipment.flatMap(id=>list('Component',id)).filter(c=>d.name.includes('fan') && /impeller|fans/i.test(c.name) || /cyclone/i.test(d.name) && /cyclone/i.test(c.name));
-    out+=linked('Component liên quan',components.map(c=>link(c.id,c.name)));
+    out+=linked('Bộ phận liên quan',components.map(c=>link(c.id,c.name)));
     if (d.reference) out+=note('Chuỗi định tính từ Explorer cũ. Đối chiếu điều kiện và ngưỡng với đặc tả.');
   }
-  if (d.type==='Library') out+=para({models:'M01–M16 và các liên kết tới Process và Equipment.',faults:'Chọn một sự cố để xem thiết bị nguồn, biến chịu ảnh hưởng và chuỗi lan truyền.',controls:'Các vòng điều khiển, điều kiện cho phép và bảo vệ.',reference:'Bản Markdown nhúng để tra cứu nguyên văn khi mở HTML ngoại tuyến.'}[d.id]);
+  if (d.type==='Library') out+=para({models:'M01–M16 và các liên kết tới công đoạn và thiết bị.',faults:'Chọn một sự cố để xem thiết bị nguồn, biến chịu ảnh hưởng và chuỗi lan truyền.',controls:'Các vòng điều khiển, điều kiện cho phép và bảo vệ.',reference:'Bản Markdown nhúng để tra cứu nguyên văn khi mở HTML ngoại tuyến.'}[d.id]);
   $('inspector').innerHTML=out;
   $('inspector').scrollTop=0;
 }
@@ -1234,10 +1253,10 @@ function controlLibrary() {
     zones.map(([label,assets])=>technicalDetails(label,assets.map(d=>
       '<section><div class="links">'+codeLink(d.id)+'</div>'+para(equipmentProtection(d))+'</section>'
     ).join(''))).join('')+
-    technicalDetails('Trạng thái thiết bị, điều khiển và telemetry · 3.3.6',markdown(specificationSection('### 3.3.6.')))+
-    technicalDetails('Alarm, trip và cấu hình tag · 3.2',markdown(specificationSection('### 8. Chuẩn trạng thái')))+
+    technicalDetails('Trạng thái thiết bị, điều khiển và dữ liệu đo · 3.3.6',markdown(specificationSection('### 3.3.6.')))+
+    technicalDetails('Cảnh báo, dừng do bảo vệ và cấu hình tag · 3.2',markdown(specificationSection('### 8. Chuẩn trạng thái')))+
     technicalDetails('Các vòng điều khiển tham khảo từ Explorer cũ',preserveLegacyControl())+
-    note('Ngưỡng alarm/trip và logic an toàn cần dữ liệu OEM hoặc thiết kế đã thẩm định.');
+    note('Ngưỡng cảnh báo và ngắt bảo vệ và logic an toàn cần dữ liệu OEM hoặc thiết kế đã thẩm định.');
 }
 
 function faultLibrary() {
@@ -1247,7 +1266,7 @@ function faultLibrary() {
     technicalDetails('Lỗi theo thiết bị',list('Equipment').filter(d=>d.faultIds.some(id=>/^[A-Z0-9-]+-F\d+$/.test(id))).map(d=>
       technicalDetails(d.id+' · '+d.name,cards(d.faultIds.filter(id=>/^[A-Z0-9-]+-F\d+$/.test(id)).map(id=>record.get(id))))
     ).join(''))+
-    technicalDetails('Kịch bản kiểm thử SC-01–SC-12',cards(entries.filter(f=>f.id.startsWith('SC-'))))+
+    technicalDetails('Ca kiểm thử tham khảo trong đặc tả · SC-01–SC-12',cards(entries.filter(f=>f.id.startsWith('SC-'))))+
     technicalDetails('Phân loại và quy tắc lan truyền · 3.2',markdown(specificationSection('### 6. Fault taxonomy')))+
     technicalDetails('Quan hệ nhân quả, tồn kho và độ trễ · 3.3.5',markdown(specificationSection('### 3.3.5.')))+
     technicalDetails('Ví dụ liên kết lỗi với mô hình · 3.2',markdown(specificationSection('### 12. Ví dụ')))+
@@ -1288,8 +1307,8 @@ function libraryView(d) {
 function renderNotes(d) {
   const notes = [];
   if (demoState.enabled) {
-    const text = {normal:'Dòng vật liệu, mức silo và trạng thái hiển thị là minh họa.',idle:'BC-501 ở trạng thái STOPPED để quan sát nhánh đóng bao.',fan:'FN-201 giảm lưu lượng. RM-201 giảm khả năng sấy; ảnh hưởng phía lò phụ thuộc tồn kho và chất lượng tại SL-301.'}[demoState.scenario];
-    notes.push('<div class="callout"><strong>DEMO MODE · Giá trị minh họa</strong>'+para(text)+(isFaultDemo()?'<div class="links">'+link('fault:1','Xem chuỗi lan truyền')+'</div>':'')+'</div>');
+    const text = {normal:'Dòng vật liệu, mức silo và trạng thái hiển thị là minh họa.',idle:'BC-501 đang dừng để quan sát nhánh đóng bao.',fan:'FN-201 giảm lưu lượng. RM-201 giảm khả năng sấy; ảnh hưởng phía lò phụ thuộc tồn kho và chất lượng tại SL-301.'}[demoState.scenario];
+    notes.push('<div class="callout"><strong>Chế độ minh họa · Giá trị minh họa</strong>'+para(text)+(isFaultDemo()?'<div class="links">'+link('fault:1','Xem chuỗi lan truyền')+'</div>':'')+'</div>');
   }
   if (d.id===factory) notes.push(note('Chọn khu vực hoặc dây chuyền để xem chi tiết. Tên trên các mũi tên cho biết vật liệu, dòng khí hoặc nhiệt đang được trao đổi.'));
   if (d.id==='Z01-L02') notes.push('<div class="callout">Mã P04 lấy theo mục 3.3.3. Mục 3.1 dùng P04 cho Chuyển bột liệu; nội dung này hiển thị trên tuyến từ phân ly đến SL-301.<div class="links">'+link(rawTransfer)+'</div></div>');
@@ -1299,13 +1318,13 @@ function renderNotes(d) {
   }
   if (d.type==='Equipment') {
     notes.push('<details class="note"><summary>Hồ sơ thiết bị trong đặc tả</summary>'+markdown(d.body)+'</details>');
-    notes.push('<details class="note"><summary>Dữ liệu bổ sung từ Explorer cũ</summary>'+table(['Mục','Thông tin tham khảo'],[['Chức năng',d.legacy[1]],['Đầu vào / năng lượng',d.legacy[2]],['Đầu ra',d.legacy[3]],['Component',d.legacy[4]],['Thông số',d.legacy[5]],['Fault',d.legacy[6]]])+'</details>');
+    notes.push('<details class="note"><summary>Dữ liệu bổ sung từ Explorer cũ</summary>'+table(['Mục','Thông tin tham khảo'],[['Chức năng',d.legacy[1]],['Đầu vào / năng lượng',d.legacy[2]],['Đầu ra',d.legacy[3]],['Bộ phận',d.legacy[4]],['Thông số',d.legacy[5]],['Sự cố',d.legacy[6]]])+'</details>');
   }
   if (d.type==='Zone') {
     const dependency = {
       Z01:'BN-101 đệm nguyên liệu thu hồi. Năng lực sấy phụ thuộc lưu lượng khí và nguồn nhiệt.',
-      Z02:'SL-301 đệm cấp liệu cho lò. Draft, thu hồi nhiệt ở cooler và sức chứa SL-302 ảnh hưởng năng suất hệ nung.',
-      Z03:'Mill A và B nhận clinker từ SL-302. Khả năng nhận theo mác ở SL-401 có thể giới hạn đầu ra của cả hai tuyến.',
+      Z02:'SL-301 đệm cấp liệu cho lò. Áp suất hút, thu hồi nhiệt ở máy làm nguội và sức chứa SL-302 ảnh hưởng năng suất hệ nung.',
+      Z03:'Máy nghiền A và B nhận clinker từ SL-302. Khả năng nhận theo mác ở SL-401 có thể giới hạn đầu ra của cả hai tuyến.',
       Z04:'Hai tuyến cùng nhận xi măng từ SL-401. Điều kiện xe, cân và trạng thái thiết bị quyết định khả năng xuất của mỗi tuyến.'
     }[d.id];
     notes.push(note(dependency));
@@ -1319,7 +1338,7 @@ function renderToolbar() {
   $('toolbar').hidden=!currentDiagram;
   $('toolbar').innerHTML='<button data-action="zoom-out" aria-label="Thu nhỏ">−</button><button data-action="zoom-in" aria-label="Phóng to">+</button><button data-action="reset">Đặt lại góc nhìn</button>'+
     Object.entries(layerNames).map(([key,label])=>'<button data-layer-toggle="'+key+'" aria-pressed="'+layers.has(key)+'">'+label+'</button>').join('')+
-    (demoState.enabled?'<select id="scenario" aria-label="Kịch bản demo"><option value="normal">Sản xuất bình thường</option><option value="idle">Băng bao dừng</option><option value="fan">Suy giảm quạt nghiền liệu</option></select>':'');
+    (demoState.enabled?'<select id="scenario" aria-label="Kịch bản demo"><option value="normal">Sản xuất bình thường</option><option value="idle">Băng tải bao dừng</option><option value="fan">Suy giảm quạt nghiền liệu</option></select>':'');
   if ($('scenario')) $('scenario').value=demoState.scenario;
   $('legend').innerHTML=currentDiagram?Object.entries({raw:'Nguyên liệu',meal:'Bột liệu',clinker:'Clinker',cement:'Xi măng',gas:'Khí',heat:'Nhiệt',recycle:'Hồi lưu',control:'Điều khiển'}).map(([kind,label])=>'<span><i style="--c:'+flowColors[kind]+'"></i>'+label+'</span>').join(''):'';
 }
@@ -1337,7 +1356,7 @@ function ancestors(id) {
 }
 let treePath = [factory];
 const expandedBranches = new Set([factory]);
-const factoryLabel = 'Factory Overview';
+const factoryLabel = 'Tổng quan nhà máy';
 function hierarchyPath(d) {
   if (d.type==='Component') return [...hierarchyPath(record.get(d.parent)),d.id];
   if (d.id==='SL-401') return [factory,'Z04',d.id];
@@ -1401,7 +1420,7 @@ function render(id,preserveCamera=false,branchKey) {
     $('crumbs').innerHTML=chain.map((key,i)=>i===chain.length-1?'<span aria-current="page">'+esc(key===factory?factoryLabel:title(key))+'</span>':link(key,key===factory?factoryLabel:title(key))).join('<span aria-hidden="true">›</span>');
     $('canvas-heading').innerHTML='<div><span class="eyebrow">'+esc(d.type==='Factory'?'Sơ đồ công nghệ':typeLabel[d.type])+'</span><h2>'+esc(d.name)+'</h2>'+
       (d.type==='Factory'?'<p>Từ nguyên liệu đầu vào đến xi măng bao và xi măng rời</p>':'')+'</div>'+
-      (d.type==='Factory'?'<div class="counts"><span class="tag">4 ZONES</span><span class="tag">7 LINES</span><span class="tag">33 EQUIPMENT</span></div>':'');
+      (d.type==='Factory'?'<div class="counts"><span class="tag">4 khu vực</span><span class="tag">7 dây chuyền</span><span class="tag">33 thiết bị</span></div>':'');
     currentDiagram=graphFor(d);
     if (!preserveCamera) camera=null;
     $('canvas').innerHTML=currentDiagram?svgDiagram(currentDiagram):libraryView(d);
