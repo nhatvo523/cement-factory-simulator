@@ -223,3 +223,39 @@ class SlowCrossZoneAcceptanceTest(unittest.TestCase):
         self.assertGreater(bulk_feed, 0)
         self.assertAlmostEqual(actual["FD-502"]["outlet_tph"], bulk_feed, delta=0.01 * bulk_feed)
         self.compare(60, 5400, {5400}, events)
+
+    def test_successive_faults_preserve_state_and_keep_bulk_route_supplied(self):
+        schedule = (
+            (600, "kiln_id_fan_trip", "CF-301.fan_drive.current_a", "CF-301.trip_feedback"),
+            (1500, "cement_separator_a_trip", "SP-401A.separator_drive.current_a", "SP-401A.trip_feedback"),
+            (2400, "bag_packer_jam", "PK-501.rotor_drive.current_a", "PK-501.fault_feedback"),
+        )
+        events = [{**event, "at_s": time} for time, name, _, _ in schedule for event in self.events(name)]
+        checkpoints = {time + offset for time, _, _, _ in schedule for offset in (0, 1, 5)} | {2465}
+        baseline, incident = self.compare(1, 2465, checkpoints, events)
+        applied = [(event["at_s"], event["target"]) for frame in incident.values()
+                   for event in frame["ground_truth"]["events"]]
+        self.assertEqual(applied, [(event["at_s"], event["target"]) for event in events])
+        for time, _, current, feedback in schedule:
+            with self.subTest(time=time):
+                self.assertFalse(self.reading(incident[time], feedback))
+                before = self.reading(baseline[time + 1], current)
+                self.assertGreater(before, 1)
+                self.assertAlmostEqual(self.reading(incident[time], current), self.reading(baseline[time], current),
+                                       delta=0.05 * before)
+                self.assertLessEqual(self.reading(incident[time + 1], current), 1)
+                self.assertTrue(self.reading(incident[time + 5], feedback))
+                self.assertTrue(self.reading(incident[2465], feedback))
+        self.assertTrue(self.reading(incident[1505], "CF-301.trip_feedback"))
+        self.assertTrue(self.reading(incident[2405], "CF-301.trip_feedback"))
+        self.assertTrue(self.reading(incident[2405], "SP-401A.trip_feedback"))
+        self.assertLessEqual(self.equipment(incident[1501])["SP-401A"]["outlet_tph"], 0.1)
+        self.assertEqual(self.reading(incident[2465], "PK-501.bags_per_min"), 0)
+
+        baseline, incident = self.compare(60, 7200, {4800, 6000, 7200}, events)
+        for time in (4800, 6000, 7200):
+            with self.subTest(time=time):
+                self.assertLessEqual(self.equipment(incident[time])["CM-401A"]["fresh_inlet_tph"], 0.1)
+                self.assert_cement_mill_b_has_feed(baseline, incident, time)
+        for time in (6000, 7200):
+            self.assert_bulk_dispatch(baseline, incident, time)
