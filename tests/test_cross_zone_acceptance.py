@@ -122,3 +122,32 @@ class SlowCrossZoneAcceptanceTest(unittest.TestCase):
                     self.assertLessEqual(actual[mill]["fresh_inlet_tph"], 0.1)
         for time in (6000, 7200):
             self.assert_bulk_dispatch(baseline, incident, time)
+    def test_rm201_heat_shortage_changes_feed_and_internal_meal_moisture(self):
+        gas_out = "RM-201.gas_outlet_temperature_c"
+        for fraction in (0.75, 0.15):
+            with self.subTest(heat_fraction=fraction):
+                events = [{"at_s": 600, "target": "drying_mill.heat_availability_fraction", "value": fraction}]
+                baseline, incident = self.compare(1, 660, {600, 601, 660}, events)
+                initial_stock = self.equipment(incident[600])["product_silo"]
+                self.assertAlmostEqual(initial_stock["inventory_t"], 34.94, delta=0.05)
+                self.assertAlmostEqual(initial_stock["inventory_moisture_fraction"], 0.005)
+                if fraction == 0.75:
+                    control = self.equipment(baseline[660])["drying_mill"]
+                    actual = self.equipment(incident[660])["drying_mill"]
+                    feed_ratio = actual["fresh_inlet_tph"] / control["fresh_inlet_tph"]
+                    self.assertGreaterEqual(feed_ratio, 0.75)
+                    self.assertLessEqual(feed_ratio, 0.9)
+                    self.assertGreaterEqual(self.reading(incident[660], gas_out) - self.reading(baseline[660], gas_out), 10)
+                    self.assertAlmostEqual(actual["outlet_moisture_fraction"], 0.005, delta=0.0005)
+                else:
+                    first = self.equipment(incident[601])["drying_mill"]
+                    self.assertAlmostEqual(first["fresh_inlet_tph"], 48, delta=0.1)
+                    self.assertGreaterEqual(first["outlet_moisture_fraction"], 0.03)
+                    self.assertTrue(first["wet_meal"])
+                    for time, minimum in ((601, 0), (660, 0.0005)):
+                        actual = self.equipment(incident[time])["product_silo"]["inventory_moisture_fraction"]
+                        control = self.equipment(baseline[time])["product_silo"]["inventory_moisture_fraction"]
+                        if time == 601:
+                            self.assertLess(actual - control, 0.0005)
+                        self.assertGreaterEqual(actual - control, minimum)
+                self.compare(60, 5400, {5400}, events)
