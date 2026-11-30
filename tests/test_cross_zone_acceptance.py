@@ -194,3 +194,32 @@ class SlowCrossZoneAcceptanceTest(unittest.TestCase):
         self.assertEqual(control_sample["sampled_at_s"], 1200)
         self.assertEqual(incident_sample["sampled_at_s"], control_sample["sampled_at_s"])
         self.assertAlmostEqual(incident_sample["value"], control_sample["value"], delta=2)
+
+    def test_pk501_jam_stops_bags_and_preserves_bulk_dispatch(self):
+        events = self.events("bag_packer_jam")
+        checkpoints = {*range(600, 626), 665, 1081}
+        baseline, incident = self.compare(1, 1081, checkpoints, events)
+        fault = "PK-501.fault_feedback"
+        current = "PK-501.rotor_drive.current_a"
+        bag_rate = "PK-501.bags_per_min"
+        packer_counter = "PK-501.bags_count"
+        conveyor_counter = "BC-501.discharge.bags_count"
+        self.assertFalse(self.reading(incident[600], fault))
+        self.assertTrue(self.reading(incident[601], fault))
+        self.assertGreater(self.reading(baseline[601], current), 1)
+        self.assertLessEqual(self.reading(incident[601], current), 1)
+        last_packed_count = self.reading(incident[600], packer_counter)
+        for time in checkpoints:
+            self.assertEqual(self.reading(incident[time], packer_counter), last_packed_count)
+            self.assertLessEqual(self.reading(incident[time], conveyor_counter), last_packed_count)
+        self.assertEqual(self.reading(incident[625], conveyor_counter), last_packed_count)
+        self.assertEqual(self.reading(incident[665], conveyor_counter), last_packed_count)
+        self.assertGreater(self.reading(incident[601], bag_rate), 0)
+        self.assertEqual(self.reading(incident[665], bag_rate), 0)
+        control = self.equipment(baseline[1081])
+        actual = self.equipment(incident[1081])
+        self.assertGreaterEqual(actual["SL-401"]["grades"]["A"] - control["SL-401"]["grades"]["A"], 4)
+        bulk_feed = control["FD-502"]["outlet_tph"]
+        self.assertGreater(bulk_feed, 0)
+        self.assertAlmostEqual(actual["FD-502"]["outlet_tph"], bulk_feed, delta=0.01 * bulk_feed)
+        self.compare(60, 5400, {5400}, events)
