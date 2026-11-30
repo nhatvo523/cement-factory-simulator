@@ -151,3 +151,46 @@ class SlowCrossZoneAcceptanceTest(unittest.TestCase):
                             self.assertLess(actual - control, 0.0005)
                         self.assertGreaterEqual(actual - control, minimum)
                 self.compare(60, 5400, {5400}, events)
+
+    def test_sp401a_efficiency_ramp_changes_recycle_and_load_without_trip(self):
+        events = self.events("cement_separator_a_efficiency_loss")
+        self.assertEqual([event["at_s"] for event in events], list(range(600, 1081, 60)))
+        ramp = list(range(660, 1141, 60))
+        baseline, incident = self.compare(60, 5400, {*ramp, 1500, 5400}, events)
+        current = "SP-401A.separator_drive.current_a"
+        self.assertGreaterEqual(self.reading(incident[720], current) - self.reading(baseline[720], current), 0.5)
+        for time in ramp:
+            with self.subTest(time=time):
+                self.assertTrue(self.reading(incident[time], "SP-401A.run_feedback"))
+                self.assertFalse(self.reading(incident[time], "SP-401A.trip_feedback"))
+        self.assertGreaterEqual(len({self.equipment(incident[t])["SP-401A"]["fines_fraction"] for t in ramp}), 9)
+        for tag, increase in (
+            (current, 4),
+            ("SP-401A.separator.differential_pressure_pa", 120),
+            ("CM-401A.drive.current_a", 10),
+            ("CM-401A.drive.power_kw", 60),
+        ):
+            with self.subTest(tag=tag):
+                self.assertGreaterEqual(self.reading(incident[1140], tag) - self.reading(baseline[1140], tag), increase)
+
+        control = self.equipment(baseline[1140])
+        actual = self.equipment(incident[1140])
+        separator = actual["SP-401A"]
+        product = separator["outlet_tph"]
+        recycle = separator["recycle_tph"]
+        self.assertGreaterEqual(recycle - control["SP-401A"]["recycle_tph"], 5)
+        self.assertGreaterEqual(control["SP-401A"]["outlet_tph"] - product, 1)
+        self.assertEqual(separator["fines_fraction"], 0.5)
+        self.assertAlmostEqual(recycle, product)
+        self.assertAlmostEqual(actual["SP-401B"]["outlet_tph"], control["SP-401B"]["outlet_tph"],
+                               delta=0.01 * control["SP-401B"]["outlet_tph"])
+        opening_a = self.equipment(incident[1080])["SL-401"]["grades"]["A"]
+        closing_a = actual["SL-401"]["grades"]["A"]
+        self.assertAlmostEqual(closing_a, opening_a + (product - actual["LD-501"]["outlet_tph"]) / 60,
+                               delta=self.BALANCE_TOLERANCE_T)
+        lab = "SP-401A.lab.blaine_m2_kg"
+        control_sample, = baseline[1500]["lab"]["SP-401A"][lab]
+        incident_sample, = incident[1500]["lab"]["SP-401A"][lab]
+        self.assertEqual(control_sample["sampled_at_s"], 1200)
+        self.assertEqual(incident_sample["sampled_at_s"], control_sample["sampled_at_s"])
+        self.assertAlmostEqual(incident_sample["value"], control_sample["value"], delta=2)
