@@ -82,7 +82,7 @@ docker build --target test -t cement-factory-test .
 docker run --rm --network none cement-factory-test
 ```
 
-Các fixture V1 so sánh hash chính xác của kết quả số. Trên Linux, sai khác dấu phẩy động rất nhỏ có thể làm lệch hash chuẩn Windows. Xem kết quả `unittest` để phân biệt lỗi so khớp fixture với các bài kiểm tra hành vi.
+Kiểm thử hồi quy so sánh từng trường với chuỗi tham chiếu V1. Giá trị dấu phẩy động dùng sai số tương đối `1e-9` và tuyệt đối `1e-12`. Sự kiện, cờ, trạng thái, số nguyên và cấu trúc phải khớp chính xác. Khi lệch, test báo tên ca, đường dẫn trường và sai số lớn nhất vượt dung sai.
 
 ## Hiện trạng mô phỏng
 

@@ -1,15 +1,14 @@
 import math
 import unittest
 from copy import deepcopy
-from pathlib import Path
 from unittest.mock import patch
 
-from factory_sim.core.config import load_plant, load_scenario, read_json
+from factory_sim.core.config import load_plant, load_scenario
 from factory_sim.core.engine import simulate
 from factory_sim.core.signal_conditioning import alarm_value, conditioned_value
 from factory_sim.core.telemetry import load_tag_config, public_frames
-from factory_sim.server import CONFIGS, SCENARIOS
-from solver_fingerprint import release_stockpile_assets, solver_fingerprints
+from factory_sim.server import AVAILABLE_SCENARIOS, CONFIGS, SCENARIOS
+from solver_fingerprint import assert_reference, reference_cases, release_stockpile_assets, solver_fingerprints, solver_series
 
 
 class SignalConditioningTest(unittest.TestCase):
@@ -44,14 +43,13 @@ class SignalConditioningTest(unittest.TestCase):
         self.assertIn("RM-201.gas_outlet_temperature_c", self.tags)
 
     def test_solver_material_and_thermal_fingerprints_and_bypass_gate_for_65_cases(self):
-        expected = read_json(Path(__file__).with_name("phase_b_solver_fingerprints.json"))
-        self.assertEqual(set(expected), set(SCENARIOS))
+        self.assertEqual(reference_cases("current"), set(AVAILABLE_SCENARIOS))
         assets = release_stockpile_assets(self.assets)
         for name in SCENARIOS:
             with self.subTest(scenario=name):
                 scenario = load_scenario(CONFIGS / "scenarios" / f"{name}.json", assets)
                 frames = list(simulate(self.plant, assets, scenario))
-                self.assertEqual(solver_fingerprints(frames), expected[name])
+                assert_reference(name, solver_series(frames))
                 for frame in frames:
                     eq = frame["equipment"]
                     if eq["drying_mill"]["bypass_position_fraction"]:

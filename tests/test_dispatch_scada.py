@@ -1,13 +1,12 @@
 import unittest
 from itertools import chain, repeat
-from pathlib import Path
 from unittest.mock import patch
 
-from factory_sim.core.config import load_plant, load_scenario, read_json
+from factory_sim.core.config import load_plant, load_scenario
 from factory_sim.core.engine import simulate
 from factory_sim.core.telemetry import load_tag_config, public_frames
 from factory_sim.server import AVAILABLE_SCENARIOS, CONFIGS, DISPATCH_SCENARIOS, EFFICIENCY_SCENARIOS, SCENARIOS, LiveOperation
-from solver_fingerprint import release_stockpile_assets, solver_fingerprints
+from solver_fingerprint import assert_reference, release_stockpile_assets, solver_series
 
 
 class DispatchScadaTest(unittest.TestCase):
@@ -33,10 +32,9 @@ class DispatchScadaTest(unittest.TestCase):
         self.assertEqual(len(set(AVAILABLE_SCENARIOS)), 68)
         self.assertNotIn(name, SCENARIOS + EFFICIENCY_SCENARIOS)
         raw = self.raw(name)
-        fixture = read_json(Path(__file__).with_name("z04_dispatch_fingerprints.json"))
         assets = release_stockpile_assets(self.assets)
         scenario = load_scenario(CONFIGS / "scenarios" / f"{name}.json", assets)
-        self.assertEqual(solver_fingerprints(simulate(self.plant, assets, scenario)), fixture[name])
+        assert_reference(name, solver_series(simulate(self.plant, assets, scenario)))
         frames = self.project(raw, noise_enabled=False)
         phases = frames[10:14]
         flows = [row["equipment"]["BC-501"]["outlet_tph"] for row in raw[10:14]]

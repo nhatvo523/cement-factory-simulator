@@ -1,4 +1,3 @@
-import hashlib
 import json
 import subprocess
 import sys
@@ -13,7 +12,7 @@ from factory_sim.core.config import load_plant, load_scenario, read_json
 from factory_sim.core.engine import simulate
 from factory_sim.core.telemetry import load_tag_config
 from factory_sim.server import CONFIGS, ROOT, SCENARIOS, ExplorerHandler
-from solver_fingerprint import release_stockpile_assets
+from solver_fingerprint import assert_reference, phase_a_series, reference_cases, release_stockpile_assets
 
 
 class ScadaContractTest(unittest.TestCase):
@@ -113,15 +112,13 @@ class ScadaContractTest(unittest.TestCase):
         self.assertNotIn("RM-201.mill_hot_gas.heat_fraction", normal["RM-201"])
 
     def test_all_65_scenarios_match_pre_step_one_solver(self):
-        expected = read_json(Path(__file__).with_name("step1_solver_baseline.json"))
-        self.assertEqual(set(expected), set(SCENARIOS))
+        expected = reference_cases("phase_a")
+        self.assertEqual(expected, set(SCENARIOS))
         self.assertEqual(len(expected), 65)
         legacy_plant = {**self.plant, "thermal_coupling": {**self.plant["thermal_coupling"], "enabled": False}}
         assets = release_stockpile_assets(self.assets)
         for name in SCENARIOS:
             with self.subTest(scenario=name):
                 scenario = load_scenario(CONFIGS / "scenarios" / f"{name}.json", assets)
-                physical = [{key: frame[key] for key in ("time_s", "equipment", "balance", "events")}
-                            for frame in simulate(legacy_plant, assets, scenario)]
-                encoded = json.dumps(physical, sort_keys=True, separators=(",", ":")).encode()
-                self.assertEqual(hashlib.sha256(encoded).hexdigest(), expected[name])
+                physical = phase_a_series(simulate(legacy_plant, assets, scenario))
+                assert_reference(name, physical, group="phase_a")
