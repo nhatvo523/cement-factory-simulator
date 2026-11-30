@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cement Factory V1 | Production Explorer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%2384e4c0%27 d=%27M2 21V10l7 4v-4l7 4V4h4l2 17Z%27/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:dark;--bg:#10151b;--panel:#161d25;--raised:#1d2630;--line:#2d3a47;--text:#e8eef4;--muted:#aab9c8;--accent:#84e4c0;--material:#ebbb77;--gas:#66dbee;--heat:#ff946e;--recycle:#c3a2ff;--control:#e0d675;--fault:#ff837a;font:16px/1.5 system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select{font:inherit;color:inherit}button,select{border:1px solid var(--line);background:var(--raised);border-radius:6px;padding:.42rem .65rem;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button[aria-pressed=true],button[aria-current=true]{background:#213a36;border-color:#528974;color:#a0f0d0}a{color:var(--accent)}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-size:1.15rem;line-height:1.2}h2{font-size:1.4rem}h3{font-size:1rem}small,.muted{color:var(--muted)}code,.mono,.tag{font-family:Consolas,monospace}hr{border:0;border-top:1px solid var(--line)}
@@ -39,7 +40,7 @@ header{background:#131a21;border-bottom:1px solid var(--line);padding:12px 18px;
 <body class="demo-off">
 <header>
   <div class="brand"><svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 21V10l7 4v-4l7 4V4h4l2 17ZM5 18h2m4 0h2m4 0h2"/></svg><div><h1>Cement Factory V1</h1><p class="subtitle">Industrial Production Explorer</p></div></div>
-  <div class="header-actions"><input id="search" class="search" type="search" aria-label="Tìm kiếm đối tượng" placeholder="Tìm thiết bị, process, model…"><div id="results" class="results" hidden></div><button id="demo" aria-pressed="false">DEMO MODE</button><button id="pause" aria-pressed="false">Tạm dừng</button></div>
+  <div class="header-actions"><input id="search" class="search" type="search" aria-label="Tìm kiếm đối tượng" placeholder="Tìm thiết bị, process, model…"><div id="results" class="results" hidden></div><button id="demo" aria-pressed="false">DEMO MODE</button><button id="pause" aria-pressed="false">Tạm dừng hoạt ảnh</button></div>
 </header>
 <div id="startup" class="fallback"><h2>Luồng sản xuất nhà máy</h2><p>Chuẩn bị nguyên liệu → nghiền liệu → SL-301 → nung clinker → SL-302 → Mill A/B → SL-401 → đóng bao / xuất rời.</p><p><a href="../Specification.md">Mở đặc tả kỹ thuật</a></p><noscript>JavaScript cần được bật để tương tác với sơ đồ.</noscript></div>
 <div id="app" class="layout" hidden>
@@ -198,7 +199,21 @@ function table(headers,rows) {
 function markdown(text) {
   const lines = text.split(/\r?\n/);
   let out = '', code = null;
-  const inline = text => esc(text).replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  const formatText = text => esc(text).replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  const inline = text => {
+    let result = '', last = 0;
+    const tokens = /\x60[^\x60]+\x60|(!?)\[([^\]\r\n]+)\]\((<[^<>\r\n]+>|[^\s()]+)\)/g;
+    for (const token of text.matchAll(tokens)) {
+      const [literal,image,label,destination] = token;
+      result += formatText(text.slice(last,token.index));
+      const href = destination?.replace(/^<|>$/g,'');
+      const safe = href && !/[\\\u0000-\u0020\u007f]/.test(href) &&
+        (/^https?:\/\/[^/?#]+/i.test(href) || !/^(?:\/\/|[^/?#]*:)/.test(href));
+      result += !image && safe ? '<a href="'+esc(href)+'">'+esc(label)+'</a>' : formatText(literal);
+      last = token.index+literal.length;
+    }
+    return result+formatText(text.slice(last));
+  };
   for (let i=0;i<lines.length;i++) {
     const line = lines[i];
     if (line.startsWith('\x60\x60\x60')) {
@@ -962,7 +977,7 @@ const operationLabels = {
   READY:'Sẵn sàng',NOT_READY:'Chưa sẵn sàng',FORWARD:'Tiến',REVERSE:'Lùi',STATIONARY:'Đứng yên',
   AT_START:'Đầu hành trình',AT_END:'Cuối hành trình'
 };
-const simulation = {tags:[],lab:{},asset:null,session:null,frame:null,faults:new Set(),loading:false,error:''};
+const simulation = {tags:[],lab:{},asset:null,session:null,frame:null,faults:new Set(),loading:false,error:'',actionError:''};
 const simulationNumber = new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2});
 function simulationPanel() {
   const available=record.get(simulation.asset)?.type==='Equipment' && location.protocol!=='file:';
@@ -1065,7 +1080,6 @@ function updateFaultControls() {
   if (!controls) return;
   controls.disabled=!simulation.frame;
   const inject=controls.querySelector('[data-inject-faults]');
-  if (inject) inject.disabled=simulation.loading;
   controls.querySelector('[data-reset-operation]').disabled=simulation.loading;
   for (const input of controls.querySelectorAll('input[name="simulation-fault"]')) {
     const active=simulation.faults.has(input.value);
@@ -1073,27 +1087,36 @@ function updateFaultControls() {
     if (active) input.checked=true;
     controls.querySelector('[data-fault-status="'+input.value+'"]').textContent=active?'Đang áp dụng':'';
   }
-  $('simulation-feedback').textContent=simulation.error || (simulation.loading?'Đang tính mô phỏng…':'');
+  if (inject) inject.disabled=!simulation.frame || simulation.loading ||
+    !controls.querySelector('input:checked:not(:disabled)');
+  $('simulation-feedback').textContent=simulation.actionError || simulation.error ||
+    (simulation.loading?'Đang tính mô phỏng…':'');
 }
 
 async function loadOperation(faults=[], reset=false) {
   if (simulation.loading) return;
   simulation.loading=true;
-  simulation.error='';
+  const action=reset || faults.length>0;
+  if (action) simulation.actionError='';
   updateFaultControls();
   showSimulationFrame();
+  let failure='Không kết nối được với máy chủ mô phỏng. Kiểm tra kết nối rồi thử lại.';
   try {
     const response=await fetch('/api/live-operation',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({session:simulation.session,faults,reset})
     });
-    if (!response.ok) throw new Error('Simulation request failed');
+    failure=response.status>=400 && response.status<500
+      ? 'Máy chủ từ chối yêu cầu mô phỏng (HTTP '+response.status+'). Kiểm tra thao tác rồi thử lại.'
+      : 'Máy chủ gặp lỗi khi xử lý mô phỏng. Vui lòng thử lại.';
+    if (!response.ok) throw new Error(failure);
     const result=await response.json();
     if (reset || simulation.session!==result.session) {
       simulation.faults.clear();
       simulation.lab={};
     }
+    simulation.error='';
     simulation.session=result.session;
     simulation.frame=result.frame;
     simulation.tags=result.tags;
@@ -1102,7 +1125,8 @@ async function loadOperation(faults=[], reset=false) {
     }
     for (const fault of faults) simulation.faults.add(fault);
   } catch {
-    simulation.error='Không tải được dữ liệu mô phỏng. Kiểm tra máy chủ Python rồi thử lại.';
+    if (action) simulation.actionError=failure;
+    else simulation.error=failure;
   } finally {
     simulation.loading=false;
     refreshSimulation();
@@ -1432,17 +1456,19 @@ function highlight(id) {
 let drag=null, suppressClick=false;
 function setupEvents() {
   setupOperationDrag($('operation-window'));
+  $('operation-window').addEventListener('change',e=>{
+    if (e.target.name==='simulation-fault') {
+      simulation.actionError='';
+      updateFaultControls();
+    }
+  });
   $('operation-window').addEventListener('click',e=>{
     if (e.target.closest('[data-simulation-close]')) {
       simulation.asset=null;
       renderOperationWindow();
     } else if (e.target.closest('[data-inject-faults]') && simulation.frame && !simulation.loading) {
       const selectedFaults=[...$('simulation-faults').querySelectorAll('input:checked:not(:disabled)')];
-      if (!selectedFaults.length) {
-        $('simulation-feedback').textContent='Chọn ít nhất một lỗi để áp dụng.';
-        return;
-      }
-      loadOperation(selectedFaults.map(input=>input.value));
+      if (selectedFaults.length) loadOperation(selectedFaults.map(input=>input.value));
     } else if (e.target.closest('[data-reset-operation]') && !simulation.loading) {
       for (const input of $('simulation-faults').querySelectorAll('input')) input.checked=false;
       loadOperation([],true);
@@ -1483,7 +1509,7 @@ function setupEvents() {
     paused=!paused;
     document.body.classList.toggle('paused',paused);
     $('pause').setAttribute('aria-pressed',paused);
-    $('pause').textContent=paused?'Tiếp tục':'Tạm dừng';
+    $('pause').textContent=paused?'Tiếp tục hoạt ảnh':'Tạm dừng hoạt ảnh';
   });
   $('demo').addEventListener('click',()=>{
     demoState.enabled=!demoState.enabled;
@@ -1561,7 +1587,7 @@ try {
     if (location.protocol!=='file:') {
       loadOperation();
       setInterval(()=>{
-        if (!simulation.session || simulation.asset || /^Z0[1-4]-L0[12]/.test(selected)) loadOperation();
+        loadOperation();
       },1000);
     }
   }
