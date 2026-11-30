@@ -58,6 +58,8 @@ py -3 -m unittest discover -s tests -v
 ## Hiện trạng mô phỏng
 
 - **4 zone, 7 dây chuyền, 33 cụm thiết bị, 68 kịch bản và 448 tag.**
+- **76 test tự động**, gồm 5 ca nghiệm thu chéo. Vân tay vật liệu và nhiệt/chất lượng đều khớp 68/68 ca.
+- **448/448 tag có `assumed: true`** (238 vận hành, 207 cảnh báo, 3 lab). Số đo và ngưỡng chưa được hiệu chỉnh theo dữ liệu nhà máy.
 - Explorer hiển thị số đo và cảnh báo mô phỏng theo thời gian thực, hỗ trợ chèn lỗi và quan sát sự cố lan giữa các thiết bị.
 - Có thể xuất kết quả kịch bản dưới dạng JSON để phân tích hoặc thử tích hợp.
 

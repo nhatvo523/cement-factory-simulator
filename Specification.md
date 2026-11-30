@@ -1500,7 +1500,7 @@ Các phép suy ra Pha A chỉ tác động dữ liệu công bố. Chi tiết t�
 
 ### Z02 và RM-201 — Pha B, ghép nhiệt
 
-Cấu hình plant bật `thermal_coupling.enabled` mặc định. Tắt cờ dùng lại solver Pha A. Khi bật, vùng nung tiến về nhiệt độ mục tiêu theo hệ bậc một (240 s), với hiệu chỉnh theo suất nhiên liệu, nhiệt thu hồi cooler chia gió thứ cấp/gió ba và tải liệu. Nhiệt thực ở đầu bước tham gia phép tính nhiệt thu hồi ở bước đó. Nhiệt khí tầng cao nhất PH-301 tiến về giá trị từ nhiệt vùng nung với hằng số 180 s.
+Cấu hình plant bật `thermal_coupling.enabled` mặc định. Tắt cờ dùng lại solver Pha A. Kiểm thử đối chiếu đủ 65/65 ca gốc với fixture Pha A khi tắt cờ. Khi bật, vùng nung tiến về nhiệt độ mục tiêu theo hệ bậc một (240 s), với hiệu chỉnh theo suất nhiên liệu, nhiệt thu hồi cooler chia gió thứ cấp/gió ba và tải liệu. Nhiệt thực ở đầu bước tham gia phép tính nhiệt thu hồi ở bước đó. Nhiệt khí tầng cao nhất PH-301 tiến về giá trị từ nhiệt vùng nung với hằng số 180 s.
 
 Free lime là thuộc tính clinker qua KL-301, CL-301 và SL-302, suy từ nhiệt độ và thời gian lưu xấp xỉ theo tải. SL-302 xuất theo nồng độ đầu bước của kho khuấy lý tưởng rồi pha trộn clinker mới theo khối lượng khô còn lại, tạo độ làm trơn phụ thuộc tồn kho. Mẫu tại CL-301 lấy mỗi 600 s khi có clinker mới và phát sau 300 s qua `lab`, với thời điểm lấy và trả. Giá trị free lime không chặn lò, không đổi tải hay mác Z03. Tác động chất lượng tới Z03 cần cơ chế riêng để duyệt.
 
@@ -1552,11 +1552,36 @@ BC-501 công bố tốc độ thực của băng và proxy tốc độ pulley ch
 
 ## 4. Trạng thái triển khai
 
-Plant mặc định gồm 4 zone, 7 line và 33 cụm thiết bị. Có 68 ca mô phỏng đăng ký. Catalog mặc định có 448 tag, gồm 238 tag vận hành, 207 cảnh báo và 3 tag lab (free lime và hai kênh Blaine). Z01 có 73/47/0, Z02 có 58/70/1, Z03 có 62/60/2, Z04 gồm SL-401 có 45/30/0, theo thứ tự vận hành/cảnh báo/lab.
+Plant mặc định gồm 4 zone, 7 line, 33 cụm thiết bị và 68 ca mô phỏng đăng ký. Catalog có 448 tag. Cả 448/448 tag đều có `assumed: true` và chưa được hiệu chỉnh theo dữ liệu nhà máy.
+
+| Zone | Vận hành | Cảnh báo | Lab | Tổng |
+|---|---:|---:|---:|---:|
+| Z01 | 73 | 47 | 0 | 120 |
+| Z02 | 58 | 70 | 1 | 129 |
+| Z03 | 62 | 60 | 2 | 124 |
+| Z04, gồm SL-401 để tránh đếm hai lần | 45 | 30 | 0 | 75 |
+| **Tổng** | **238** | **207** | **3** | **448** |
 
 Explorer chạy live ở bước 1 s, lưu phiên trong bộ nhớ máy chủ. CLI export chạy theo bước 60 s của plant mặc định. API và export dùng catalog làm allowlist, còn trạng thái nội bộ và sự kiện có thể xem qua `ground_truth` khi bật chẩn đoán.
 
 PC-301 bổ sung áp gauge cửa ra, ΔP buồng và lưu lượng gió ba dưới dạng tín hiệu thụ động. Áp gauge suy theo draft CF-301, ΔP theo bình phương lưu lượng CF-301, gió ba theo tích tỷ lệ lưu lượng quạt cooler và ID fan. Các hệ số và ngưỡng đều giả định. H/HH áp dụng theo quạt hút đã ổn định. L/LL gió ba chỉ đánh giá khi lưu lượng nhiên liệu vật lý PC-301 dương. Damper PC-301 chờ nguồn phản hồi độc lập.
+
+### Công suất truyền động Z01/Z02
+
+CR-101, RM-201, RC-101, FN-201, KL-301 và CF-301 công bố kW ước tính theo `√3 × V_kV × I_A × cosφ(tải)`. Dòng nguồn lấy trước nhiễu đầu đo, kW có RNG theo tag riêng. KL-301 dùng giả định cho truyền động lò. Cảnh báo tiếp tục dùng dòng, gồm H 390 A đã duyệt cho CF-301. Mức này cao hơn 5 A so với 110% định mức giả định 350 A (385 A) và được giữ để duy trì hành vi cảnh báo hiện tại trong khi chờ hiệu chỉnh bằng dữ liệu nhà máy. [Thông số và cơ sở](Sensor-Audit.md#công-suất-điện-ước-tính-z01z02)
+
+| Zone | Tag công suất ước tính | Normal (kW) |
+|---|---|---:|
+| Z01 | `CR-101.main_motor.power_kw` | 145,5 |
+| Z01 | `RM-201.main_motor.power_kw` | 1.418,3 |
+| Z01 | `RC-101.scraper_chain.power_kw` | 35,9 |
+| Z01 | `FN-201.fan_drive.power_kw` | 104,7 |
+| Z02 | `KL-301.kiln_drive.power_kw` | 205,6 |
+| Z02 | `CF-301.fan_drive.power_kw` | 1.561,3 |
+
+### Cảnh báo theo chế độ
+
+Cảnh báo nhiệt cao H/HH của cuộn dây và ổ trục vẫn được đánh giá khi thiết bị dừng. Cảnh báo dòng điện, rung và áp suất dầu áp dụng khi thiết bị chạy ổn định, được che khi dừng hoặc đang khởi động. Tín hiệu có chất lượng BAD che cảnh báo quá trình liên kết và phát cảnh báo đầu đo riêng nếu catalog có khai báo. Cảnh báo công bố không ra lệnh trip. Một số kênh có permissive riêng theo công đoạn, ví dụ ΔP cao của máy nghiền xi măng theo trạng thái quạt.
 
 ### Giới hạn đã biết
 
@@ -1575,7 +1600,11 @@ Nếu bắt đầu ở 20%, lấy lượng ra khoảng 100 t/h và giả định
 
 Thời điểm thực còn phụ thuộc tồn trên băng, thời điểm chèn lỗi, giới hạn thu hồi và dao động tải. Với lượng vào còn một nửa, kho có thể giữ một lượng đệm nhỏ khi RC-101 đã bị giới hạn bởi liệu sẵn có.
 
-### Độ trễ điểm đo
+CR-101 dùng dòng tham chiếu 140 A, khoảng 97% định mức 145 A, tương ứng 145,5 kW. Trung vị dòng vật lý baseline bước 60 s sau 10 phút là khoảng 143,7 A.
+
+CF-301 đưa lưu lượng khí về 0 ngay trong bước có trip và tính draft theo bình phương lưu lượng. Solver hiện chưa có hằng số thời gian riêng cho coast-down của quạt hoặc suy giảm áp suất ống. Hằng số 0,25 s của tag draft thuộc lớp công bố. Mốc giảm draft sau một bước 1 s là đặc trưng mô phỏng chưa hiệu chỉnh.
+
+#### Độ trễ điểm đo
 
 Hai kênh công bố có `transport_delay_s` khác 0.
 
@@ -1586,13 +1615,7 @@ Hai kênh công bố có `transport_delay_s` khác 0.
 
 Các điểm giao xuyên zone thiếu tag đo đầu nhận được hoãn. Bỏ đề xuất 3 s ở đầu ghi CL-301. Buffer BC-101 thuộc solver. Test cân bằng mức dùng lưu lượng và tồn solver tại bước gốc.
 
-### Công suất truyền động Z01/Z02
-
-CR-101, RM-201, RC-101, FN-201, KL-301 và CF-301 công bố kW ước tính theo `√3 × V_kV × I_A × cosφ(tải)`. Dòng nguồn lấy trước nhiễu đầu đo, kW có RNG theo tag riêng. KL-301 dùng giả định cho truyền động lò. Cảnh báo tiếp tục dùng dòng, gồm H 390 A đã duyệt cho CF-301. Mức này cao hơn 5 A so với 110% định mức giả định 350 A (385 A) và được giữ để duy trì hành vi cảnh báo hiện tại trong khi chờ hiệu chỉnh bằng dữ liệu nhà máy. [Thông số và cơ sở](Sensor-Audit.md#công-suất-điện-ước-tính-z01z02)
-
-CF-301 đưa lưu lượng khí về 0 ngay trong bước có trip và tính draft theo bình phương lưu lượng. Solver hiện chưa có hằng số thời gian riêng cho coast-down của quạt hoặc suy giảm áp suất ống. Hằng số 0,25 s của tag draft thuộc lớp công bố. Mốc giảm draft sau một bước 1 s là đặc trưng mô phỏng chưa hiệu chỉnh.
-
-### Vòng thay đổi solver sau
+#### Vòng thay đổi solver sau
 
 - Điều khiển cấp liệu hoặc thu hồi theo mức ST-101 và nhu cầu BN-101. Hiện kho thiếu cơ chế điều hòa chênh lệch cấp–rút theo mức.
 - Hiệu chỉnh quan hệ tải–dòng của RC-101 để tải baseline tiến về khoảng 85% định mức. Kiểm tra ảnh hưởng lên thu hồi liệu và các vân tay solver trong vòng thay đổi đó.
@@ -1600,7 +1623,7 @@ CF-301 đưa lưu lượng khí về 0 ngay trong bước có trip và tính dra
 - Bảo vệ trip ổ trục CM-401A/B.
 - Buffer và vận chuyển từng bao.
 
-### Chưa làm trong bản này
+#### Hạng mục hoãn
 
 - Độ trễ vận chuyển xuyên zone.
 - Phản hồi damper PC-301.
@@ -1608,17 +1631,24 @@ CF-301 đưa lưu lượng khí về 0 ngay trong bước có trip và tính dra
 - Điều chỉnh severity trên giao diện/API.
 - Hiệu chỉnh tham số và ngưỡng cảnh báo theo dữ liệu historian.
 
-### Đề xuất nghiệm thu chéo toàn nhà máy
+## 5. Nghiệm thu chéo toàn nhà máy
 
-Các ca dưới đây là thiết kế kiểm tra, chờ duyệt. Chạy từ cấu hình mặc định 48 t, lấy baseline cùng seed làm đối chứng. Dùng bước 1 s quanh các chuyển tiếp cần kiểm tra thứ tự và bước 60 s cho xu hướng dài. So số đo SCADA, đối chiếu trạng thái và cân bằng từ `ground_truth` trong kiểm thử.
+Bộ mặc định có **76 test**, gồm năm ca trong [`SlowCrossZoneAcceptanceTest`](tests/test_cross_zone_acceptance.py). Hai vân tay solver đều khớp **68/68 ca** với tồn ST-101 ghim 35 t. Các ca nghiệm thu dùng tồn mặc định 48 t, baseline cùng seed và cùng bước tính. Bước 1 s kiểm phản ứng nhanh và bước 60 s kiểm diễn biến dài. Cân bằng khô và nước, tồn âm và lượng xuất vượt tồn khả dụng được kiểm từng bước với dung sai 10⁻⁸ t. Các ngưỡng dưới đây là **đặc trưng sim, chưa hiệu chỉnh**.
 
-| Ca đề xuất | Thời lượng và sự kiện | Tín hiệu so sánh | Tiêu chí đạt |
+| Ca và tên test | Tiêu chí chính |
+|---|---|
+| CF-301 trip · `test_cf301_trip_propagates_through_kiln_raw_mill_and_clinker_buffer` | Trip lúc 600 s. Sau 1 s dòng ≤ 1 A và độ lớn draft ≤ 100 Pa. Nhiệt PH giảm ≥ 20 °C đến 660 s, cấp RM giảm ≥ 20% đến 1.081 s. SL-302 cạn trong 4.620–4.740 s. Hai CM hết cấp mới (≤ 0,1 t/h) tại 4.800, 6.000 và 7.200 s. Xuất rời ≥ 90% baseline tại 6.000 và 7.200 s. |
+| RM-201 thiếu nhiệt · `test_rm201_heat_shortage_changes_feed_and_internal_meal_moisture` | Chèn tại 600 s. Mức 0,75 giảm cấp 10–25%, tăng nhiệt khí ra ≥ 10 °C và giữ ẩm ra 0,50% ± 0,05 điểm phần trăm tại 660 s. Mức 0,15 cho cấp 48 ± 0,1 t/h, ẩm ra ≥ 3% và cờ liệu ẩm tại 601 s. Ẩm tồn SL-301 tăng ≥ 0,05 điểm phần trăm tại 660 s. Hai kênh độ ẩm đọc từ solver. |
+| SP-401A suy giảm · `test_sp401a_efficiency_ramp_changes_recycle_and_load_without_trip` | Tăng dòng phân ly ≥ 0,5 A tại 720 s. Tại 1.140 s, hồi lưu tăng ≥ 5 t/h, dòng SP ≥ 4 A, ΔP ≥ 120 Pa, dòng CM-A ≥ 10 A, công suất ≥ 60 kW. RUN giữ, TRIP tắt. Thành phẩm A giảm ≥ 1 t/h, B lệch ≤ 1%, Blaine lệch ≤ 2 m²/kg. Kiểm cân bằng ô A. |
+| PK-501 kẹt · `test_pk501_jam_stops_bags_and_preserves_bulk_dispatch` | Kẹt lúc 600 s. Đến 601 s lỗi bật, dòng ≤ 1 A và bộ đếm bao khóa. BC nhận hết xung đến 625 s, bao/phút về 0 đến 665 s. Tại 1.081 s, tồn ô A tăng ≥ 4 t so với baseline, FD-502 lệch ≤ 1%. |
+| Sự cố liên tiếp · `test_successive_faults_preserve_state_and_keep_bulk_route_supplied` | CF trip, SP-A trip và PK kẹt lúc 600/1.500/2.400 s. Dòng từng máy ≤ 1 A sau 1 s và phản hồi lỗi bật trong 5 s. Lỗi trước còn hiệu lực, đầu ra SP-A ≤ 0,1 t/h tại 1.501 s, bao/phút về 0 đến 2.465 s. Khi SL-302 còn liệu, CM-B giữ ≥ 90% baseline tại 4.800, 6.000 và 7.200 s. Xuất rời giữ ≥ 90% tại 6.000 và 7.200 s. |
+
+### Hai ca khảo sát nguồn liệu
+
+Hai ca sau là số liệu khảo sát bước 60 s.
+
+| Ca | Thời lượng và sự kiện | Tín hiệu so sánh | Kết quả khảo sát |
 |---|---|---|---|
-| CF-301 trip | 120 phút, chèn lúc 10 phút | CF RUN/TRIP, A/kW, draft, PH nhiệt tầng trên, khí vào/ra RM, mức SL-301/302, dòng cấp CM và xuất Z04 | CF trip và tải điện giảm, mất draft trước khi nhiệt suy rõ. RM giảm khả năng sấy. Tồn silo đệm các tuyến nhận liệu, còn khả năng xuất Z04 tuân theo tồn từng ô. Dừng lò che điều kiện bypass của hệ nghiền liệu |
-| Thiếu nhiệt RM-201 | 90 phút, giảm khí/nhiệt từ phút 10, dùng hai mức thiếu | Khí vào/ra RM, lưu lượng WF, trạng thái mill, ẩm và chất lượng SL-301 trong chẩn đoán | Thiếu vừa giảm lưu lượng và giữ ẩm đích trong dung sai solver. Thiếu sâu có thể vượt ẩm đích và đánh dấu liệu ẩm trước khi tồn SL-301 phản ánh chất lượng mới |
-| SP-401A suy giảm | 90 phút, ramp từ phút 10 | Tốc độ, A, ΔP SP-A, A/kW CM-A, hồi lưu nội bộ, Blaine lab, mức SL-401 A/B | Hồi lưu và tải quan sát tăng theo ramp, RUN giữ, TRIP tắt. Blaine kỳ vọng ổn định trong sai số lab. Ô A phản ánh dòng sản phẩm, tuyến B chỉ phản ứng qua nguồn hay tồn dùng chung |
-| PK-501 kẹt | 90 phút, phút 10 | Bit lỗi PK, dòng và bao/phút, bộ đếm PK/BC/LD, FD-501/502 và mức hai ô SL-401 | PK ngừng tạo bao, xung đã phát còn tới BC trong cửa sổ 20 s. Ô A ngừng rút và có thể tích lũy; nhánh rời tiếp tục theo tồn B và lịch đổi xe |
-| Trip nối tiếp | 120 phút, CF-301 phút 10, SP-401A phút 25, PK-501 phút 40 | RUN/TRIP và dòng từng thiết bị, nhiệt RM/CM, mức SL-302 và hai ô SL-401, lưu lượng xuất | Sự kiện đúng thứ tự, mỗi thiết bị phản ánh đúng trip, nhiệt và tồn phản ứng theo thời gian. Lỗi sau không xóa lỗi trước và không xuất kho vượt số dư |
 | Crusher dừng | 90 phút, phút 10 | Lưu lượng BC, mức và L/LL ST, lưu lượng RC, mức BN và cấp RM | L/LL theo thứ tự, tiếp theo là hết liệu và suy giảm hạ nguồn. Lượt khảo sát bước 60 s cho L/LL/cạn kho lúc **19/29/40 phút** từ đầu ca, tức **9/19/30 phút** sau lỗi |
 | Thiếu nguồn một nửa | 90 phút, giới hạn crusher 50 t/h từ phút 10 | Cùng điểm đo ca crusher dừng, thêm dấu hiệu RC bị giới hạn bởi tồn đầu bước | L/LL xuất hiện muộn hơn ca mất cấp hoàn toàn. Lượt khảo sát bước 60 s cho L/LL lúc **26/46 phút** từ đầu ca. RC bắt đầu dùng hết tồn khả dụng tại **68 phút** (sau lỗi **58 phút**). Lượng vào tiếp diễn giữ tồn cuối bước khoảng 0,8 t, vì vậy chưa chạm 0 t |
 
