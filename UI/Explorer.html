@@ -622,6 +622,11 @@ function renderNode(n) {
     ((!custom && (demoState.enabled || isAsset || ['Z01-L01','Z01-L02','Z02-L01'].includes(d.parent))) ? '<circle class="status-dot" cx="'+(n.x+n.w-10)+'" cy="'+(n.y+12)+'" r="3.4"/>' : '')+'</g>';
 }
 const routeClearance = 6;
+const arrowApproach = 22;
+const terminalLength = points => {
+  const [a,b]=points.slice(-2);
+  return Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1]);
+};
 const sameCoordinate = (a,b) => Math.abs(a-b) < 1e-6;
 const between = (value,a,b) => value >= Math.min(a,b)-1e-6 && value <= Math.max(a,b)+1e-6;
 const segmentAxis = ([a,b]) => sameCoordinate(a[0],b[0]) ? 1 : 0;
@@ -696,9 +701,9 @@ function blockPorts(n,other,lead) {
   return ports;
 }
 
-function orthogonalRoute(a,b,blocks,used,width,height,lead) {
-  const sources=blockPorts(a,b,lead), targets=blockPorts(b,a,lead);
-  const clearance=n=>n===a || n===b ? lead : routeClearance;
+function orthogonalRoute(a,b,blocks,used,width,height,lead,targetLead=lead) {
+  const sources=blockPorts(a,b,lead), targets=blockPorts(b,a,targetLead);
+  const clearance=n=>n===a ? lead : n===b ? targetLead : routeClearance;
   const xs=[8,width-8], ys=[8,height-8];
   for (const n of blocks) {
     const pad=clearance(n);
@@ -807,6 +812,12 @@ function diagramRoutes(diagram) {
     if (!prescribed) points=orthogonalRoute(a,b,blocks,used,diagram.width,diagram.height,
       diagram.portLead || routeClearance);
     if (points.length<2) return null;
+    // Keep the arrowhead on a straight segment even when the shortest route hugs the block.
+    if (points.length>2 && terminalLength(points)<arrowApproach) {
+      const approach=orthogonalRoute(a,b,blocks,used,diagram.width,diagram.height,
+        diagram.portLead || routeClearance,arrowApproach);
+      if (approach.length>=2) points=approach;
+    }
     used.push(...routeSegments(points));
     const path='M'+points[0].join(' ')+points.slice(1).map((point,i)=>
       (sameCoordinate(point[0],points[i][0])?'V'+point[1]:'H'+point[0])).join('');
@@ -866,14 +877,15 @@ const flowLayer = kind => ['gas','heat','recycle','control'].includes(kind) ? ki
 function svgDiagram(diagram) {
   const paths = diagramRoutes(diagram);
   const labels = diagramLabels(diagram,paths);
-  const markers = Object.entries(flowColors).map(([kind,color])=>'<marker id="arrow-'+kind+'" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto" viewBox="0 0 7 7"><path fill="'+color+'" d="M0 0 7 3.5 0 7Z"/></marker>').join('');
+  const markers = Object.entries(flowColors).flatMap(([kind,color])=>[7,3.5].map(size=>'<marker id="arrow-'+kind+(size===7?'':'-short')+'" markerWidth="'+size+'" markerHeight="'+size+'" refX="7" refY="3.5" orient="auto" viewBox="0 0 7 7"><path fill="'+color+'" d="M0 0 7 3.5 0 7Z"/></marker>')).join('');
   const routes = diagram.edges.map((e,i)=>{
     if (!paths[i]) return '';
-    const {path} = paths[i];
+    const {path,points} = paths[i];
+    const arrow=e.kind+(terminalLength(points)<16?'-short':'');
     const airflowReduced = isFaultDemo() && [e.from,e.to].some(id=>id==='FN-201' || id===rawSupport) && e.kind==='gas';
     const blocked = demoState.enabled && demoState.scenario==='idle' && [e.from,e.to].some(id=>['BC-501','Z04-L01-P03','Z04-L01'].includes(id));
     const color=flowColors[e.kind];
-    return '<g data-layer="'+flowLayer(e.kind)+'" data-edge="'+i+'" data-from="'+esc(e.from)+'" data-to="'+esc(e.to)+'"><path class="edge-line" style="--flow:'+color+'" data-kind="'+e.kind+'" d="'+path+'" marker-end="url(#arrow-'+e.kind+')"><title>'+esc(e.label || title(e.from)+' → '+title(e.to))+'</title></path>'+
+    return '<g data-layer="'+flowLayer(e.kind)+'" data-edge="'+i+'" data-from="'+esc(e.from)+'" data-to="'+esc(e.to)+'"><path class="edge-line" style="--flow:'+color+'" data-kind="'+e.kind+'" d="'+path+'" marker-end="url(#arrow-'+arrow+')"><title>'+esc(e.label || title(e.from)+' → '+title(e.to))+'</title></path>'+
       (!blocked?'<path class="flow-motion" style="--flow:'+color+(airflowReduced?';animation-duration:4s':'')+'" d="'+path+'"/>':'')+'</g>';
   }).join('');
   const annotations=labels.map((label,i)=>{
