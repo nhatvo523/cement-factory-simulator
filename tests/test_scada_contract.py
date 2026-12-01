@@ -79,6 +79,8 @@ class ScadaContractTest(unittest.TestCase):
                 truth = get("/api/operation?fault=kiln_id_fan_trip@600&ground_truth=true")
                 event_frame = truth["frames"][10]
                 diagnostics = event_frame["ground_truth"]
+                self.assertEqual(operation["frames"][10]["measurements"]["RM-201"]["RM-201.fresh_inlet_tph"],
+                                 diagnostics["equipment"]["drying_mill"]["fresh_inlet_tph"])
                 self.assertEqual(diagnostics["events"][0]["target"], "kiln_id_fan.fan_drive.trip")
                 self.assertTrue(diagnostics["equipment"]["kiln_id_fan"]["trip_reason"])
                 self.assertNotIn("ground_truth", operation["frames"][10])
