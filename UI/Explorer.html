@@ -1130,11 +1130,14 @@ function updateReadingRows(container,readings) {
   for (const row of rows.values()) row.remove();
 }
 
-function showActiveAlarms(tags,values) {
+function showActiveAlarms(tags,values,readings,dispatchLockout) {
   const section=$('simulation-alarms');
   const list=section.querySelector('ul');
   const active=tags.filter(tag=>tag.channel==='alarm' && values?.[tag.tag_id]);
-  const keys=JSON.stringify(active.map(tag=>tag.tag_id));
+  const trip=tags.find(tag=>tag.source?.transform==='trip' && readings?.[tag.tag_id]===true);
+  const tripLabel=trip && (dispatchLockout && trip.device_id==='WS-502'
+    ? 'Mất tín hiệu cân xe' : operationLabels.TRIPPED);
+  const keys=JSON.stringify([trip?.tag_id,tripLabel,dispatchLockout,...active.map(tag=>tag.tag_id)]);
   if (list.dataset.keys===keys) return;
   list.dataset.keys=keys;
   const rows=active.map(tag=>{
@@ -1150,6 +1153,14 @@ function showActiveAlarms(tags,values) {
     row.append(level,description.length?'· '+description.join(' · '):'');
     return row;
   });
+  for (const label of [dispatchLockout,tripLabel].filter(Boolean)) {
+    const row=document.createElement('li');
+    row.dataset.activeAlarm='';
+    const status=document.createElement('strong');
+    status.textContent=label;
+    row.append(status);
+    rows.unshift(row);
+  }
   if (!rows.length) {
     const empty=document.createElement('li');
     empty.textContent='Không có cảnh báo.';
@@ -1181,7 +1192,11 @@ function showSimulationFrame() {
     return [tag.tag_id,measurementLabel(tag),sample?formatMeasurement(sample.value,tag)+' '+tag.unit:'Chờ kết quả',
       sample?formatMeasurement(sample.sampled_at_s,tag)+' s':'—',sample?formatMeasurement(sample.reported_at_s,tag)+' s':'—'];
   });
-  showActiveAlarms(tags,frame?.alarms?.[simulation.asset]);
+  const scale=frame?.measurements?.['WS-502'];
+  const dispatchLockout=['WS-502','FD-502','SP-502'].includes(simulation.asset)
+    && scale?.['WS-502.trip_feedback']===true && scale?.['WS-502.load_cell.signal_quality']==='BAD'
+    ? 'Khóa nạp xi măng rời do mất tín hiệu cân' : '';
+  showActiveAlarms(tags,frame?.alarms?.[simulation.asset],readings,dispatchLockout);
   updateReadingRows($('measurement-readings'),rows);
   updateReadingRows($('lab-readings'),labRows);
 }
@@ -1260,8 +1275,9 @@ function showLiveEquipmentState() {
       const tags=simulation.tags.filter(tag=>tag.device_id===key && tag.source.section==='equipment');
       const run=tags.find(tag=>tag.source.transform==='run');
       const trip=tags.find(tag=>tag.source.transform==='trip');
-      if (!run || !trip || !measurements[key]) return [];
-      return [[key,measurements[key][trip.tag_id]?'TRIPPED':measurements[key][run.tag_id]?'RUNNING':'STOPPED']];
+      if (trip && measurements[key]?.[trip.tag_id]===true) return [[key,'TRIPPED']];
+      if (!run || !measurements[key]) return [];
+      return [[key,measurements[key][run.tag_id]?'RUNNING':'STOPPED']];
     });
     node.classList.toggle('live-running',states.length>0 && states.every(([,state])=>state==='RUNNING'));
     node.classList.toggle('live-trip',states.some(([,state])=>state==='TRIPPED'));
