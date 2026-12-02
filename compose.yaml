@@ -19,7 +19,54 @@ services:
     network_mode: none
     profiles: ["test"]
 
+  mosquitto:
+    image: eclipse-mosquitto:2
+    profiles: ["telemetry"]
+    volumes:
+      - ./docker/telemetry/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  tdengine:
+    image: tdengine/tsdb:latest
+    hostname: tdengine
+    profiles: ["telemetry"]
+    ports:
+      - "127.0.0.1:${TDENGINE_UI_PORT:-6060}:6060"
+    volumes:
+      - cement-factory-tdengine:/var/lib/taos
+
+  telemetry:
+    build:
+      context: .
+      dockerfile: docker/telemetry/Dockerfile
+    profiles: ["telemetry"]
+    depends_on:
+      demo:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+      tdengine:
+        condition: service_started
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    profiles: ["telemetry"]
+    depends_on:
+      - tdengine
+    environment:
+      GF_PLUGINS_PREINSTALL_SYNC: tdengine-datasource
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_DASHBOARDS_MIN_REFRESH_INTERVAL: 1s
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - cement-factory-grafana:/var/lib/grafana
+      - ./docker/telemetry/provisioning:/etc/grafana/provisioning:ro
+      - ./docker/telemetry/dashboards:/var/lib/cement-dashboards:ro
+
 volumes:
   cement-factory-runs:
     name: cement-factory-runs
     external: true
+  cement-factory-tdengine:
+  cement-factory-grafana:

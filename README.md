@@ -132,3 +132,43 @@ Tham khảo quy trình sản xuất xi măng Portland trong [EPA AP-42, mục 11
 - Mô hình tính lưu lượng, tồn kho, hồi lưu và tương tác nhiệt ở mức giản lược. Các tham số vận hành là giả định kỹ thuật và cần hiệu chỉnh bằng dữ liệu nhà máy.
 
 [Đặc tả kỹ thuật và giới hạn mô hình](Specification.md#4-trạng-thái-triển-khai)
+## Giám sát mô phỏng bằng Grafana
+
+Chạy từ thư mục gốc. Nếu chưa có volume xuất JSON, chạy `docker volume create cement-factory-runs` trước.
+
+```powershell
+docker compose --profile telemetry up -d --build
+docker compose --profile telemetry ps
+```
+
+1. Mở Explorer tại http://localhost:8000 và giữ tab này mở để phiên live cập nhật.
+2. Mở Grafana tại http://localhost:3000/d/cement-factory-live. Đăng nhập lần đầu bằng `admin` / `admin` hoặc mật khẩu đã đặt qua `GRAFANA_ADMIN_PASSWORD`.
+3. Chèn lỗi **CF-301 trip** trong Explorer. Theo dõi dòng điện, trạng thái trip, nhiệt khí PH-301 và lưu lượng liệu mới vào RM-201 trên dashboard.
+
+Bridge lấy mẫu phiên Explorer hoạt động gần nhất, khoảng một giây một lần. Mỗi thiết bị có một bản tin JSON riêng, gửi với QoS 1 theo cấu trúc `factory/<zone>/<line>/<process>/<equipment>`. Ví dụ CF-301 dùng `factory/Z02/L01/P02/CF-301`. Các trường `measurements` và `alarms` trong payload chứa trực tiếp mã tag và giá trị của thiết bị đó. Đăng ký `factory/+/+/+/+` để nhận toàn nhà máy hoặc `factory/Z02/#` để nhận riêng Z02.
+
+Ánh xạ nằm trong [equipment-topics.json](docker/telemetry/equipment-topics.json). Thiết bị tham gia nhiều công đoạn có một topic theo công đoạn chính. Silo dùng chung SL-401 dùng `factory/Z04/L00/P01/SL-401`, với `L00` là mã dành riêng cho tài sản dùng chung trong MQTT.
+
+TDengine dùng một database `cement` cho cả nhà máy. Mỗi cặp zone và line có một supertable, ví dụ `cement.z02_l01`, và mỗi thiết bị có một bảng con, ví dụ `cement.cf_301`. Mỗi dòng là một tag tại thời điểm lấy mẫu, với khóa `ts + tag_id`. Dữ liệu mới giữ 30 ngày. Nếu đã dùng cấu trúc cũ, `cement.signals` và các database `cement_z01` đến `cement_z04` vẫn có thể được dùng để tra lịch sử.
+
+Dashboard Grafana đọc các bảng mới và mặc định hiển thị 15 phút gần nhất. Khi Explorer ngừng cập nhật, bridge bỏ qua mẫu trùng và đồ thị dừng có điểm mới.
+
+Dashboard từng khu vực có bộ lọc **Line → Equipment → Tín hiệu**. Bảng giá trị gần nhất hiển thị mẫu cuối cùng đến thời điểm kết thúc khoảng xem, kèm thời điểm đo. Biểu đồ, lịch sử tín hiệu và lịch sử cảnh báo dùng đúng khoảng xem đã chọn. Mở Explorer để có mẫu mới, hoặc mở rộng khoảng xem để xem dữ liệu đã lưu.
+
+| Khu vực | Dashboard |
+| --- | --- |
+| Z01 Chuẩn bị nguyên liệu | [Mở Z01](http://localhost:3000/d/cement-z01) |
+| Z02 Sản xuất clinker | [Mở Z02](http://localhost:3000/d/cement-z02) |
+| Z03 Nghiền xi măng | [Mở Z03](http://localhost:3000/d/cement-z03) |
+| Z04 Đóng bao và xuất hàng | [Mở Z04](http://localhost:3000/d/cement-z04) |
+
+Bảng thiết bị lưu giá trị số trong `reading`, trạng thái chữ trong `reading_text` và giữ giá trị chưa có mẫu dưới dạng `NULL`. Kết quả lab được gửi trong `lab` khi solver trả kết quả, lưu cùng bảng thiết bị với `channel = 'lab'` và hai mốc `sampled_at_s`, `reported_at_s`.
+
+Supertable `cement.alarms` lưu lịch sử chuyển trạng thái cảnh báo và phản hồi trip. Các bảng con có tên theo zone, line và thiết bị, ví dụ `alarm_z02_l01_cf_301`. Cột `active` là `true` lúc phát sinh và `false` lúc trở về bình thường. Các mẫu liên tiếp cùng trạng thái không tạo thêm sự kiện. Truy vấn lịch sử có thể lọc theo `zone_id`, `line_id`, `process_id`, `device_id` và `session_id`.
+
+Giao diện TDengine (taosExplorer) mở tại http://localhost:6060 với tài khoản mặc định `root` / `taosdata`. Đổi cổng bằng biến `TDENGINE_UI_PORT`. Mosquitto và các cổng cơ sở dữ liệu TDengine chỉ dùng trong mạng Compose. Grafana mở trên localhost, đổi cổng bằng biến `GRAFANA_PORT`. Lần chạy đầu cần mạng để tải plugin nguồn dữ liệu TDengine. Lịch sử TDengine và cấu hình Grafana nằm trong các volume riêng.
+
+```powershell
+docker compose --profile telemetry stop
+docker compose --profile telemetry start
+```

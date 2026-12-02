@@ -1,0 +1,280 @@
+{
+  "uid": "cement-factory-live",
+  "title": "Cement Factory · Giám sát mô phỏng",
+  "schemaVersion": 39,
+  "refresh": "2s",
+  "tags": ["cement-factory"],
+  "links": [
+    {
+      "type": "dashboards",
+      "title": "Chuyển khu vực",
+      "tags": ["cement-factory"],
+      "asDropdown": true,
+      "keepTime": true
+    }
+  ],
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "CF-301 · Dòng điện quạt",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "amp"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "sql": "SELECT ts, reading FROM cement.cf_301 WHERE tag_id = 'CF-301.fan_drive.current_a' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "CF-301 · Dừng do bảo vệ",
+      "type": "state-timeline",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Bình thường",
+                  "color": "green"
+                },
+                "1": {
+                  "text": "Trip",
+                  "color": "red"
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "sql": "SELECT ts, reading FROM cement.cf_301 WHERE tag_id = 'CF-301.trip_feedback' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "PH-301 · Nhiệt khí tầng trên cùng",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "sql": "SELECT ts, reading FROM cement.ph_301 WHERE tag_id = 'PH-301.cyclone_4.gas_temperature_c' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "RM-201 · Lưu lượng liệu mới vào nghiền",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: t/h"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "sql": "SELECT ts, reading FROM cement.rm_201 WHERE tag_id = 'RM-201.fresh_inlet_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "SL-301 · Mức bột liệu",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "sql": "SELECT ts, reading FROM cement.sl_301 WHERE tag_id = 'SL-301.level_sensor.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "SL-302 · Mức clinker",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "sql": "SELECT ts, reading FROM cement.sl_302 WHERE tag_id = 'SL-302.level_sensor.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "CM-401A · Công suất máy nghiền xi măng",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "kwatt"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "sql": "SELECT ts, reading FROM cement.cm_401a WHERE tag_id = 'CM-401A.drive.power_kw' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "PK-501 · Tốc độ đóng bao",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: bao/phút"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "sql": "SELECT ts, reading FROM cement.pk_501 WHERE tag_id = 'PK-501.bags_per_min' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@ from collections import OrderedDict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
-from time import monotonic
+from time import monotonic, time_ns
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
@@ -72,6 +72,8 @@ class LiveOperation:
                                     self.tag_config.get("signal_conditioning"))
         self.public_frame = next(self.frames)
         self.started = monotonic()
+        self.started_ms = time_ns() // 1_000_000
+        self.lab_reports = {}
         self.faults = set()
         self.lock = Lock()
 
@@ -96,6 +98,10 @@ class LiveOperation:
                      if key != "ground_truth" or ground_truth}
             if reports:
                 frame["lab"] = reports
+                for device, channels in reports.items():
+                    cached = self.lab_reports.setdefault(device, {})
+                    for tag, samples in channels.items():
+                        cached[tag] = (cached.get(tag, []) + samples)[-32:]
             return {"frame": frame, "tags": self.tag_config["tags"]}
 
 
@@ -176,6 +182,19 @@ class ExplorerHandler(BaseHTTPRequestHandler):
         if url.path in PAGES:
             path, content_type = PAGES[url.path]
             self.send_content(200, (ROOT / path).read_bytes(), content_type)
+        elif url.path == "/api/live-telemetry":
+            with self.live_lock:
+                session = next(reversed(self.live_sessions), None)
+                operation = self.live_sessions.get(session)
+            if operation is None:
+                self.send_json(404, {"error": "Open Explorer to start a live session"})
+                return
+            with operation.lock:
+                frame = operation.public_frame
+                lab = {device: channels.copy() for device, channels in operation.lab_reports.items()}
+            self.send_json(200, {"session": session, "session_started_ms": operation.started_ms, "lab": lab, **{
+                key: frame[key] for key in ("time_s", "measurements", "alarms") if key in frame
+            }})
         elif url.path in ("/api/simulation", "/api/operation"):
             query = parse_qs(url.query, keep_blank_values=True)
             scenario = query.get("scenario", ["baseline"])[0]

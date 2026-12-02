@@ -1,0 +1,264 @@
+{
+  "uid": "cement-z02",
+  "title": "Z02 · Sản xuất clinker",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "tags": [
+    "cement-factory",
+    "Z02"
+  ],
+  "links": [
+    {
+      "type": "dashboards",
+      "title": "Chuyển khu vực",
+      "tags": ["cement-factory"],
+      "asDropdown": true,
+      "keepTime": true
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "line",
+        "label": "Line",
+        "type": "custom",
+        "query": "L01 · Hệ thống lò nung : l01",
+        "current": {
+          "text": "L01 · Hệ thống lò nung",
+          "value": "l01",
+          "selected": true
+        },
+        "options": [
+          {
+            "text": "L01 · Hệ thống lò nung",
+            "value": "l01",
+            "selected": true
+          }
+        ]
+      },
+      {
+        "name": "equipment",
+        "label": "Equipment",
+        "type": "query",
+        "datasource": {
+          "type": "tdengine-datasource",
+          "uid": "cement-tdengine"
+        },
+        "query": "SELECT UPPER(REPLACE(table_name,'_','-')) AS equipment_id FROM information_schema.ins_tables WHERE db_name='cement' AND stable_name IN ('z02_l01') AND stable_name=CONCAT('z02_', ${line:sqlstring}) ORDER BY table_name",
+        "definition": "SELECT UPPER(REPLACE(table_name,'_','-')) AS equipment_id FROM information_schema.ins_tables WHERE db_name='cement' AND stable_name IN ('z02_l01') AND stable_name=CONCAT('z02_', ${line:sqlstring}) ORDER BY table_name",
+        "refresh": 1,
+        "current": {
+          "text": "CF-301",
+          "value": "CF-301",
+          "selected": true
+        },
+        "options": []
+      },
+      {
+        "name": "tag",
+        "label": "Tín hiệu",
+        "type": "query",
+        "datasource": {
+          "type": "tdengine-datasource",
+          "uid": "cement-tdengine"
+        },
+        "query": "SELECT DISTINCT tag_id FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')",
+        "definition": "SELECT DISTINCT tag_id FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')",
+        "refresh": 1,
+        "current": {
+          "text": "CF-301.fan_drive.current_a",
+          "value": "CF-301.fan_drive.current_a",
+          "selected": true
+        },
+        "options": []
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Giá trị gần nhất đến cuối khoảng xem",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT tag_id,LAST_ROW(ts) AS observed_at,LAST_ROW(reading) AS reading,LAST_ROW(reading_text) AS state_text,LAST_ROW(channel) AS channel,LAST_ROW(sampled_at_s) AS sampled_at_s,LAST_ROW(reported_at_s) AS reported_at_s FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts <= $to AND channel IN ('measurements','lab') GROUP BY tag_id ORDER BY tag_id"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Xu hướng giá trị số · $tag",
+      "description": "Dành cho tín hiệu số. Tín hiệu dạng chữ xuất hiện ở panel Trạng thái theo thời gian. Một mẫu lab được hiển thị bằng một điểm.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 14,
+        "h": 9
+      },
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "showPoints": "always",
+            "pointSize": 3,
+            "spanNulls": false
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "sql": "SELECT ts,reading FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Lịch sử tín hiệu · $tag",
+      "type": "table",
+      "gridPos": {
+        "x": 14,
+        "y": 9,
+        "w": 10,
+        "h": 9
+      },
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} ORDER BY ts DESC LIMIT 200"
+        }
+      ]
+    },
+    {
+    "id": 5,
+      "title": "Trạng thái theo thời gian · $tag",
+      "description": "Dành cho tín hiệu dạng chữ như hướng di chuyển, giới hạn hành trình và chất lượng tín hiệu.",
+      "type": "state-timeline",
+      "transformations": [
+        {
+          "id": "convertFieldType",
+          "options": {
+            "conversions": [
+              {
+                "targetField": "ts",
+                "destinationType": "time"
+              }
+            ]
+          }
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 24,
+        "h": 7
+      },
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "custom": {
+            "fillOpacity": 80
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "sql": "SELECT ts,reading_text AS state_text FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} ORDER BY ts",
+          "formatType": "Table"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Lịch sử cảnh báo và trip",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT ts,tag_id,active,sim_time_s,session_id FROM cement.alarms WHERE zone_id='Z02' AND line_id=UPPER(${line:sqlstring}) AND device_id=${equipment:sqlstring} AND ts >= $from AND ts <= $to ORDER BY ts DESC LIMIT 200"
+        }
+      ]
+    }
+  ]
+}
