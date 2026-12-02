@@ -5,10 +5,10 @@ from base64 import b64encode
 from http.client import HTTPException
 from math import isfinite
 from pathlib import Path
-from queue import Empty, SimpleQueue
+from queue import SimpleQueue
 from re import fullmatch
-from threading import Event
-from time import sleep, time_ns
+from threading import Event, Thread
+from time import monotonic, sleep, time_ns
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -142,6 +142,32 @@ def store(device, sample, alarm_states, lab_seen):
         previous.update(changes)
 
 
+def archive_messages(client, messages):
+    stored_session = None
+    alarm_states = {}
+    lab_seen = {}
+    while True:
+        message = messages.get()
+        while True:
+            try:
+                if device := DEVICES.get(message.topic):
+                    payload = json.loads(message.payload)
+                    if payload["session"] != stored_session:
+                        stored_session = payload["session"]
+                        alarm_states.clear()
+                        lab_seen.clear()
+                    store(device, payload, alarm_states, lab_seen)
+                client.ack(message.mid, message.qos)
+                break
+            except (KeyError, TypeError, ValueError, AttributeError) as error:
+                print(f"Invalid MQTT payload on {message.topic}: {error}")
+                client.ack(message.mid, message.qos)
+                break
+            except NETWORK_ERRORS as error:
+                print(f"TDengine write: {error}")
+                sleep(3)
+
+
 def main():
     while True:
         try:
@@ -162,52 +188,25 @@ def main():
     client.on_message = lambda _client, _data, message: messages.put(message)
     client.connect_async("mosquitto", 1883)
     client.loop_start()
+    Thread(target=archive_messages, args=(client, messages), daemon=True).start()
 
-    last_sample = None
-    stored_session = None
-    alarm_states = {}
-    lab_seen = {}
     while True:
         subscribed.wait()
+        started = monotonic()
         try:
-            with urlopen("http://demo:8000/api/live-telemetry", timeout=5) as response:
+            with urlopen("http://demo:8000/api/live-telemetry?advance=1", timeout=5) as response:
                 sample = json.load(response)
-            marker = sample["session"], sample["time_s"]
-            if marker != last_sample:
-                sent = [client.publish(topic, json.dumps(payload), qos=1)
-                        for topic, payload in equipment_messages(sample, time_ns() // 1_000_000)]
-                if all(result.rc == mqtt.MQTT_ERR_SUCCESS for result in sent):
-                    last_sample = marker
+            for topic, payload in equipment_messages(sample, time_ns() // 1_000_000):
+                result = client.publish(topic, json.dumps(payload), qos=1)
+                if result.rc != mqtt.MQTT_ERR_SUCCESS:
+                    print(f"MQTT publish {topic}: {mqtt.error_string(result.rc)}")
         except HTTPError as error:
             if error.code != 404:
                 print(f"Explorer telemetry: {error}")
         except NETWORK_ERRORS as error:
             print(f"Explorer telemetry: {error}")
 
-        while True:
-            try:
-                message = messages.get_nowait()
-            except Empty:
-                break
-            while True:
-                try:
-                    if device := DEVICES.get(message.topic):
-                        payload = json.loads(message.payload)
-                        if payload["session"] != stored_session:
-                            stored_session = payload["session"]
-                            alarm_states.clear()
-                            lab_seen.clear()
-                        store(device, payload, alarm_states, lab_seen)
-                    client.ack(message.mid, message.qos)
-                    break
-                except (KeyError, TypeError, ValueError, AttributeError) as error:
-                    print(f"Invalid MQTT payload on {message.topic}: {error}")
-                    client.ack(message.mid, message.qos)
-                    break
-                except NETWORK_ERRORS as error:
-                    print(f"TDengine write: {error}")
-                    sleep(3)
-        sleep(1)
+        sleep(max(0, 1 - (monotonic() - started)))
 
 
 if __name__ == "__main__":

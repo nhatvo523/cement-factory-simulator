@@ -97,11 +97,14 @@ class LiveOperation:
             frame = {key: value for key, value in self.public_frame.items()
                      if key != "ground_truth" or ground_truth}
             if reports:
-                frame["lab"] = reports
                 for device, channels in reports.items():
                     cached = self.lab_reports.setdefault(device, {})
                     for tag, samples in channels.items():
                         cached[tag] = (cached.get(tag, []) + samples)[-32:]
+            if self.lab_reports:
+                frame["lab"] = {device: {tag: reports.get(device, {}).get(tag, samples[-1:])
+                                         for tag, samples in channels.items()}
+                                for device, channels in self.lab_reports.items()}
             return {"frame": frame, "tags": self.tag_config["tags"]}
 
 
@@ -183,12 +186,18 @@ class ExplorerHandler(BaseHTTPRequestHandler):
             path, content_type = PAGES[url.path]
             self.send_content(200, (ROOT / path).read_bytes(), content_type)
         elif url.path == "/api/live-telemetry":
+            advance = parse_qs(url.query).get("advance") == ["1"]
             with self.live_lock:
                 session = next(reversed(self.live_sessions), None)
                 operation = self.live_sessions.get(session)
+                if advance and operation is None:
+                    session = uuid4().hex
+                    operation = self.live_sessions[session] = LiveOperation()
             if operation is None:
                 self.send_json(404, {"error": "Open Explorer to start a live session"})
                 return
+            if advance:
+                operation.read([], ground_truth=False)
             with operation.lock:
                 frame = operation.public_frame
                 lab = {device: channels.copy() for device, channels in operation.lab_reports.items()}

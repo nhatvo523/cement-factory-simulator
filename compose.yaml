@@ -48,6 +48,18 @@ services:
         condition: service_started
     restart: unless-stopped
 
+  opcua:
+    build:
+      context: .
+      dockerfile: docker/opcua/Dockerfile
+    profiles: ["telemetry"]
+    depends_on:
+      - mosquitto
+      - telemetry
+    ports:
+      - "127.0.0.1:${OPCUA_PORT:-4840}:4840"
+    restart: unless-stopped
+
   grafana:
     image: grafana/grafana:latest
     profiles: ["telemetry"]

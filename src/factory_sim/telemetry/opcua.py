@@ -1,0 +1,165 @@
+"""Expose the public MQTT telemetry as read-only OPC UA variables."""
+
+import asyncio
+import json
+import logging
+from collections import defaultdict
+from datetime import UTC, datetime
+from math import isfinite
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import urlopen
+
+import paho.mqtt.client as mqtt
+from asyncua import Server, ua
+
+
+NAMESPACE = "urn:cement-factory-sim:telemetry"
+STALE_AFTER_S = 10
+DEFAULTS = {ua.VariantType.Boolean: False, ua.VariantType.String: "", ua.VariantType.Double: 0.0}
+
+
+def variant_type(tag):
+    limits = tag.get("range") or []
+    if limits and all(type(value) is bool for value in limits):
+        return ua.VariantType.Boolean
+    if limits and all(isinstance(value, str) for value in limits):
+        return ua.VariantType.String
+    return ua.VariantType.Double
+
+
+async def write_sample(node, value, kind, timestamp=None, status=ua.StatusCodes.Good):
+    numeric = kind == ua.VariantType.Double and type(value) in (int, float) and isfinite(value)
+    valid = (numeric or kind == ua.VariantType.Boolean and type(value) is bool
+             or kind == ua.VariantType.String and isinstance(value, str))
+    if numeric:
+        value = float(value)
+    if not valid:
+        value = DEFAULTS[kind]
+        status = ua.StatusCodes.BadWaitingForInitialData
+    await node.write_value(ua.DataValue(ua.Variant(value, kind), ua.StatusCode(status), timestamp))
+
+
+async def build_nodes(server, topics, catalog):
+    namespace = await server.register_namespace(NAMESPACE)
+    objects = {"": server.nodes.objects}
+    equipment = {}
+    tags = defaultdict(list)
+    for tag in catalog["tags"]:
+        tags[tag["device_id"]].append(tag)
+    for path, devices in topics.items():
+        for device in devices:
+            topic = f"factory/{path}/{device}"
+            parent = ""
+            for name in topic.split("/"):
+                branch = f"{parent}/{name}" if parent else name
+                if branch not in objects:
+                    objects[branch] = await objects[parent].add_object(
+                        ua.NodeId(branch, namespace), ua.QualifiedName(name, namespace)
+                    )
+                parent = branch
+            variables = {}
+            for tag in tags[device]:
+                tag_id = tag["tag_id"]
+                kind = variant_type(tag)
+                channel = {"alarm": "alarms", "lab": "lab"}.get(tag.get("channel"), "measurements")
+                node = await objects[topic].add_variable(
+                    ua.NodeId(tag_id, namespace), ua.QualifiedName(tag_id, namespace), DEFAULTS[kind], kind
+                )
+                await write_sample(node, None, kind)
+                variables[tag_id] = (channel, node, kind)
+            equipment[topic] = variables
+    return equipment
+
+
+async def update_device(variables, payload, status=ua.StatusCodes.Good):
+    timestamp = datetime.fromtimestamp(payload["captured_ms"] / 1000, UTC)
+    for tag_id, (channel, node, kind) in variables.items():
+        value = payload.get(channel, {}).get(tag_id)
+        if channel == "lab" and value:
+            value = max(value, key=lambda report: report["reported_at_s"])["value"]
+        await write_sample(node, value, kind, timestamp, status)
+
+
+def read_snapshot():
+    try:
+        with urlopen("http://demo:8000/api/live-telemetry", timeout=5) as response:
+            return json.load(response)
+    except HTTPError as error:
+        if error.code != 404:
+            raise
+        return None
+
+
+async def seed_values(equipment):
+    frame = await asyncio.to_thread(read_snapshot)
+    if frame is None:
+        return
+    timestamp = frame["session_started_ms"] + max(0, frame["time_s"] - 1) * 1000
+    for topic, variables in equipment.items():
+        device = topic.rsplit("/", 1)[1]
+        payload = {channel: frame.get(channel, {}).get(device, {})
+                   for channel in ("measurements", "alarms", "lab")}
+        payload["captured_ms"] = timestamp
+        await update_device(variables, payload, ua.StatusCodes.UncertainLastUsableValue)
+
+
+async def main():
+    logging.basicConfig(level=logging.WARNING)
+    logger = logging.getLogger(__name__)
+    logger.setLevel(logging.INFO)
+    server = Server()
+    await server.init()
+    server.set_endpoint("opc.tcp://0.0.0.0:4840/telemetry/")
+    server.set_server_name("Cement Factory Simulator Telemetry")
+    server.set_security_policy([ua.SecurityPolicyType.NoSecurity])
+    server.set_identity_tokens([ua.AnonymousIdentityToken])
+    topics = json.loads(Path("equipment-topics.json").read_text(encoding="utf-8"))
+    catalog = json.loads(Path("equipment_tags.json").read_text(encoding="utf-8"))
+    equipment = await build_nodes(server, topics, catalog)
+
+    loop = asyncio.get_running_loop()
+    pending = asyncio.Queue()
+    broker = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+    broker.on_connect = lambda client, *_: client.subscribe("factory/+/+/+/+", qos=1)
+    broker.on_message = lambda _client, _data, message: loop.call_soon_threadsafe(
+        pending.put_nowait, (message.topic, message.payload)
+    )
+
+    last_sample = {}
+    async with server:
+        broker.connect_async("mosquitto", 1883)
+        broker.loop_start()
+        logger.info("OPC UA ready with %d equipment and %d tags",
+                    len(equipment), sum(map(len, equipment.values())))
+        try:
+            try:
+                await seed_values(equipment)
+            except (OSError, ValueError, KeyError) as error:
+                logger.warning("Could not load the last Explorer snapshot: %s", error)
+            while True:
+                try:
+                    topic, raw = await asyncio.wait_for(pending.get(), timeout=1)
+                except TimeoutError:
+                    pass
+                else:
+                    if topic in equipment:
+                        try:
+                            payload = json.loads(raw)
+                            marker = payload["captured_ms"]
+                            if topic not in last_sample or marker > last_sample[topic][0]["captured_ms"]:
+                                await update_device(equipment[topic], payload)
+                                last_sample[topic] = (payload, loop.time())
+                        except (KeyError, ValueError, TypeError, AttributeError) as error:
+                            logger.warning("Invalid MQTT telemetry on %s: %s", topic, error)
+                for topic, (payload, received) in last_sample.items():
+                    if received is not None and loop.time() - received >= STALE_AFTER_S:
+                        await update_device(equipment[topic], payload, ua.StatusCodes.UncertainLastUsableValue)
+                        last_sample[topic] = (payload, None)
+        finally:
+            broker.disconnect()
+            broker.loop_stop()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

@@ -141,7 +141,7 @@ docker compose --profile telemetry up -d --build
 docker compose --profile telemetry ps
 ```
 
-1. Mở Explorer tại http://localhost:8000 và giữ tab này mở để phiên live cập nhật.
+1. Mở Explorer tại http://localhost:8000 để xem và điều khiển mô phỏng. Telemetry tiếp tục khi đóng tab.
 2. Mở Grafana tại http://localhost:3000/d/cement-factory-live. Đăng nhập lần đầu bằng `admin` / `admin` hoặc mật khẩu đã đặt qua `GRAFANA_ADMIN_PASSWORD`.
 3. Chèn lỗi **CF-301 trip** trong Explorer. Theo dõi dòng điện, trạng thái trip, nhiệt khí PH-301 và lưu lượng liệu mới vào RM-201 trên dashboard.
 
@@ -151,7 +151,7 @@ Bridge lấy mẫu phiên Explorer hoạt động gần nhất, khoảng một g
 
 TDengine dùng một database `cement` cho cả nhà máy. Mỗi cặp zone và line có một supertable, ví dụ `cement.z02_l01`, và mỗi thiết bị có một bảng con, ví dụ `cement.cf_301`. Mỗi dòng là một tag tại thời điểm lấy mẫu, với khóa `ts + tag_id`. Dữ liệu mới giữ 30 ngày. Nếu đã dùng cấu trúc cũ, `cement.signals` và các database `cement_z01` đến `cement_z04` vẫn có thể được dùng để tra lịch sử.
 
-Dashboard Grafana đọc các bảng mới và mặc định hiển thị 15 phút gần nhất. Khi Explorer ngừng cập nhật, bridge bỏ qua mẫu trùng và đồ thị dừng có điểm mới.
+Dashboard Grafana đọc các bảng mới và mặc định hiển thị 15 phút gần nhất. Bridge yêu cầu backend tiến phiên live khoảng mỗi giây và phát nguyên giá trị công bố qua MQTT, kể cả khi bằng mẫu trước. Khi chưa có phiên, backend khởi tạo baseline. Ghi TDengine chạy riêng với nhịp phát MQTT. Cảnh báo trong bảng lịch sử và kết quả lab vẫn ghi theo sự kiện hoặc mẫu thực tế.
 
 Dashboard từng khu vực có bộ lọc **Line → Equipment → Tín hiệu**. Bảng giá trị gần nhất hiển thị mẫu cuối cùng đến thời điểm kết thúc khoảng xem, kèm thời điểm đo. Biểu đồ, lịch sử tín hiệu và lịch sử cảnh báo dùng đúng khoảng xem đã chọn. Mở Explorer để có mẫu mới, hoặc mở rộng khoảng xem để xem dữ liệu đã lưu.
 
@@ -172,3 +172,16 @@ Giao diện TDengine (taosExplorer) mở tại http://localhost:6060 với tài 
 docker compose --profile telemetry stop
 docker compose --profile telemetry start
 ```
+
+## Đọc telemetry qua OPC UA
+
+```powershell
+docker compose --profile telemetry up -d --build opcua
+```
+
+Trong UAExpert hoặc OPC UA client, kết nối tới `opc.tcp://localhost:4840/telemetry/` bằng **Anonymous**, **Security Policy None** và **Message Security Mode None**. Endpoint demo chỉ mở trên loopback. Client trong cùng mạng Compose dùng `opc.tcp://opcua:4840/telemetry/`. Đổi cổng trên máy bằng biến `OPCUA_PORT`.
+
+- Duyệt từ `Objects → factory → Zone → Line → Process → Equipment`. Ví dụ CR-101 ở `factory/Z01/L01/P01/CR-101`.
+- Namespace URI là `urn:cement-factory-sim:telemetry`. Định danh chuỗi của node là mã tag, ví dụ `CR-101.main_motor.current_a` hoặc `CR-101.trip_feedback`. Client dò namespace index qua URI khi kết nối.
+- Có thể đọc hoặc đăng ký thay đổi giá trị của tag vận hành, bit cảnh báo/trip và kết quả lab mới nhất. Các biến chỉ đọc. Lịch sử tiếp tục được tra trong TDengine và Grafana.
+- Gateway nhận MQTT khoảng mỗi giây từ bridge. Khi khởi động, gateway đọc ảnh chụp gần nhất nếu đã có phiên live. Sau 10 giây thiếu mẫu MQTT mới, gateway giữ giá trị và dấu thời gian cuối với trạng thái `UncertainLastUsableValue`. Mẫu MQTT mới đưa trạng thái về `Good`. Các tag thực sự chưa có giá trị, ví dụ kết quả lab chưa trả, báo `BadWaitingForInitialData`.
