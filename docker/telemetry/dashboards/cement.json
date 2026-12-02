@@ -2,7 +2,7 @@
   "uid": "cement-factory-live",
   "title": "Cement Factory · Giám sát mô phỏng",
   "schemaVersion": 39,
-  "refresh": "2s",
+  "refresh": "1s",
   "tags": ["cement-factory"],
   "links": [
     {
@@ -34,7 +34,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "amp"
+          "unit": "amp",
+          "custom": {
+            "lineInterpolation": "smooth",
+            "lineWidth": 2
+          }
         }
       },
       "targets": [
@@ -112,7 +116,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "celsius"
+          "unit": "celsius",
+          "custom": {
+            "lineInterpolation": "smooth",
+            "lineWidth": 2
+          }
         }
       },
       "targets": [
@@ -142,7 +150,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "suffix: t/h"
+          "unit": "suffix: t/h",
+          "custom": {
+            "lineInterpolation": "smooth",
+            "lineWidth": 2
+          }
         }
       },
       "targets": [
@@ -172,7 +184,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "percent"
+          "unit": "percent",
+          "custom": {
+            "lineInterpolation": "smooth",
+            "lineWidth": 2
+          }
         }
       },
       "targets": [
@@ -202,7 +218,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "percent"
+          "unit": "percent",
+          "custom": {
+            "lineInterpolation": "smooth",
+            "lineWidth": 2
+          }
         }
       },
       "targets": [
@@ -232,7 +252,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "kwatt"
+          "unit": "kwatt",
+          "custom": {
+            "lineInterpolation": "smooth",
+            "lineWidth": 2
+          }
         }
       },
       "targets": [
@@ -262,7 +286,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "suffix: bao/phút"
+          "unit": "suffix: bao/phút",
+          "custom": {
+            "lineInterpolation": "smooth",
+            "lineWidth": 2
+          }
         }
       },
       "targets": [

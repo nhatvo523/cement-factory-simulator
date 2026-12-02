@@ -2,7 +2,7 @@
   "uid": "cement-z04",
   "title": "Z04 · Đóng bao và xuất hàng",
   "schemaVersion": 39,
-  "refresh": "5s",
+  "refresh": "1s",
   "time": {
     "from": "now-15m",
     "to": "now"
@@ -137,6 +137,8 @@
       "fieldConfig": {
         "defaults": {
           "custom": {
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
             "showPoints": "always",
             "pointSize": 3,
             "spanNulls": false
