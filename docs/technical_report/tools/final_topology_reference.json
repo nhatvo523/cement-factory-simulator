@@ -1,0 +1,553 @@
+{
+  "overview": {
+    "nodes": {
+      "source": "nguồn nguyên liệu",
+      "l01": "z01 l01 đập, vận chuyển và lưu kho",
+      "l02": "z01 l02 định lượng, nghiền sấy, phân ly",
+      "s301": "sl-301 bột liệu",
+      "kiln": "z02 l01 cấp liệu, nung và làm nguội",
+      "s302": "sl-302 clinker",
+      "fan": "cf-301",
+      "z3A": "z03 l01 nghiền a",
+      "sA": "sl-401 ô a",
+      "z4A": "z04 l01 đóng bao và xếp",
+      "z3B": "z03 l02 nghiền b",
+      "sB": "sl-401 ô b",
+      "z4B": "z04 l02 nạp rời và cân"
+    },
+    "edges": [
+      [
+        "kiln",
+        "fan",
+        "heat",
+        "PH-301: khí hút"
+      ],
+      [
+        "kiln",
+        "l02",
+        "heat",
+        "PH-301: nhiệt sấy"
+      ],
+      [
+        "kiln",
+        "s302",
+        "material",
+        "material"
+      ],
+      [
+        "l01",
+        "l02",
+        "material",
+        "material"
+      ],
+      [
+        "l02",
+        "s301",
+        "material",
+        "material"
+      ],
+      [
+        "s301",
+        "kiln",
+        "material",
+        "material"
+      ],
+      [
+        "s302",
+        "z3A",
+        "material",
+        "material"
+      ],
+      [
+        "s302",
+        "z3B",
+        "material",
+        "material"
+      ],
+      [
+        "sA",
+        "z4A",
+        "material",
+        "material"
+      ],
+      [
+        "sB",
+        "z4B",
+        "material",
+        "material"
+      ],
+      [
+        "source",
+        "l01",
+        "material",
+        "material"
+      ],
+      [
+        "z3A",
+        "sA",
+        "material",
+        "material"
+      ],
+      [
+        "z3B",
+        "sB",
+        "material",
+        "material"
+      ]
+    ],
+    "conditions": []
+  },
+  "z01": {
+    "nodes": {
+      "CR-101": "cr-101 máy đập",
+      "BC-101": "bc-101 băng tải",
+      "ST-101": "st-101 kho",
+      "RC-101": "rc-101 thu hồi",
+      "BN-101": "bn-101 phễu",
+      "WF-201": "wf-201 cân",
+      "PH-301": "ph-301 tháp cyclone",
+      "FN-201": "fn-201 quạt nghiền liệu",
+      "RM-201": "rm-201 nghiền–sấy",
+      "SP-201": "sp-201 phân ly",
+      "SL-301": "sl-301 bột liệu"
+    },
+    "edges": [
+      [
+        "BC-101",
+        "ST-101",
+        "material",
+        "material"
+      ],
+      [
+        "BN-101",
+        "WF-201",
+        "material",
+        "material"
+      ],
+      [
+        "CR-101",
+        "BC-101",
+        "material",
+        "material"
+      ],
+      [
+        "FN-201",
+        "RM-201",
+        "heat",
+        "khí"
+      ],
+      [
+        "PH-301",
+        "RM-201",
+        "heat",
+        "nhiệt"
+      ],
+      [
+        "RC-101",
+        "BN-101",
+        "material",
+        "material"
+      ],
+      [
+        "RM-201",
+        "SP-201",
+        "material",
+        "material"
+      ],
+      [
+        "SP-201",
+        "RM-201",
+        "return",
+        "hồi lưu"
+      ],
+      [
+        "SP-201",
+        "SL-301",
+        "material",
+        "material"
+      ],
+      [
+        "ST-101",
+        "RC-101",
+        "material",
+        "material"
+      ],
+      [
+        "WF-201",
+        "RM-201",
+        "material",
+        "material"
+      ]
+    ],
+    "conditions": []
+  },
+  "z02": {
+    "nodes": {
+      "SL-301": "sl-301 bột liệu",
+      "KF-301": "kf-301 cân cấp lò",
+      "PH-301": "ph-301 tháp cyclone",
+      "PC-301": "pc-301 tiền nung",
+      "KL-301": "kl-301 lò quay",
+      "CL-301": "cl-301 làm nguội clinker",
+      "SL-302": "sl-302 silo clinker",
+      "CF-301": "cf-301 quạt hút",
+      "RM-201": "rm-201 nghiền–sấy"
+    },
+    "edges": [
+      [
+        "CL-301",
+        "KL-301",
+        "heat",
+        "nhiệt"
+      ],
+      [
+        "CL-301",
+        "SL-302",
+        "material",
+        "material"
+      ],
+      [
+        "KF-301",
+        "PH-301",
+        "material",
+        "material"
+      ],
+      [
+        "KL-301",
+        "CL-301",
+        "material",
+        "material"
+      ],
+      [
+        "KL-301",
+        "PH-301",
+        "heat",
+        "nhiệt"
+      ],
+      [
+        "PC-301",
+        "KL-301",
+        "material",
+        "material"
+      ],
+      [
+        "PH-301",
+        "CF-301",
+        "heat",
+        "khí"
+      ],
+      [
+        "PH-301",
+        "PC-301",
+        "material",
+        "material"
+      ],
+      [
+        "PH-301",
+        "RM-201",
+        "heat",
+        "nhiệt"
+      ],
+      [
+        "SL-301",
+        "KF-301",
+        "material",
+        "material"
+      ]
+    ],
+    "conditions": []
+  },
+  "z34": {
+    "nodes": {
+      "SL-302": "sl-302 silo clinker",
+      "WF-401A": "wf-401a",
+      "FN-401A": "fn-401a",
+      "CM-401A": "cm-401a",
+      "SP-401A": "sp-401a",
+      "SL-401A": "sl-401 ô a",
+      "FD-501": "fd-501 cấp bao",
+      "PK-501": "pk-501 đóng bao",
+      "BC-501": "bc-501 chuyển bao",
+      "WF-401B": "wf-401b",
+      "FN-401B": "fn-401b",
+      "CM-401B": "cm-401b",
+      "SP-401B": "sp-401b",
+      "SL-401B": "sl-401 ô b",
+      "FD-502": "fd-502 cấp rời",
+      "SP-502": "sp-502 nạp rời",
+      "WS-502": "ws-502 cân xe",
+      "LD-501": "ld-501 xếp bao"
+    },
+    "edges": [
+      [
+        "BC-501",
+        "LD-501",
+        "material",
+        "material"
+      ],
+      [
+        "CM-401A",
+        "SP-401A",
+        "material",
+        "material"
+      ],
+      [
+        "CM-401B",
+        "SP-401B",
+        "material",
+        "material"
+      ],
+      [
+        "FD-501",
+        "PK-501",
+        "material",
+        "material"
+      ],
+      [
+        "FD-502",
+        "SP-502",
+        "material",
+        "material"
+      ],
+      [
+        "FN-401A",
+        "CM-401A",
+        "heat",
+        "khí"
+      ],
+      [
+        "FN-401B",
+        "CM-401B",
+        "heat",
+        "khí"
+      ],
+      [
+        "PK-501",
+        "BC-501",
+        "material",
+        "material"
+      ],
+      [
+        "SL-302",
+        "WF-401A",
+        "material",
+        "material"
+      ],
+      [
+        "SL-302",
+        "WF-401B",
+        "material",
+        "material"
+      ],
+      [
+        "SL-401A",
+        "FD-501",
+        "material",
+        "material"
+      ],
+      [
+        "SL-401B",
+        "FD-502",
+        "material",
+        "material"
+      ],
+      [
+        "SP-401A",
+        "CM-401A",
+        "return",
+        "hồi lưu"
+      ],
+      [
+        "SP-401A",
+        "SL-401A",
+        "material",
+        "material"
+      ],
+      [
+        "SP-401B",
+        "CM-401B",
+        "return",
+        "hồi lưu"
+      ],
+      [
+        "SP-401B",
+        "SL-401B",
+        "material",
+        "material"
+      ],
+      [
+        "SP-502",
+        "WS-502",
+        "material",
+        "material"
+      ],
+      [
+        "WF-401A",
+        "CM-401A",
+        "material",
+        "material"
+      ],
+      [
+        "WF-401B",
+        "CM-401B",
+        "material",
+        "material"
+      ]
+    ],
+    "conditions": []
+  },
+  "gas": {
+    "nodes": {
+      "initial": "",
+      "DRYING": "drying",
+      "TO_BYPASS": "to_bypass",
+      "BYPASS": "bypass",
+      "TO_DRYING": "to_drying",
+      "NO_KILN_GAS": "no_kiln_gas"
+    },
+    "edges": [
+      [
+        "BYPASS",
+        "NO_KILN_GAS",
+        "condition",
+        "6"
+      ],
+      [
+        "BYPASS",
+        "TO_DRYING",
+        "condition",
+        "3"
+      ],
+      [
+        "DRYING",
+        "NO_KILN_GAS",
+        "condition",
+        "6"
+      ],
+      [
+        "DRYING",
+        "TO_BYPASS",
+        "condition",
+        "1"
+      ],
+      [
+        "NO_KILN_GAS",
+        "DRYING",
+        "condition",
+        "7"
+      ],
+      [
+        "TO_BYPASS",
+        "BYPASS",
+        "condition",
+        "2"
+      ],
+      [
+        "TO_BYPASS",
+        "NO_KILN_GAS",
+        "condition",
+        "6"
+      ],
+      [
+        "TO_DRYING",
+        "DRYING",
+        "condition",
+        "4"
+      ],
+      [
+        "TO_DRYING",
+        "NO_KILN_GAS",
+        "condition",
+        "6"
+      ],
+      [
+        "TO_DRYING",
+        "TO_BYPASS",
+        "condition",
+        "5"
+      ],
+      [
+        "initial",
+        "DRYING",
+        "material",
+        "material"
+      ]
+    ],
+    "conditions": [
+      "1",
+      "1 máy nghiền chưa sẵn sàng hoặc xác nhận dừng",
+      "2",
+      "2 cửa điều tiết hết hành trình",
+      "3",
+      "3 máy nghiền chạy ổn định và khí đủ nóng",
+      "4",
+      "4 hết hành trình về tuyến sấy",
+      "5",
+      "5 mất điều kiện hoặc khí quá lạnh",
+      "6",
+      "6",
+      "6",
+      "6",
+      "6 lò dừng",
+      "7",
+      "7 lò hoạt động lại"
+    ]
+  },
+  "architecture": {
+    "nodes": {
+      "input": "đầu vào mô phỏng cấu hình nhà máy mô hình thiết bị kịch bản",
+      "solver": "bộ giải python dòng vật liệu nhiệt tồn kho trạng thái và liên động",
+      "signals": "lớp công bố tín hiệu danh mục scada xử lý phép đo cảnh báo kết quả mẫu",
+      "http": "http api trạng thái phiên và dữ liệu công bố",
+      "explorer": "explorer sơ đồ, tín hiệu và sự cố",
+      "bridge": "telemetry bridge lấy mẫu api và phân phối telemetry",
+      "grafana": "tdengine → grafana lưu và hiển thị lịch sử",
+      "opc": "mqtt → opc ua cung cấp telemetry chỉ đọc"
+    },
+    "edges": [
+      [
+        "bridge",
+        "grafana",
+        "data",
+        "data"
+      ],
+      [
+        "bridge",
+        "opc",
+        "data",
+        "data"
+      ],
+      [
+        "http",
+        "bridge",
+        "data",
+        "data"
+      ],
+      [
+        "http",
+        "explorer",
+        "data",
+        "data"
+      ],
+      [
+        "input",
+        "solver",
+        "data",
+        "data"
+      ],
+      [
+        "signals",
+        "http",
+        "data",
+        "data"
+      ],
+      [
+        "solver",
+        "signals",
+        "data",
+        "data"
+      ]
+    ],
+    "conditions": []
+  }
+}

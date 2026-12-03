@@ -1,5 +1,7 @@
 # Cement Factory Simulator V1
 
+[Tài liệu và báo cáo kỹ thuật](docs/README.md).
+
 - `UI/Explorer.html` mở trực tiếp trong trình duyệt để tra cứu sơ đồ và đặc tả.
 - `src/factory_sim/` chứa backend Python và các model dùng chung.
 - `configs/model_types/` đăng ký model, cổng, đơn vị và phạm vi tham số.
