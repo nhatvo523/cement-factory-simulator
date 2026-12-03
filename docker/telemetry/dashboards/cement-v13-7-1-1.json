@@ -1,0 +1,548 @@
+{
+  "uid": "cement-v13-7-1-1",
+  "title": "Hình 7.1-1 · CF-301 · Phản ứng nhanh",
+  "description": "UTC 01/01/2026 00:00:00 = t 0 s. Chèn lỗi t = 600 s. Bước 1 s.",
+  "timezone": "utc",
+  "schemaVersion": 41,
+  "tags": [
+    "report-v13",
+    "evidence"
+  ],
+  "time": {
+    "from": "2026-01-01T00:09:00+00:00",
+    "to": "2026-01-01T00:18:01+00:00"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Dòng quạt (A)",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `CF-301.fan_drive.current_a · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_fast_baseline' AND signal='CF-301.fan_drive.current_a' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `CF-301.fan_drive.current_a · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_fast_incident' AND signal='CF-301.fan_drive.current_a' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:A",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "linear",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CF-301.fan_drive.current_a · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CF-301.fan_drive.current_a · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Áp suất cửa hút (Pa)",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `CF-301.draft_gauge_pa · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_fast_baseline' AND signal='CF-301.draft_gauge_pa' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `CF-301.draft_gauge_pa · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_fast_incident' AND signal='CF-301.draft_gauge_pa' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:Pa",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "linear",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CF-301.draft_gauge_pa · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CF-301.draft_gauge_pa · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Phản hồi dừng do bảo vệ (0/1)",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `CF-301.trip_feedback · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_fast_baseline' AND signal='CF-301.trip_feedback' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `CF-301.trip_feedback · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_fast_incident' AND signal='CF-301.trip_feedback' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "stepAfter",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CF-301.trip_feedback · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CF-301.trip_feedback · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Nhiệt khí tầng cyclone trên cùng (°C)",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `PH-301.cyclone_1.gas_temperature_c · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_fast_baseline' AND signal='PH-301.cyclone_1.gas_temperature_c' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `PH-301.cyclone_1.gas_temperature_c · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_fast_incident' AND signal='PH-301.cyclone_1.gas_temperature_c' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:°C",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "linear",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "PH-301.cyclone_1.gas_temperature_c · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "PH-301.cyclone_1.gas_temperature_c · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Liệu mới vào nghiền (t/h)",
+      "gridPos": {
+        "x": 8,
+        "y": 9,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `RM-201.fresh_inlet_tph · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_fast_baseline' AND signal='RM-201.fresh_inlet_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `RM-201.fresh_inlet_tph · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_fast_incident' AND signal='RM-201.fresh_inlet_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:t/h",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "linear",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RM-201.fresh_inlet_tph · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RM-201.fresh_inlet_tph · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "#a92336",
+        "name": "Mốc chèn lỗi",
+        "type": "dashboard"
+      }
+    ]
+  }
+}

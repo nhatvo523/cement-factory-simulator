@@ -1,0 +1,717 @@
+{
+  "uid": "cement-v13-7-3-1",
+  "title": "Hình 7.3-1 · PK-501 · Đếm bao và cấp tuyến rời",
+  "description": "UTC 01/01/2026 00:00:00 = t 0 s. Chèn lỗi t = 600 s. Bước 1 s.",
+  "timezone": "utc",
+  "schemaVersion": 41,
+  "tags": [
+    "report-v13",
+    "evidence"
+  ],
+  "time": {
+    "from": "2026-01-01T00:09:00+00:00",
+    "to": "2026-01-01T00:18:01+00:00"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Bit lỗi máy đóng bao (0/1)",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `PK-501.fault_feedback · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_baseline' AND signal='PK-501.fault_feedback' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `PK-501.fault_feedback · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_incident' AND signal='PK-501.fault_feedback' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "stepAfter",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "PK-501.fault_feedback · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "PK-501.fault_feedback · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Dòng truyền động máy đóng bao (A)",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `PK-501.rotor_drive.current_a · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_baseline' AND signal='PK-501.rotor_drive.current_a' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `PK-501.rotor_drive.current_a · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_incident' AND signal='PK-501.rotor_drive.current_a' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:A",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "linear",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "PK-501.rotor_drive.current_a · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "PK-501.rotor_drive.current_a · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Bộ đếm máy đóng bao và băng tải (bao)",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `PK-501.bags_count · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_baseline' AND signal='PK-501.bags_count' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `PK-501.bags_count · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_incident' AND signal='PK-501.bags_count' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `BC-501.discharge.bags_count · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_baseline' AND signal='BC-501.discharge.bags_count' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `BC-501.discharge.bags_count · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_incident' AND signal='BC-501.discharge.bags_count' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:bao",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "linear",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "PK-501.bags_count · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "PK-501.bags_count · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "BC-501.discharge.bags_count · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#168071"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "BC-501.discharge.bags_count · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#a34891"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Tốc độ đóng bao (bao/phút)",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `PK-501.bags_per_min · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_baseline' AND signal='PK-501.bags_per_min' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `PK-501.bags_per_min · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_incident' AND signal='PK-501.bags_per_min' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:bao/phút",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "linear",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "PK-501.bags_per_min · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "PK-501.bags_per_min · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Mức ô xi măng A (%)",
+      "gridPos": {
+        "x": 8,
+        "y": 9,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `SL-401.cell_A.measured_level_fraction · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_baseline' AND signal='SL-401.cell_A.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `SL-401.cell_A.measured_level_fraction · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_incident' AND signal='SL-401.cell_A.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:%",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "linear",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SL-401.cell_A.measured_level_fraction · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SL-401.cell_A.measured_level_fraction · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Lưu lượng cân cấp tuyến rời (t/h)",
+      "gridPos": {
+        "x": 16,
+        "y": 9,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `FD-502.outlet_tph · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_baseline' AND signal='FD-502.outlet_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `FD-502.outlet_tph · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='pk501_fast_incident' AND signal='FD-502.outlet_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:t/h",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "linear",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FD-502.outlet_tph · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FD-502.outlet_tph · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "#a92336",
+        "name": "Mốc chèn lỗi",
+        "type": "dashboard"
+      }
+    ]
+  }
+}

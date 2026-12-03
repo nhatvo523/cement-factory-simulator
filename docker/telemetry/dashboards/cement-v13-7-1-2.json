@@ -1,0 +1,643 @@
+{
+  "uid": "cement-v13-7-1-2",
+  "title": "Hình 7.1-2 · CF-301 · Tồn clinker và xuất rời",
+  "description": "UTC 01/01/2026 00:00:00 = t 0 s. Chèn lỗi t = 600 s. Bước 60 s.",
+  "timezone": "utc",
+  "schemaVersion": 41,
+  "tags": [
+    "report-v13",
+    "evidence"
+  ],
+  "time": {
+    "from": "2026-01-01T00:09:00+00:00",
+    "to": "2026-01-01T02:00:00+00:00"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Mức silo clinker và ô xi măng B (%)",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `SL-302.level_sensor.measured_level_fraction · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_baseline' AND signal='SL-302.level_sensor.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `SL-302.level_sensor.measured_level_fraction · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_incident' AND signal='SL-302.level_sensor.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `SL-401.cell_B.measured_level_fraction · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_baseline' AND signal='SL-401.cell_B.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `SL-401.cell_B.measured_level_fraction · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_incident' AND signal='SL-401.cell_B.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:%",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "linear",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SL-302.level_sensor.measured_level_fraction · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SL-302.level_sensor.measured_level_fraction · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SL-401.cell_B.measured_level_fraction · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#168071"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SL-401.cell_B.measured_level_fraction · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#a34891"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Lưu lượng cân cấp tuyến rời (t/h)",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `FD-502.outlet_tph · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_baseline' AND signal='FD-502.outlet_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `FD-502.outlet_tph · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_incident' AND signal='FD-502.outlet_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:t/h",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "linear",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FD-502.outlet_tph · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FD-502.outlet_tph · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Nội bộ solver, không phải tag SCADA · Tồn clinker (t)",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `SL-302.clinker_inventory_t · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_baseline' AND signal='SL-302.clinker_inventory_t' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `SL-302.clinker_inventory_t · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_incident' AND signal='SL-302.clinker_inventory_t' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:t",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "linear",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SL-302.clinker_inventory_t · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SL-302.clinker_inventory_t · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "title": "Nội bộ solver, không phải tag SCADA · Cấp mới hai nghiền và xuất rời (t/h)",
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `CM-401A.fresh_feed_tph · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_baseline' AND signal='CM-401A.fresh_feed_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `CM-401A.fresh_feed_tph · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_incident' AND signal='CM-401A.fresh_feed_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `CM-401B.fresh_feed_tph · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_baseline' AND signal='CM-401B.fresh_feed_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `CM-401B.fresh_feed_tph · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_incident' AND signal='CM-401B.fresh_feed_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "E",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `SP-502.actual_dispatch_tph · baseline` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_baseline' AND signal='SP-502.actual_dispatch_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "F",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, reading AS `SP-502.actual_dispatch_tph · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='cf301_long_incident' AND signal='SP-502.actual_dispatch_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:t/h",
+          "custom": {
+            "lineWidth": 2,
+            "lineInterpolation": "linear",
+            "showPoints": "never",
+            "pointSize": 9
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CM-401A.fresh_feed_tph · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2761a7"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CM-401A.fresh_feed_tph · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b84116"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CM-401B.fresh_feed_tph · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#168071"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CM-401B.fresh_feed_tph · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#a34891"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SP-502.actual_dispatch_tph · baseline"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#4e5b74"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    7,
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SP-502.actual_dispatch_tph · sự cố"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#a26a0a"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "solid"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "#a92336",
+        "name": "Mốc chèn lỗi",
+        "type": "dashboard"
+      }
+    ]
+  }
+}
