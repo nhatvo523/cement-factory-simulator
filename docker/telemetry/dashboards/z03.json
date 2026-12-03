@@ -71,11 +71,11 @@
           "type": "tdengine-datasource",
           "uid": "cement-tdengine"
         },
-        "query": "SELECT DISTINCT tag_id FROM cement.z03_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z03_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')",
-        "definition": "SELECT DISTINCT tag_id FROM cement.z03_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z03_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')",
+        "query": "SELECT CASE tag_id WHEN 'WF-401A.feeder_drive.speed_m_s' THEN 'Tốc độ băng cân (m/s)' WHEN 'WF-401A.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'WF-401A.run_feedback' THEN 'Phản hồi chạy' WHEN 'WF-401A.trip_feedback' THEN 'Phản hồi trip' WHEN 'CM-401A.drive.current_a' THEN 'Dòng truyền động mill (A)' WHEN 'CM-401A.bearing.vibration_mm_s' THEN 'Rung RMS ổ trục mill (mm/s)' WHEN 'CM-401A.run_feedback' THEN 'Phản hồi chạy' WHEN 'CM-401A.trip_feedback' THEN 'Phản hồi trip' WHEN 'SP-401A.separator_drive.speed_rpm' THEN 'Tốc độ rotor phân ly (rpm)' WHEN 'SP-401A.run_feedback' THEN 'Phản hồi chạy' WHEN 'SP-401A.trip_feedback' THEN 'Phản hồi trip' WHEN 'FN-401A.airflow_m3_s' THEN 'Lưu lượng khí (m³/s)' WHEN 'FN-401A.damper.opening_fraction' THEN 'Độ mở damper (%)' WHEN 'FN-401A.fan_bearing.temperature_c' THEN 'Nhiệt độ ổ trục quạt (°C)' WHEN 'FN-401A.fan_drive.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'FN-401A.run_feedback' THEN 'Phản hồi chạy' WHEN 'FN-401A.trip_feedback' THEN 'Phản hồi trip' WHEN 'WF-401B.feeder_drive.speed_m_s' THEN 'Tốc độ băng cân (m/s)' WHEN 'WF-401B.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'WF-401B.run_feedback' THEN 'Phản hồi chạy' WHEN 'WF-401B.trip_feedback' THEN 'Phản hồi trip' WHEN 'CM-401B.drive.current_a' THEN 'Dòng truyền động mill (A)' WHEN 'CM-401B.bearing.vibration_mm_s' THEN 'Rung RMS ổ trục mill (mm/s)' WHEN 'CM-401B.run_feedback' THEN 'Phản hồi chạy' WHEN 'CM-401B.trip_feedback' THEN 'Phản hồi trip' WHEN 'SP-401B.separator_drive.speed_rpm' THEN 'Tốc độ rotor phân ly (rpm)' WHEN 'SP-401B.run_feedback' THEN 'Phản hồi chạy' WHEN 'SP-401B.trip_feedback' THEN 'Phản hồi trip' WHEN 'FN-401B.airflow_m3_s' THEN 'Lưu lượng khí (m³/s)' WHEN 'FN-401B.damper.opening_fraction' THEN 'Độ mở damper (%)' WHEN 'FN-401B.fan_bearing.temperature_c' THEN 'Nhiệt độ ổ trục quạt (°C)' WHEN 'FN-401B.fan_drive.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'FN-401B.run_feedback' THEN 'Phản hồi chạy' WHEN 'FN-401B.trip_feedback' THEN 'Phản hồi trip' WHEN 'FN-401A.damper.open_limit' THEN 'Damper · Giới hạn mở' WHEN 'FN-401A.damper.closed_limit' THEN 'Damper · Giới hạn đóng' WHEN 'FN-401B.damper.open_limit' THEN 'Damper · Giới hạn mở' WHEN 'FN-401B.damper.closed_limit' THEN 'Damper · Giới hạn đóng' WHEN 'WF-401A.feeder_drive.current_a' THEN 'Dòng motor băng cân (A)' WHEN 'CM-401A.drive.power_kw' THEN 'Công suất điện ước tính · Mill (kW)' WHEN 'CM-401A.outlet.gas_temperature_c' THEN 'Nhiệt độ khí ra mill (°C)' WHEN 'CM-401A.bearing.temperature_c' THEN 'Nhiệt độ ổ trục mill (°C)' WHEN 'CM-401A.lubrication.pressure_bar' THEN 'Áp suất dầu cấp mill (bar)' WHEN 'CM-401A.mill.differential_pressure_pa' THEN 'Chênh áp mill (Pa)' WHEN 'SP-401A.separator_drive.current_a' THEN 'Dòng motor rotor phân ly (A)' WHEN 'SP-401A.separator.differential_pressure_pa' THEN 'Chênh áp phân ly (Pa)' WHEN 'FN-401A.fan_drive.current_a' THEN 'Dòng motor quạt mill (A)' WHEN 'FN-401A.fan_drive.power_kw' THEN 'Công suất điện ước tính · Quạt (kW)' WHEN 'FN-401A.inlet.gauge_pressure_pa' THEN 'Áp suất gauge cửa hút quạt (Pa)' WHEN 'FN-401A.fan_bearing.vibration_mm_s' THEN 'Rung RMS ổ trục quạt (mm/s)' WHEN 'SP-401A.lab.blaine_m2_kg' THEN 'Blaine xi măng · Kết quả phòng lab (m²/kg)' WHEN 'WF-401B.feeder_drive.current_a' THEN 'Dòng motor băng cân (A)' WHEN 'CM-401B.drive.power_kw' THEN 'Công suất điện ước tính · Mill (kW)' WHEN 'CM-401B.outlet.gas_temperature_c' THEN 'Nhiệt độ khí ra mill (°C)' WHEN 'CM-401B.bearing.temperature_c' THEN 'Nhiệt độ ổ trục mill (°C)' WHEN 'CM-401B.lubrication.pressure_bar' THEN 'Áp suất dầu cấp mill (bar)' WHEN 'CM-401B.mill.differential_pressure_pa' THEN 'Chênh áp mill (Pa)' WHEN 'SP-401B.separator_drive.current_a' THEN 'Dòng motor rotor phân ly (A)' WHEN 'SP-401B.separator.differential_pressure_pa' THEN 'Chênh áp phân ly (Pa)' WHEN 'FN-401B.fan_drive.current_a' THEN 'Dòng motor quạt mill (A)' WHEN 'FN-401B.fan_drive.power_kw' THEN 'Công suất điện ước tính · Quạt (kW)' WHEN 'FN-401B.inlet.gauge_pressure_pa' THEN 'Áp suất gauge cửa hút quạt (Pa)' WHEN 'FN-401B.fan_bearing.vibration_mm_s' THEN 'Rung RMS ổ trục quạt (mm/s)' WHEN 'SP-401B.lab.blaine_m2_kg' THEN 'Blaine xi măng · Kết quả phòng lab (m²/kg)' ELSE tag_id END AS __text, tag_id AS __value FROM (SELECT DISTINCT tag_id FROM cement.z03_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z03_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')) ORDER BY __text",
+        "definition": "SELECT CASE tag_id WHEN 'WF-401A.feeder_drive.speed_m_s' THEN 'Tốc độ băng cân (m/s)' WHEN 'WF-401A.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'WF-401A.run_feedback' THEN 'Phản hồi chạy' WHEN 'WF-401A.trip_feedback' THEN 'Phản hồi trip' WHEN 'CM-401A.drive.current_a' THEN 'Dòng truyền động mill (A)' WHEN 'CM-401A.bearing.vibration_mm_s' THEN 'Rung RMS ổ trục mill (mm/s)' WHEN 'CM-401A.run_feedback' THEN 'Phản hồi chạy' WHEN 'CM-401A.trip_feedback' THEN 'Phản hồi trip' WHEN 'SP-401A.separator_drive.speed_rpm' THEN 'Tốc độ rotor phân ly (rpm)' WHEN 'SP-401A.run_feedback' THEN 'Phản hồi chạy' WHEN 'SP-401A.trip_feedback' THEN 'Phản hồi trip' WHEN 'FN-401A.airflow_m3_s' THEN 'Lưu lượng khí (m³/s)' WHEN 'FN-401A.damper.opening_fraction' THEN 'Độ mở damper (%)' WHEN 'FN-401A.fan_bearing.temperature_c' THEN 'Nhiệt độ ổ trục quạt (°C)' WHEN 'FN-401A.fan_drive.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'FN-401A.run_feedback' THEN 'Phản hồi chạy' WHEN 'FN-401A.trip_feedback' THEN 'Phản hồi trip' WHEN 'WF-401B.feeder_drive.speed_m_s' THEN 'Tốc độ băng cân (m/s)' WHEN 'WF-401B.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'WF-401B.run_feedback' THEN 'Phản hồi chạy' WHEN 'WF-401B.trip_feedback' THEN 'Phản hồi trip' WHEN 'CM-401B.drive.current_a' THEN 'Dòng truyền động mill (A)' WHEN 'CM-401B.bearing.vibration_mm_s' THEN 'Rung RMS ổ trục mill (mm/s)' WHEN 'CM-401B.run_feedback' THEN 'Phản hồi chạy' WHEN 'CM-401B.trip_feedback' THEN 'Phản hồi trip' WHEN 'SP-401B.separator_drive.speed_rpm' THEN 'Tốc độ rotor phân ly (rpm)' WHEN 'SP-401B.run_feedback' THEN 'Phản hồi chạy' WHEN 'SP-401B.trip_feedback' THEN 'Phản hồi trip' WHEN 'FN-401B.airflow_m3_s' THEN 'Lưu lượng khí (m³/s)' WHEN 'FN-401B.damper.opening_fraction' THEN 'Độ mở damper (%)' WHEN 'FN-401B.fan_bearing.temperature_c' THEN 'Nhiệt độ ổ trục quạt (°C)' WHEN 'FN-401B.fan_drive.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'FN-401B.run_feedback' THEN 'Phản hồi chạy' WHEN 'FN-401B.trip_feedback' THEN 'Phản hồi trip' WHEN 'FN-401A.damper.open_limit' THEN 'Damper · Giới hạn mở' WHEN 'FN-401A.damper.closed_limit' THEN 'Damper · Giới hạn đóng' WHEN 'FN-401B.damper.open_limit' THEN 'Damper · Giới hạn mở' WHEN 'FN-401B.damper.closed_limit' THEN 'Damper · Giới hạn đóng' WHEN 'WF-401A.feeder_drive.current_a' THEN 'Dòng motor băng cân (A)' WHEN 'CM-401A.drive.power_kw' THEN 'Công suất điện ước tính · Mill (kW)' WHEN 'CM-401A.outlet.gas_temperature_c' THEN 'Nhiệt độ khí ra mill (°C)' WHEN 'CM-401A.bearing.temperature_c' THEN 'Nhiệt độ ổ trục mill (°C)' WHEN 'CM-401A.lubrication.pressure_bar' THEN 'Áp suất dầu cấp mill (bar)' WHEN 'CM-401A.mill.differential_pressure_pa' THEN 'Chênh áp mill (Pa)' WHEN 'SP-401A.separator_drive.current_a' THEN 'Dòng motor rotor phân ly (A)' WHEN 'SP-401A.separator.differential_pressure_pa' THEN 'Chênh áp phân ly (Pa)' WHEN 'FN-401A.fan_drive.current_a' THEN 'Dòng motor quạt mill (A)' WHEN 'FN-401A.fan_drive.power_kw' THEN 'Công suất điện ước tính · Quạt (kW)' WHEN 'FN-401A.inlet.gauge_pressure_pa' THEN 'Áp suất gauge cửa hút quạt (Pa)' WHEN 'FN-401A.fan_bearing.vibration_mm_s' THEN 'Rung RMS ổ trục quạt (mm/s)' WHEN 'SP-401A.lab.blaine_m2_kg' THEN 'Blaine xi măng · Kết quả phòng lab (m²/kg)' WHEN 'WF-401B.feeder_drive.current_a' THEN 'Dòng motor băng cân (A)' WHEN 'CM-401B.drive.power_kw' THEN 'Công suất điện ước tính · Mill (kW)' WHEN 'CM-401B.outlet.gas_temperature_c' THEN 'Nhiệt độ khí ra mill (°C)' WHEN 'CM-401B.bearing.temperature_c' THEN 'Nhiệt độ ổ trục mill (°C)' WHEN 'CM-401B.lubrication.pressure_bar' THEN 'Áp suất dầu cấp mill (bar)' WHEN 'CM-401B.mill.differential_pressure_pa' THEN 'Chênh áp mill (Pa)' WHEN 'SP-401B.separator_drive.current_a' THEN 'Dòng motor rotor phân ly (A)' WHEN 'SP-401B.separator.differential_pressure_pa' THEN 'Chênh áp phân ly (Pa)' WHEN 'FN-401B.fan_drive.current_a' THEN 'Dòng motor quạt mill (A)' WHEN 'FN-401B.fan_drive.power_kw' THEN 'Công suất điện ước tính · Quạt (kW)' WHEN 'FN-401B.inlet.gauge_pressure_pa' THEN 'Áp suất gauge cửa hút quạt (Pa)' WHEN 'FN-401B.fan_bearing.vibration_mm_s' THEN 'Rung RMS ổ trục quạt (mm/s)' WHEN 'SP-401B.lab.blaine_m2_kg' THEN 'Blaine xi măng · Kết quả phòng lab (m²/kg)' ELSE tag_id END AS __text, tag_id AS __value FROM (SELECT DISTINCT tag_id FROM cement.z03_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z03_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')) ORDER BY __text",
         "refresh": 1,
         "current": {
-          "text": "CM-401A.drive.power_kw",
+          "text": "Công suất điện ước tính · Mill (kW)",
           "value": "CM-401A.drive.power_kw",
           "selected": true
         },
@@ -148,7 +148,7 @@
             "uid": "cement-tdengine"
           },
           "queryType": "SQL",
-          "sql": "SELECT * FROM (SELECT ts,reading FROM cement.z03_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} UNION ALL SELECT ts,reading FROM cement.z03_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring}) ORDER BY ts"
+          "sql": "SELECT * FROM (SELECT ts,reading FROM cement.z03_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '') UNION ALL SELECT ts,reading FROM cement.z03_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '')) ORDER BY ts"
         }
       ]
     },
@@ -178,62 +178,7 @@
           },
           "queryType": "SQL",
           "formatType": "Table",
-          "sql": "SELECT * FROM (SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z03_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} UNION ALL SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z03_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring}) ORDER BY ts DESC LIMIT 200"
-        }
-      ]
-    },
-    {
-    "id": 5,
-      "title": "Trạng thái theo thời gian · $tag",
-      "description": "Dành cho tín hiệu dạng chữ như hướng di chuyển, giới hạn hành trình và chất lượng tín hiệu.",
-      "type": "state-timeline",
-      "transformations": [
-        {
-          "id": "convertFieldType",
-          "options": {
-            "conversions": [
-              {
-                "targetField": "ts",
-                "destinationType": "time"
-              }
-            ]
-          }
-        }
-      ],
-      "gridPos": {
-        "x": 0,
-        "y": 18,
-        "w": 24,
-        "h": 7
-      },
-      "datasource": {
-        "type": "tdengine-datasource",
-        "uid": "cement-tdengine"
-      },
-      "options": {
-        "mergeValues": true,
-        "showValue": "auto"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "continuous-GrYlRd"
-          },
-          "custom": {
-            "fillOpacity": 80
-          }
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "tdengine-datasource",
-            "uid": "cement-tdengine"
-          },
-          "queryType": "SQL",
-          "sql": "SELECT * FROM (SELECT ts,reading_text AS state_text FROM cement.z03_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} UNION ALL SELECT ts,reading_text AS state_text FROM cement.z03_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring}) ORDER BY ts",
-          "formatType": "Table"
+          "sql": "SELECT * FROM (SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z03_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '') UNION ALL SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z03_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '')) ORDER BY ts DESC LIMIT 200"
         }
       ]
     },
@@ -243,7 +188,7 @@
       "type": "table",
       "gridPos": {
         "x": 0,
-        "y": 25,
+        "y": 18,
         "w": 24,
         "h": 9
       },

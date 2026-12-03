@@ -66,11 +66,11 @@
           "type": "tdengine-datasource",
           "uid": "cement-tdengine"
         },
-        "query": "SELECT DISTINCT tag_id FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')",
-        "definition": "SELECT DISTINCT tag_id FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')",
+        "query": "SELECT CASE tag_id WHEN 'KL-301.kiln_drive.power_kw' THEN 'Công suất điện ước tính (kW)' WHEN 'CF-301.fan_drive.power_kw' THEN 'Công suất điện ước tính (kW)' WHEN 'PC-301.calciner_outlet.gauge_pressure_pa' THEN 'Áp suất gauge cửa ra (Pa)' WHEN 'PC-301.chamber.differential_pressure_pa' THEN 'Chênh áp buồng (Pa)' WHEN 'PC-301.tertiary_air.flow_m3_s' THEN 'Lưu lượng gió ba (m³/s)' WHEN 'SL-301.level_sensor.measured_level_fraction' THEN 'Mức liệu (%)' WHEN 'SL-301.level_sensor.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'KF-301.outlet_tph' THEN 'Lưu lượng cân cấp (t/h)' WHEN 'KF-301.feeder_drive.speed_m_s' THEN 'Tốc độ (m/s)' WHEN 'KF-301.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'KF-301.run_feedback' THEN 'Phản hồi chạy' WHEN 'KF-301.trip_feedback' THEN 'Phản hồi trip' WHEN 'KF-301.feeder_drive.current_a' THEN 'Truyền động cân định lượng · Dòng điện (A)' WHEN 'PH-301.cyclone.differential_pressure_pa' THEN 'Chênh áp cyclone (Pa)' WHEN 'PH-301.preheater_outlet.temperature_c' THEN 'Đầu ra PH-301 · Nhiệt độ (°C)' WHEN 'PH-301.run_feedback' THEN 'Phản hồi chạy' WHEN 'PH-301.trip_feedback' THEN 'Phản hồi trip' WHEN 'PH-301.cyclone_1.gas_temperature_c' THEN 'Tầng 1 · Nhiệt độ khí (°C)' WHEN 'PH-301.cyclone_1.gauge_pressure_pa' THEN 'Tầng 1 · Áp suất gauge (Pa)' WHEN 'PH-301.cyclone_2.gas_temperature_c' THEN 'Tầng 2 · Nhiệt độ khí (°C)' WHEN 'PH-301.cyclone_2.gauge_pressure_pa' THEN 'Tầng 2 · Áp suất gauge (Pa)' WHEN 'PH-301.cyclone_3.gas_temperature_c' THEN 'Tầng 3 · Nhiệt độ khí (°C)' WHEN 'PH-301.cyclone_3.gauge_pressure_pa' THEN 'Tầng 3 · Áp suất gauge (Pa)' WHEN 'PH-301.cyclone_4.gas_temperature_c' THEN 'Tầng 4 · Nhiệt độ khí (°C)' WHEN 'PH-301.cyclone_4.gauge_pressure_pa' THEN 'Tầng 4 · Áp suất gauge (Pa)' WHEN 'PC-301.calciner_burner.fuel_flow_tph' THEN 'Lưu lượng nhiên liệu (t/h)' WHEN 'PC-301.calciner_outlet.temperature_c' THEN 'Đầu ra PC-301 · Nhiệt độ khí quy ước (°C)' WHEN 'PC-301.run_feedback' THEN 'Phản hồi chạy' WHEN 'PC-301.trip_feedback' THEN 'Phản hồi trip' WHEN 'PC-301.tertiary_air.temperature_c' THEN 'Gió ba · Nhiệt độ (°C)' WHEN 'KL-301.kiln_drive.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'KL-301.main_burner.fuel_flow_tph' THEN 'Lưu lượng nhiên liệu (t/h)' WHEN 'KL-301.run_feedback' THEN 'Phản hồi chạy' WHEN 'KL-301.trip_feedback' THEN 'Phản hồi trip' WHEN 'KL-301.kiln_inlet.gas_temperature_c' THEN 'Khí tại cửa vào liệu lò · Nhiệt độ (°C)' WHEN 'KL-301.kiln_drive.current_a' THEN 'Truyền động lò · Dòng điện (A)' WHEN 'CL-301.cooler_fan.airflow_m3_s' THEN 'Quạt làm nguội · Lưu lượng khí (m³/s)' WHEN 'CL-301.cooler_outlet.temperature_c' THEN 'Clinker đầu ra · Nhiệt độ (°C)' WHEN 'CL-301.grate_drive.speed_m_s' THEN 'Truyền động ghi · Tốc độ (m/s)' WHEN 'CL-301.run_feedback' THEN 'Phản hồi chạy' WHEN 'CL-301.trip_feedback' THEN 'Phản hồi trip' WHEN 'CL-301.grate.undergrate_pressure_pa' THEN 'Áp suất dưới ghi (Pa)' WHEN 'CF-301.airflow_m3_s' THEN 'Lưu lượng khí (m³/s)' WHEN 'CF-301.damper.opening_fraction' THEN 'Độ mở damper (%)' WHEN 'CF-301.fan_bearing.temperature_c' THEN 'Ổ trục quạt · Nhiệt độ (°C)' WHEN 'CF-301.fan_drive.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'CF-301.run_feedback' THEN 'Phản hồi chạy' WHEN 'CF-301.trip_feedback' THEN 'Phản hồi trip' WHEN 'CF-301.draft_gauge_pa' THEN 'Áp suất gauge cửa hút (Pa)' WHEN 'CF-301.fan_drive.current_a' THEN 'Truyền động quạt · Dòng điện (A)' WHEN 'SL-302.level_sensor.measured_level_fraction' THEN 'Mức liệu (%)' WHEN 'SL-302.level_sensor.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'CL-301.lab.free_lime_pct' THEN 'Free lime clinker · Kết quả phòng lab (%)' WHEN 'SL-301.level_high_switch' THEN 'Công tắc mức cao ' WHEN 'SL-301.level_low_switch' THEN 'Công tắc mức thấp ' WHEN 'SL-302.level_high_switch' THEN 'Công tắc mức cao ' WHEN 'SL-302.level_low_switch' THEN 'Công tắc mức thấp ' WHEN 'CF-301.damper.open_limit' THEN 'Damper · Giới hạn mở' WHEN 'CF-301.damper.closed_limit' THEN 'Damper · Giới hạn đóng' ELSE tag_id END AS __text, tag_id AS __value FROM (SELECT DISTINCT tag_id FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')) ORDER BY __text",
+        "definition": "SELECT CASE tag_id WHEN 'KL-301.kiln_drive.power_kw' THEN 'Công suất điện ước tính (kW)' WHEN 'CF-301.fan_drive.power_kw' THEN 'Công suất điện ước tính (kW)' WHEN 'PC-301.calciner_outlet.gauge_pressure_pa' THEN 'Áp suất gauge cửa ra (Pa)' WHEN 'PC-301.chamber.differential_pressure_pa' THEN 'Chênh áp buồng (Pa)' WHEN 'PC-301.tertiary_air.flow_m3_s' THEN 'Lưu lượng gió ba (m³/s)' WHEN 'SL-301.level_sensor.measured_level_fraction' THEN 'Mức liệu (%)' WHEN 'SL-301.level_sensor.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'KF-301.outlet_tph' THEN 'Lưu lượng cân cấp (t/h)' WHEN 'KF-301.feeder_drive.speed_m_s' THEN 'Tốc độ (m/s)' WHEN 'KF-301.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'KF-301.run_feedback' THEN 'Phản hồi chạy' WHEN 'KF-301.trip_feedback' THEN 'Phản hồi trip' WHEN 'KF-301.feeder_drive.current_a' THEN 'Truyền động cân định lượng · Dòng điện (A)' WHEN 'PH-301.cyclone.differential_pressure_pa' THEN 'Chênh áp cyclone (Pa)' WHEN 'PH-301.preheater_outlet.temperature_c' THEN 'Đầu ra PH-301 · Nhiệt độ (°C)' WHEN 'PH-301.run_feedback' THEN 'Phản hồi chạy' WHEN 'PH-301.trip_feedback' THEN 'Phản hồi trip' WHEN 'PH-301.cyclone_1.gas_temperature_c' THEN 'Tầng 1 · Nhiệt độ khí (°C)' WHEN 'PH-301.cyclone_1.gauge_pressure_pa' THEN 'Tầng 1 · Áp suất gauge (Pa)' WHEN 'PH-301.cyclone_2.gas_temperature_c' THEN 'Tầng 2 · Nhiệt độ khí (°C)' WHEN 'PH-301.cyclone_2.gauge_pressure_pa' THEN 'Tầng 2 · Áp suất gauge (Pa)' WHEN 'PH-301.cyclone_3.gas_temperature_c' THEN 'Tầng 3 · Nhiệt độ khí (°C)' WHEN 'PH-301.cyclone_3.gauge_pressure_pa' THEN 'Tầng 3 · Áp suất gauge (Pa)' WHEN 'PH-301.cyclone_4.gas_temperature_c' THEN 'Tầng 4 · Nhiệt độ khí (°C)' WHEN 'PH-301.cyclone_4.gauge_pressure_pa' THEN 'Tầng 4 · Áp suất gauge (Pa)' WHEN 'PC-301.calciner_burner.fuel_flow_tph' THEN 'Lưu lượng nhiên liệu (t/h)' WHEN 'PC-301.calciner_outlet.temperature_c' THEN 'Đầu ra PC-301 · Nhiệt độ khí quy ước (°C)' WHEN 'PC-301.run_feedback' THEN 'Phản hồi chạy' WHEN 'PC-301.trip_feedback' THEN 'Phản hồi trip' WHEN 'PC-301.tertiary_air.temperature_c' THEN 'Gió ba · Nhiệt độ (°C)' WHEN 'KL-301.kiln_drive.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'KL-301.main_burner.fuel_flow_tph' THEN 'Lưu lượng nhiên liệu (t/h)' WHEN 'KL-301.run_feedback' THEN 'Phản hồi chạy' WHEN 'KL-301.trip_feedback' THEN 'Phản hồi trip' WHEN 'KL-301.kiln_inlet.gas_temperature_c' THEN 'Khí tại cửa vào liệu lò · Nhiệt độ (°C)' WHEN 'KL-301.kiln_drive.current_a' THEN 'Truyền động lò · Dòng điện (A)' WHEN 'CL-301.cooler_fan.airflow_m3_s' THEN 'Quạt làm nguội · Lưu lượng khí (m³/s)' WHEN 'CL-301.cooler_outlet.temperature_c' THEN 'Clinker đầu ra · Nhiệt độ (°C)' WHEN 'CL-301.grate_drive.speed_m_s' THEN 'Truyền động ghi · Tốc độ (m/s)' WHEN 'CL-301.run_feedback' THEN 'Phản hồi chạy' WHEN 'CL-301.trip_feedback' THEN 'Phản hồi trip' WHEN 'CL-301.grate.undergrate_pressure_pa' THEN 'Áp suất dưới ghi (Pa)' WHEN 'CF-301.airflow_m3_s' THEN 'Lưu lượng khí (m³/s)' WHEN 'CF-301.damper.opening_fraction' THEN 'Độ mở damper (%)' WHEN 'CF-301.fan_bearing.temperature_c' THEN 'Ổ trục quạt · Nhiệt độ (°C)' WHEN 'CF-301.fan_drive.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'CF-301.run_feedback' THEN 'Phản hồi chạy' WHEN 'CF-301.trip_feedback' THEN 'Phản hồi trip' WHEN 'CF-301.draft_gauge_pa' THEN 'Áp suất gauge cửa hút (Pa)' WHEN 'CF-301.fan_drive.current_a' THEN 'Truyền động quạt · Dòng điện (A)' WHEN 'SL-302.level_sensor.measured_level_fraction' THEN 'Mức liệu (%)' WHEN 'SL-302.level_sensor.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'CL-301.lab.free_lime_pct' THEN 'Free lime clinker · Kết quả phòng lab (%)' WHEN 'SL-301.level_high_switch' THEN 'Công tắc mức cao ' WHEN 'SL-301.level_low_switch' THEN 'Công tắc mức thấp ' WHEN 'SL-302.level_high_switch' THEN 'Công tắc mức cao ' WHEN 'SL-302.level_low_switch' THEN 'Công tắc mức thấp ' WHEN 'CF-301.damper.open_limit' THEN 'Damper · Giới hạn mở' WHEN 'CF-301.damper.closed_limit' THEN 'Damper · Giới hạn đóng' ELSE tag_id END AS __text, tag_id AS __value FROM (SELECT DISTINCT tag_id FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')) ORDER BY __text",
         "refresh": 1,
         "current": {
-          "text": "CF-301.fan_drive.current_a",
+          "text": "Truyền động quạt · Dòng điện (A)",
           "value": "CF-301.fan_drive.current_a",
           "selected": true
         },
@@ -143,7 +143,7 @@
             "uid": "cement-tdengine"
           },
           "queryType": "SQL",
-          "sql": "SELECT ts,reading FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} ORDER BY ts"
+          "sql": "SELECT ts,reading FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '') ORDER BY ts"
         }
       ]
     },
@@ -173,62 +173,7 @@
           },
           "queryType": "SQL",
           "formatType": "Table",
-          "sql": "SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} ORDER BY ts DESC LIMIT 200"
-        }
-      ]
-    },
-    {
-    "id": 5,
-      "title": "Trạng thái theo thời gian · $tag",
-      "description": "Dành cho tín hiệu dạng chữ như hướng di chuyển, giới hạn hành trình và chất lượng tín hiệu.",
-      "type": "state-timeline",
-      "transformations": [
-        {
-          "id": "convertFieldType",
-          "options": {
-            "conversions": [
-              {
-                "targetField": "ts",
-                "destinationType": "time"
-              }
-            ]
-          }
-        }
-      ],
-      "gridPos": {
-        "x": 0,
-        "y": 18,
-        "w": 24,
-        "h": 7
-      },
-      "datasource": {
-        "type": "tdengine-datasource",
-        "uid": "cement-tdengine"
-      },
-      "options": {
-        "mergeValues": true,
-        "showValue": "auto"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "continuous-GrYlRd"
-          },
-          "custom": {
-            "fillOpacity": 80
-          }
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "tdengine-datasource",
-            "uid": "cement-tdengine"
-          },
-          "queryType": "SQL",
-          "sql": "SELECT ts,reading_text AS state_text FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} ORDER BY ts",
-          "formatType": "Table"
+          "sql": "SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z02_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '') ORDER BY ts DESC LIMIT 200"
         }
       ]
     },
@@ -238,7 +183,7 @@
       "type": "table",
       "gridPos": {
         "x": 0,
-        "y": 25,
+        "y": 18,
         "w": 24,
         "h": 9
       },

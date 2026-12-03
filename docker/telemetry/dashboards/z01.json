@@ -71,11 +71,11 @@
           "type": "tdengine-datasource",
           "uid": "cement-tdengine"
         },
-        "query": "SELECT DISTINCT tag_id FROM cement.z01_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z01_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')",
-        "definition": "SELECT DISTINCT tag_id FROM cement.z01_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z01_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')",
+        "query": "SELECT CASE tag_id WHEN 'CR-101.main_motor.power_kw' THEN 'Công suất điện ước tính (kW)' WHEN 'RM-201.main_motor.power_kw' THEN 'Công suất điện ước tính (kW)' WHEN 'RC-101.scraper_chain.power_kw' THEN 'Công suất điện ước tính (kW)' WHEN 'FN-201.fan_drive.power_kw' THEN 'Công suất điện ước tính (kW)' WHEN 'CR-101.main_motor.current_a' THEN 'Motor chính · Dòng điện (A)' WHEN 'CR-101.main_motor.winding_temperature_c' THEN 'Motor chính · Nhiệt độ cuộn dây (°C)' WHEN 'CR-101.drive_end_bearing.temperature_c' THEN 'Ổ trục đầu dẫn động · Nhiệt độ (°C)' WHEN 'CR-101.non_drive_end_bearing.temperature_c' THEN 'Ổ trục đầu còn lại · Nhiệt độ (°C)' WHEN 'CR-101.rotor.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'CR-101.lubrication.pressure_bar' THEN 'Bôi trơn · Áp suất (bar)' WHEN 'CR-101.vibration_sensor.vibration_mm_s' THEN 'Độ rung RMS (mm/s)' WHEN 'CR-101.vibration_sensor.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'CR-101.run_feedback' THEN 'Phản hồi chạy' WHEN 'CR-101.trip_feedback' THEN 'Phản hồi trip' WHEN 'BC-101.belt.speed_m_s' THEN 'Tốc độ (m/s)' WHEN 'BC-101.belt_scale.measured_flow_tph' THEN 'Lưu lượng cân băng (t/h)' WHEN 'BC-101.belt_scale.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'BC-101.misalignment_switch.condition' THEN 'Tiếp điểm lệch băng' WHEN 'BC-101.run_feedback' THEN 'Phản hồi chạy' WHEN 'BC-101.trip_feedback' THEN 'Phản hồi trip' WHEN 'ST-101.level_sensor.measured_level_fraction' THEN 'Mức liệu (%)' WHEN 'RC-101.scraper_chain.current_a' THEN 'Xích cào · Dòng điện (A)' WHEN 'RC-101.scraper_chain.speed_m_s' THEN 'Xích cào · Tốc độ (m/s)' WHEN 'RC-101.bridge_travel.direction' THEN 'Cầu di chuyển · Chiều di chuyển' WHEN 'RC-101.bridge_travel.end_limit' THEN 'Cầu di chuyển · Công tắc hành trình' WHEN 'RC-101.bridge_travel.position_m' THEN 'Cầu di chuyển · Vị trí (m)' WHEN 'RC-101.bridge_travel.travel_speed_m_min' THEN 'Cầu di chuyển · Tốc độ di chuyển (m/min)' WHEN 'RC-101.harrow_encoder.position_m' THEN 'Encoder giàn cào · Vị trí (m)' WHEN 'RC-101.harrow_encoder.signal_quality' THEN 'Encoder giàn cào · Chất lượng tín hiệu' WHEN 'RC-101.harrow_encoder.travel_speed_m_min' THEN 'Encoder giàn cào · Tốc độ di chuyển (m/min)' WHEN 'RC-101.harrow_travel.direction' THEN 'Giàn cào · Chiều di chuyển' WHEN 'RC-101.harrow_travel.end_limit' THEN 'Giàn cào · Công tắc hành trình' WHEN 'RC-101.run_feedback' THEN 'Phản hồi chạy' WHEN 'RC-101.trip_feedback' THEN 'Phản hồi trip' WHEN 'BN-101.level_sensor.measured_level_fraction' THEN 'Mức liệu (%)' WHEN 'BN-101.level_sensor.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'WF-201.outlet_tph' THEN 'Lưu lượng cân cấp (t/h)' WHEN 'WF-201.feeder_drive.speed_m_s' THEN 'Tốc độ (m/s)' WHEN 'WF-201.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'WF-201.run_feedback' THEN 'Phản hồi chạy' WHEN 'WF-201.trip_feedback' THEN 'Phản hồi trip' WHEN 'RM-201.fresh_inlet_tph' THEN 'Lưu lượng liệu mới vào nghiền (t/h)' WHEN 'RM-201.main_motor.current_a' THEN 'Motor chính · Dòng điện (A)' WHEN 'RM-201.hydraulic_unit.pressure_bar' THEN 'Thủy lực · Áp suất (bar)' WHEN 'RM-201.mill_vibration_sensor.vibration_mm_s' THEN 'Độ rung RMS (mm/s)' WHEN 'RM-201.mill_vibration_sensor.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'RM-201.run_feedback' THEN 'Phản hồi chạy' WHEN 'RM-201.trip_feedback' THEN 'Phản hồi trip' WHEN 'SP-201.separator_drive.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'SP-201.run_feedback' THEN 'Phản hồi chạy' WHEN 'SP-201.trip_feedback' THEN 'Phản hồi trip' WHEN 'FN-201.airflow_m3_s' THEN 'Lưu lượng khí (m³/s)' WHEN 'FN-201.damper.opening_fraction' THEN 'Độ mở damper (%)' WHEN 'FN-201.fan_bearing.temperature_c' THEN 'Ổ trục quạt · Nhiệt độ (°C)' WHEN 'FN-201.fan_drive.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'FN-201.run_feedback' THEN 'Phản hồi chạy' WHEN 'FN-201.trip_feedback' THEN 'Phản hồi trip' WHEN 'RM-201.gas_inlet_temperature_c' THEN 'Nhiệt độ khí vào mill (°C)' WHEN 'RM-201.gas_outlet_temperature_c' THEN 'Nhiệt độ khí ra mill (°C)' WHEN 'ST-101.level_high_switch' THEN 'Công tắc mức cao ' WHEN 'ST-101.level_low_switch' THEN 'Công tắc mức thấp ' WHEN 'BN-101.level_high_switch' THEN 'Công tắc mức cao ' WHEN 'BN-101.level_low_switch' THEN 'Công tắc mức thấp ' WHEN 'FN-201.damper.open_limit' THEN 'Damper · Giới hạn mở' WHEN 'FN-201.damper.closed_limit' THEN 'Damper · Giới hạn đóng' WHEN 'BC-101.belt_drive.current_a' THEN 'Motor băng tải · Dòng điện (A)' WHEN 'RC-101.reclaim_belt_scale.flow_tph' THEN 'Cân băng tuyến thu hồi · Lưu lượng (t/h)' WHEN 'WF-201.feeder_drive.current_a' THEN 'Motor cân định lượng · Dòng điện (A)' WHEN 'RM-201.mill.differential_pressure_pa' THEN 'Chênh áp mill (Pa)' WHEN 'RM-201.mill_bearing.temperature_c' THEN 'Ổ trục mill · Nhiệt độ (°C)' WHEN 'SP-201.separator_drive.current_a' THEN 'Motor phân ly · Dòng điện (A)' WHEN 'FN-201.fan_drive.current_a' THEN 'Motor quạt · Dòng điện (A)' WHEN 'FN-201.inlet.gauge_pressure_pa' THEN 'Cửa hút FN-201 · Áp suất gauge (Pa)' WHEN 'FN-201.fan_bearing.vibration_mm_s' THEN 'Ổ trục quạt · Rung RMS (mm/s)' ELSE tag_id END AS __text, tag_id AS __value FROM (SELECT DISTINCT tag_id FROM cement.z01_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z01_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')) ORDER BY __text",
+        "definition": "SELECT CASE tag_id WHEN 'CR-101.main_motor.power_kw' THEN 'Công suất điện ước tính (kW)' WHEN 'RM-201.main_motor.power_kw' THEN 'Công suất điện ước tính (kW)' WHEN 'RC-101.scraper_chain.power_kw' THEN 'Công suất điện ước tính (kW)' WHEN 'FN-201.fan_drive.power_kw' THEN 'Công suất điện ước tính (kW)' WHEN 'CR-101.main_motor.current_a' THEN 'Motor chính · Dòng điện (A)' WHEN 'CR-101.main_motor.winding_temperature_c' THEN 'Motor chính · Nhiệt độ cuộn dây (°C)' WHEN 'CR-101.drive_end_bearing.temperature_c' THEN 'Ổ trục đầu dẫn động · Nhiệt độ (°C)' WHEN 'CR-101.non_drive_end_bearing.temperature_c' THEN 'Ổ trục đầu còn lại · Nhiệt độ (°C)' WHEN 'CR-101.rotor.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'CR-101.lubrication.pressure_bar' THEN 'Bôi trơn · Áp suất (bar)' WHEN 'CR-101.vibration_sensor.vibration_mm_s' THEN 'Độ rung RMS (mm/s)' WHEN 'CR-101.vibration_sensor.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'CR-101.run_feedback' THEN 'Phản hồi chạy' WHEN 'CR-101.trip_feedback' THEN 'Phản hồi trip' WHEN 'BC-101.belt.speed_m_s' THEN 'Tốc độ (m/s)' WHEN 'BC-101.belt_scale.measured_flow_tph' THEN 'Lưu lượng cân băng (t/h)' WHEN 'BC-101.belt_scale.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'BC-101.misalignment_switch.condition' THEN 'Tiếp điểm lệch băng' WHEN 'BC-101.run_feedback' THEN 'Phản hồi chạy' WHEN 'BC-101.trip_feedback' THEN 'Phản hồi trip' WHEN 'ST-101.level_sensor.measured_level_fraction' THEN 'Mức liệu (%)' WHEN 'RC-101.scraper_chain.current_a' THEN 'Xích cào · Dòng điện (A)' WHEN 'RC-101.scraper_chain.speed_m_s' THEN 'Xích cào · Tốc độ (m/s)' WHEN 'RC-101.bridge_travel.direction' THEN 'Cầu di chuyển · Chiều di chuyển' WHEN 'RC-101.bridge_travel.end_limit' THEN 'Cầu di chuyển · Công tắc hành trình' WHEN 'RC-101.bridge_travel.position_m' THEN 'Cầu di chuyển · Vị trí (m)' WHEN 'RC-101.bridge_travel.travel_speed_m_min' THEN 'Cầu di chuyển · Tốc độ di chuyển (m/min)' WHEN 'RC-101.harrow_encoder.position_m' THEN 'Encoder giàn cào · Vị trí (m)' WHEN 'RC-101.harrow_encoder.signal_quality' THEN 'Encoder giàn cào · Chất lượng tín hiệu' WHEN 'RC-101.harrow_encoder.travel_speed_m_min' THEN 'Encoder giàn cào · Tốc độ di chuyển (m/min)' WHEN 'RC-101.harrow_travel.direction' THEN 'Giàn cào · Chiều di chuyển' WHEN 'RC-101.harrow_travel.end_limit' THEN 'Giàn cào · Công tắc hành trình' WHEN 'RC-101.run_feedback' THEN 'Phản hồi chạy' WHEN 'RC-101.trip_feedback' THEN 'Phản hồi trip' WHEN 'BN-101.level_sensor.measured_level_fraction' THEN 'Mức liệu (%)' WHEN 'BN-101.level_sensor.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'WF-201.outlet_tph' THEN 'Lưu lượng cân cấp (t/h)' WHEN 'WF-201.feeder_drive.speed_m_s' THEN 'Tốc độ (m/s)' WHEN 'WF-201.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'WF-201.run_feedback' THEN 'Phản hồi chạy' WHEN 'WF-201.trip_feedback' THEN 'Phản hồi trip' WHEN 'RM-201.fresh_inlet_tph' THEN 'Lưu lượng liệu mới vào nghiền (t/h)' WHEN 'RM-201.main_motor.current_a' THEN 'Motor chính · Dòng điện (A)' WHEN 'RM-201.hydraulic_unit.pressure_bar' THEN 'Thủy lực · Áp suất (bar)' WHEN 'RM-201.mill_vibration_sensor.vibration_mm_s' THEN 'Độ rung RMS (mm/s)' WHEN 'RM-201.mill_vibration_sensor.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'RM-201.run_feedback' THEN 'Phản hồi chạy' WHEN 'RM-201.trip_feedback' THEN 'Phản hồi trip' WHEN 'SP-201.separator_drive.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'SP-201.run_feedback' THEN 'Phản hồi chạy' WHEN 'SP-201.trip_feedback' THEN 'Phản hồi trip' WHEN 'FN-201.airflow_m3_s' THEN 'Lưu lượng khí (m³/s)' WHEN 'FN-201.damper.opening_fraction' THEN 'Độ mở damper (%)' WHEN 'FN-201.fan_bearing.temperature_c' THEN 'Ổ trục quạt · Nhiệt độ (°C)' WHEN 'FN-201.fan_drive.speed_rpm' THEN 'Tốc độ quay (rpm)' WHEN 'FN-201.run_feedback' THEN 'Phản hồi chạy' WHEN 'FN-201.trip_feedback' THEN 'Phản hồi trip' WHEN 'RM-201.gas_inlet_temperature_c' THEN 'Nhiệt độ khí vào mill (°C)' WHEN 'RM-201.gas_outlet_temperature_c' THEN 'Nhiệt độ khí ra mill (°C)' WHEN 'ST-101.level_high_switch' THEN 'Công tắc mức cao ' WHEN 'ST-101.level_low_switch' THEN 'Công tắc mức thấp ' WHEN 'BN-101.level_high_switch' THEN 'Công tắc mức cao ' WHEN 'BN-101.level_low_switch' THEN 'Công tắc mức thấp ' WHEN 'FN-201.damper.open_limit' THEN 'Damper · Giới hạn mở' WHEN 'FN-201.damper.closed_limit' THEN 'Damper · Giới hạn đóng' WHEN 'BC-101.belt_drive.current_a' THEN 'Motor băng tải · Dòng điện (A)' WHEN 'RC-101.reclaim_belt_scale.flow_tph' THEN 'Cân băng tuyến thu hồi · Lưu lượng (t/h)' WHEN 'WF-201.feeder_drive.current_a' THEN 'Motor cân định lượng · Dòng điện (A)' WHEN 'RM-201.mill.differential_pressure_pa' THEN 'Chênh áp mill (Pa)' WHEN 'RM-201.mill_bearing.temperature_c' THEN 'Ổ trục mill · Nhiệt độ (°C)' WHEN 'SP-201.separator_drive.current_a' THEN 'Motor phân ly · Dòng điện (A)' WHEN 'FN-201.fan_drive.current_a' THEN 'Motor quạt · Dòng điện (A)' WHEN 'FN-201.inlet.gauge_pressure_pa' THEN 'Cửa hút FN-201 · Áp suất gauge (Pa)' WHEN 'FN-201.fan_bearing.vibration_mm_s' THEN 'Ổ trục quạt · Rung RMS (mm/s)' ELSE tag_id END AS __text, tag_id AS __value FROM (SELECT DISTINCT tag_id FROM cement.z01_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z01_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')) ORDER BY __text",
         "refresh": 1,
         "current": {
-          "text": "CR-101.main_motor.current_a",
+          "text": "Motor chính · Dòng điện (A)",
           "value": "CR-101.main_motor.current_a",
           "selected": true
         },
@@ -148,7 +148,7 @@
             "uid": "cement-tdengine"
           },
           "queryType": "SQL",
-          "sql": "SELECT * FROM (SELECT ts,reading FROM cement.z01_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} UNION ALL SELECT ts,reading FROM cement.z01_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring}) ORDER BY ts"
+          "sql": "SELECT * FROM (SELECT ts,reading FROM cement.z01_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '') UNION ALL SELECT ts,reading FROM cement.z01_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '')) ORDER BY ts"
         }
       ]
     },
@@ -178,62 +178,7 @@
           },
           "queryType": "SQL",
           "formatType": "Table",
-          "sql": "SELECT * FROM (SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z01_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} UNION ALL SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z01_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring}) ORDER BY ts DESC LIMIT 200"
-        }
-      ]
-    },
-    {
-    "id": 5,
-      "title": "Trạng thái theo thời gian · $tag",
-      "description": "Dành cho tín hiệu dạng chữ như hướng di chuyển, giới hạn hành trình và chất lượng tín hiệu.",
-      "type": "state-timeline",
-      "transformations": [
-        {
-          "id": "convertFieldType",
-          "options": {
-            "conversions": [
-              {
-                "targetField": "ts",
-                "destinationType": "time"
-              }
-            ]
-          }
-        }
-      ],
-      "gridPos": {
-        "x": 0,
-        "y": 18,
-        "w": 24,
-        "h": 7
-      },
-      "datasource": {
-        "type": "tdengine-datasource",
-        "uid": "cement-tdengine"
-      },
-      "options": {
-        "mergeValues": true,
-        "showValue": "auto"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "continuous-GrYlRd"
-          },
-          "custom": {
-            "fillOpacity": 80
-          }
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "tdengine-datasource",
-            "uid": "cement-tdengine"
-          },
-          "queryType": "SQL",
-          "sql": "SELECT * FROM (SELECT ts,reading_text AS state_text FROM cement.z01_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} UNION ALL SELECT ts,reading_text AS state_text FROM cement.z01_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring}) ORDER BY ts",
-          "formatType": "Table"
+          "sql": "SELECT * FROM (SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z01_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '') UNION ALL SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z01_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '')) ORDER BY ts DESC LIMIT 200"
         }
       ]
     },
@@ -243,7 +188,7 @@
       "type": "table",
       "gridPos": {
         "x": 0,
-        "y": 25,
+        "y": 18,
         "w": 24,
         "h": 9
       },

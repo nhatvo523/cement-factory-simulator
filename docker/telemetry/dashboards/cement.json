@@ -1,14 +1,18 @@
 {
   "uid": "cement-factory-live",
-  "title": "Cement Factory · Giám sát mô phỏng",
+  "title": "Cement Factory · Tổng quan vận hành nhà máy",
   "schemaVersion": 39,
   "refresh": "1s",
-  "tags": ["cement-factory"],
+  "tags": [
+    "cement-factory"
+  ],
   "links": [
     {
       "type": "dashboards",
       "title": "Chuyển khu vực",
-      "tags": ["cement-factory"],
+      "tags": [
+        "cement-factory"
+      ],
       "asDropdown": true,
       "keepTime": true
     }
@@ -20,25 +24,22 @@
   "panels": [
     {
       "id": 1,
-      "title": "CF-301 · Dòng điện quạt",
-      "type": "timeseries",
+      "title": "Thiết bị đang chạy",
+      "type": "stat",
       "gridPos": {
         "x": 0,
         "y": 0,
-        "w": 12,
-        "h": 8
+        "w": 6,
+        "h": 5
       },
+      "description": "Số thiết bị đang chạy trên 27 thiết bị có tag RUN. Mục Có dữ liệu đếm những thiết bị đã gửi phản hồi trong 10 giây gần nhất.",
       "datasource": {
         "type": "tdengine-datasource",
         "uid": "cement-tdengine"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "amp",
-          "custom": {
-            "lineInterpolation": "smooth",
-            "lineWidth": 2
-          }
+          "unit": "none"
         }
       },
       "targets": [
@@ -48,20 +49,207 @@
             "type": "tdengine-datasource",
             "uid": "cement-tdengine"
           },
-          "sql": "SELECT ts, reading FROM cement.cf_301 WHERE tag_id = 'CF-301.fan_drive.current_a' AND ts >= $from AND ts <= $to ORDER BY ts"
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT SUM(reading) AS `Đang chạy`, COUNT(reading) AS `Có dữ liệu` FROM (SELECT tag_id,LAST_ROW(reading) AS reading FROM cement.z01_l01 WHERE tag_id LIKE '%.run_feedback' AND ts >= NOW - 10s GROUP BY tag_id UNION ALL SELECT tag_id,LAST_ROW(reading) AS reading FROM cement.z01_l02 WHERE tag_id LIKE '%.run_feedback' AND ts >= NOW - 10s GROUP BY tag_id UNION ALL SELECT tag_id,LAST_ROW(reading) AS reading FROM cement.z02_l01 WHERE tag_id LIKE '%.run_feedback' AND ts >= NOW - 10s GROUP BY tag_id UNION ALL SELECT tag_id,LAST_ROW(reading) AS reading FROM cement.z03_l01 WHERE tag_id LIKE '%.run_feedback' AND ts >= NOW - 10s GROUP BY tag_id UNION ALL SELECT tag_id,LAST_ROW(reading) AS reading FROM cement.z03_l02 WHERE tag_id LIKE '%.run_feedback' AND ts >= NOW - 10s GROUP BY tag_id UNION ALL SELECT tag_id,LAST_ROW(reading) AS reading FROM cement.z04_l00 WHERE tag_id LIKE '%.run_feedback' AND ts >= NOW - 10s GROUP BY tag_id UNION ALL SELECT tag_id,LAST_ROW(reading) AS reading FROM cement.z04_l01 WHERE tag_id LIKE '%.run_feedback' AND ts >= NOW - 10s GROUP BY tag_id UNION ALL SELECT tag_id,LAST_ROW(reading) AS reading FROM cement.z04_l02 WHERE tag_id LIKE '%.run_feedback' AND ts >= NOW - 10s GROUP BY tag_id)"
         }
-      ]
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
     },
     {
       "id": 2,
-      "title": "CF-301 · Dừng do bảo vệ",
-      "type": "state-timeline",
+      "title": "Trip và cảnh báo",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "description": "Trạng thái mới nhất trong lịch sử sự kiện.",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Thiết bị trip"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Cảnh báo"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT COUNT(*) AS `Thiết bị trip` FROM (SELECT tag_id,zone_id,line_id,device_id,LAST_ROW(ts) AS started_at,LAST_ROW(active) AS active FROM cement.alarms GROUP BY tag_id,zone_id,line_id,device_id) WHERE active=TRUE AND tag_id LIKE '%.trip_feedback'"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT COUNT(*) AS `Cảnh báo` FROM (SELECT tag_id,zone_id,line_id,device_id,LAST_ROW(ts) AS started_at,LAST_ROW(active) AS active FROM cement.alarms GROUP BY tag_id,zone_id,line_id,device_id) WHERE active=TRUE AND tag_id NOT LIKE '%.trip_feedback'"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Xuất hàng ước tính",
+      "type": "stat",
       "gridPos": {
         "x": 12,
         "y": 0,
-        "w": 12,
-        "h": 8
+        "w": 6,
+        "h": 5
       },
+      "description": "Theo khoảng thời gian đang chọn. Bao tính theo chênh bộ đếm trong từng phiên × 50 kg. Rời cộng các mẫu cân cấp 1 giây; khoảng mất mẫu làm giảm ước tính.",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:t"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT SUM(delta) * 0.05 AS `Tuyến bao` FROM (SELECT MAX(reading)-MIN(reading) AS delta FROM cement.ld_501 WHERE tag_id='LD-501.discharge.loaded_bags_count' AND ts >= $from AND ts <= $to GROUP BY session_id)"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT SUM(reading)/3600.0 AS `Tuyến rời` FROM cement.fd_502 WHERE tag_id='FD-502.outlet_tph' AND ts >= $from AND ts <= $to"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Xuất rời hiện tại",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "description": "Cân cấp FD-502. Catalog chưa có tổng lượng xi măng thành phẩm ở đầu ra nghiền A/B.",
       "datasource": {
         "type": "tdengine-datasource",
         "uid": "cement-tdengine"
@@ -71,21 +259,85 @@
           "unit": "none",
           "mappings": [
             {
-              "type": "value",
+              "type": "regex",
               "options": {
-                "0": {
-                  "text": "Bình thường",
+                "pattern": "^OK[|](.*)$",
+                "result": {
+                  "text": "$1",
                   "color": "green"
-                },
-                "1": {
-                  "text": "Trip",
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^L[|](.*)$",
+                "result": {
+                  "text": "$1 · L",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^LL[|](.*)$",
+                "result": {
+                  "text": "$1 · LL",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^H[|](.*)$",
+                "result": {
+                  "text": "$1 · H",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^HH[|](.*)$",
+                "result": {
+                  "text": "$1 · HH",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^TRIP[|](.*)$",
+                "result": {
+                  "text": "$1 · Trip",
                   "color": "red"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^UNKNOWN[|](.*)$",
+                "result": {
+                  "text": "Mất dữ liệu / BAD",
+                  "color": "gray"
                 }
               }
             }
           ],
-          "color": {
-            "mode": "thresholds"
+          "noValue": "Mất dữ liệu",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              }
+            ]
           }
         }
       },
@@ -96,100 +348,160 @@
             "type": "tdengine-datasource",
             "uid": "cement-tdengine"
           },
-          "sql": "SELECT ts, reading FROM cement.cf_301 WHERE tag_id = 'CF-301.trip_feedback' AND ts >= $from AND ts <= $to ORDER BY ts"
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(reading) IS NULL OR MAX(quality)=0 OR MAX(quality) IS NULL THEN 'UNKNOWN|' WHEN MAX(severity)=5 THEN CONCAT('TRIP|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=1 THEN CONCAT('L|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=2 THEN CONCAT('H|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=3 THEN CONCAT('LL|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=4 THEN CONCAT('HH|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) ELSE CONCAT('OK|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) END AS value FROM (SELECT LAST_ROW(reading) AS reading, NULL AS quality, NULL AS severity FROM cement.fd_502 WHERE tag_id='FD-502.outlet_tph' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, LAST_ROW(reading) AS quality, NULL AS severity FROM cement.fd_502 WHERE tag_id='FD-502.load_cell.signal_quality' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, NULL AS quality, MAX(CASE WHEN tag_id='FD-502.trip_feedback' THEN 5 ELSE 0 END) AS severity FROM (SELECT tag_id,LAST_ROW(active) AS active FROM cement.alarms WHERE tag_id IN ('FD-502.trip_feedback') GROUP BY tag_id) WHERE active=TRUE)"
         }
-      ]
-    },
-    {
-      "id": 3,
-      "title": "PH-301 · Nhiệt khí tầng trên cùng",
-      "type": "timeseries",
-      "gridPos": {
-        "x": 0,
-        "y": 8,
-        "w": 12,
-        "h": 8
-      },
-      "datasource": {
-        "type": "tdengine-datasource",
-        "uid": "cement-tdengine"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "celsius",
-          "custom": {
-            "lineInterpolation": "smooth",
-            "lineWidth": 2
-          }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "/^value$/",
+          "values": false
         }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "tdengine-datasource",
-            "uid": "cement-tdengine"
-          },
-          "sql": "SELECT ts, reading FROM cement.ph_301 WHERE tag_id = 'PH-301.cyclone_4.gas_temperature_c' AND ts >= $from AND ts <= $to ORDER BY ts"
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "title": "RM-201 · Lưu lượng liệu mới vào nghiền",
-      "type": "timeseries",
-      "gridPos": {
-        "x": 12,
-        "y": 8,
-        "w": 12,
-        "h": 8
-      },
-      "datasource": {
-        "type": "tdengine-datasource",
-        "uid": "cement-tdengine"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "suffix: t/h",
-          "custom": {
-            "lineInterpolation": "smooth",
-            "lineWidth": 2
-          }
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "tdengine-datasource",
-            "uid": "cement-tdengine"
-          },
-          "sql": "SELECT ts, reading FROM cement.rm_201 WHERE tag_id = 'RM-201.fresh_inlet_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
-        }
-      ]
+      }
     },
     {
       "id": 5,
-      "title": "SL-301 · Mức bột liệu",
-      "type": "timeseries",
+      "title": "Z01 · Chuẩn bị nguyên liệu",
+      "type": "stat",
       "gridPos": {
         "x": 0,
-        "y": 16,
-        "w": 12,
-        "h": 8
+        "y": 5,
+        "w": 6,
+        "h": 5
       },
+      "description": "Phản hồi RUN của thiết bị chính và số trip/cảnh báo đang hoạt động trong khu vực. Bấm giá trị để mở dashboard khu vực.",
       "datasource": {
         "type": "tdengine-datasource",
         "uid": "cement-tdengine"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
-          "custom": {
-            "lineInterpolation": "smooth",
-            "lineWidth": 2
+          "unit": "none",
+          "links": [
+            {
+              "title": "Mở dashboard khu vực",
+              "url": "/d/cement-z01?${__url_time_range}"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              }
+            ]
           }
-        }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^[A-Z]+-[0-9]+[AB]?$/"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "Stop",
+                        "color": "gray"
+                      },
+                      "1": {
+                        "text": "Run",
+                        "color": "green"
+                      },
+                      "2": {
+                        "text": "Trip",
+                        "color": "red"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "Mất dữ liệu",
+                        "color": "gray"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Trip"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Cảnh báo"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
       "targets": [
         {
@@ -198,20 +510,1778 @@
             "type": "tdengine-datasource",
             "uid": "cement-tdengine"
           },
-          "sql": "SELECT ts, reading FROM cement.sl_301 WHERE tag_id = 'SL-301.level_sensor.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(trip)=1 THEN '2' WHEN MAX(running) IS NULL OR MAX(trip) IS NULL THEN NULL WHEN MAX(running)=1 THEN '1' ELSE '0' END AS `RM-201` FROM (SELECT LAST_ROW(reading) AS running, NULL AS trip FROM cement.rm_201 WHERE tag_id='RM-201.run_feedback' AND ts >= NOW - 10s UNION ALL SELECT NULL AS running, LAST_ROW(reading) AS trip FROM cement.rm_201 WHERE tag_id='RM-201.trip_feedback' AND ts >= NOW - 10s)"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(trip)=1 THEN '2' WHEN MAX(running) IS NULL OR MAX(trip) IS NULL THEN NULL WHEN MAX(running)=1 THEN '1' ELSE '0' END AS `CR-101` FROM (SELECT LAST_ROW(reading) AS running, NULL AS trip FROM cement.cr_101 WHERE tag_id='CR-101.run_feedback' AND ts >= NOW - 10s UNION ALL SELECT NULL AS running, LAST_ROW(reading) AS trip FROM cement.cr_101 WHERE tag_id='CR-101.trip_feedback' AND ts >= NOW - 10s)"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT COUNT(*) AS `Trip` FROM (SELECT tag_id,zone_id,line_id,device_id,LAST_ROW(ts) AS started_at,LAST_ROW(active) AS active FROM cement.alarms WHERE zone_id='Z01' GROUP BY tag_id,zone_id,line_id,device_id) WHERE active=TRUE AND tag_id LIKE '%.trip_feedback'"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT COUNT(*) AS `Cảnh báo` FROM (SELECT tag_id,zone_id,line_id,device_id,LAST_ROW(ts) AS started_at,LAST_ROW(active) AS active FROM cement.alarms WHERE zone_id='Z01' GROUP BY tag_id,zone_id,line_id,device_id) WHERE active=TRUE AND tag_id NOT LIKE '%.trip_feedback'"
         }
-      ]
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "/.*/",
+          "values": false
+        }
+      }
     },
     {
       "id": 6,
-      "title": "SL-302 · Mức clinker",
+      "title": "Liệu mới vào nghiền",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 3,
+        "h": 5
+      },
+      "description": "",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "links": [
+            {
+              "title": "Mở dashboard khu vực",
+              "url": "/d/cement-z01?${__url_time_range}"
+            }
+          ],
+          "mappings": [
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^OK[|](.*)$",
+                "result": {
+                  "text": "$1",
+                  "color": "green"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^L[|](.*)$",
+                "result": {
+                  "text": "$1 · L",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^LL[|](.*)$",
+                "result": {
+                  "text": "$1 · LL",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^H[|](.*)$",
+                "result": {
+                  "text": "$1 · H",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^HH[|](.*)$",
+                "result": {
+                  "text": "$1 · HH",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^TRIP[|](.*)$",
+                "result": {
+                  "text": "$1 · Trip",
+                  "color": "red"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^UNKNOWN[|](.*)$",
+                "result": {
+                  "text": "Mất dữ liệu / BAD",
+                  "color": "gray"
+                }
+              }
+            }
+          ],
+          "noValue": "Mất dữ liệu",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(reading) IS NULL THEN 'UNKNOWN|' WHEN MAX(severity)=5 THEN CONCAT('TRIP|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=1 THEN CONCAT('L|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=2 THEN CONCAT('H|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=3 THEN CONCAT('LL|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=4 THEN CONCAT('HH|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) ELSE CONCAT('OK|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) END AS value FROM (SELECT LAST_ROW(reading) AS reading, NULL AS quality, NULL AS severity FROM cement.rm_201 WHERE tag_id='RM-201.fresh_inlet_tph' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, NULL AS quality, MAX(CASE WHEN tag_id='RM-201.trip_feedback' THEN 5 ELSE 0 END) AS severity FROM (SELECT tag_id,LAST_ROW(active) AS active FROM cement.alarms WHERE tag_id IN ('RM-201.trip_feedback') GROUP BY tag_id) WHERE active=TRUE)"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "/^value$/",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Cân băng",
+      "type": "stat",
+      "gridPos": {
+        "x": 3,
+        "y": 10,
+        "w": 3,
+        "h": 5
+      },
+      "description": "",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "links": [
+            {
+              "title": "Mở dashboard khu vực",
+              "url": "/d/cement-z01?${__url_time_range}"
+            }
+          ],
+          "mappings": [
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^OK[|](.*)$",
+                "result": {
+                  "text": "$1",
+                  "color": "green"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^L[|](.*)$",
+                "result": {
+                  "text": "$1 · L",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^LL[|](.*)$",
+                "result": {
+                  "text": "$1 · LL",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^H[|](.*)$",
+                "result": {
+                  "text": "$1 · H",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^HH[|](.*)$",
+                "result": {
+                  "text": "$1 · HH",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^TRIP[|](.*)$",
+                "result": {
+                  "text": "$1 · Trip",
+                  "color": "red"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^UNKNOWN[|](.*)$",
+                "result": {
+                  "text": "Mất dữ liệu / BAD",
+                  "color": "gray"
+                }
+              }
+            }
+          ],
+          "noValue": "Mất dữ liệu",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(reading) IS NULL OR MAX(quality)=0 OR MAX(quality) IS NULL THEN 'UNKNOWN|' WHEN MAX(severity)=5 THEN CONCAT('TRIP|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=1 THEN CONCAT('L|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=2 THEN CONCAT('H|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=3 THEN CONCAT('LL|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=4 THEN CONCAT('HH|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) ELSE CONCAT('OK|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) END AS value FROM (SELECT LAST_ROW(reading) AS reading, NULL AS quality, NULL AS severity FROM cement.bc_101 WHERE tag_id='BC-101.belt_scale.measured_flow_tph' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, LAST_ROW(reading) AS quality, NULL AS severity FROM cement.bc_101 WHERE tag_id='BC-101.belt_scale.signal_quality' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, NULL AS quality, MAX(CASE WHEN tag_id='BC-101.trip_feedback' THEN 5 ELSE 0 END) AS severity FROM (SELECT tag_id,LAST_ROW(active) AS active FROM cement.alarms WHERE tag_id IN ('BC-101.trip_feedback') GROUP BY tag_id) WHERE active=TRUE)"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "/^value$/",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "Z02 · Nung clinker",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 5,
+        "w": 6,
+        "h": 5
+      },
+      "description": "Phản hồi RUN của thiết bị chính và số trip/cảnh báo đang hoạt động trong khu vực. Bấm giá trị để mở dashboard khu vực.",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "links": [
+            {
+              "title": "Mở dashboard khu vực",
+              "url": "/d/cement-z02?${__url_time_range}"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^[A-Z]+-[0-9]+[AB]?$/"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "Stop",
+                        "color": "gray"
+                      },
+                      "1": {
+                        "text": "Run",
+                        "color": "green"
+                      },
+                      "2": {
+                        "text": "Trip",
+                        "color": "red"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "Mất dữ liệu",
+                        "color": "gray"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Trip"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Cảnh báo"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(trip)=1 THEN '2' WHEN MAX(running) IS NULL OR MAX(trip) IS NULL THEN NULL WHEN MAX(running)=1 THEN '1' ELSE '0' END AS `KL-301` FROM (SELECT LAST_ROW(reading) AS running, NULL AS trip FROM cement.kl_301 WHERE tag_id='KL-301.run_feedback' AND ts >= NOW - 10s UNION ALL SELECT NULL AS running, LAST_ROW(reading) AS trip FROM cement.kl_301 WHERE tag_id='KL-301.trip_feedback' AND ts >= NOW - 10s)"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(trip)=1 THEN '2' WHEN MAX(running) IS NULL OR MAX(trip) IS NULL THEN NULL WHEN MAX(running)=1 THEN '1' ELSE '0' END AS `CF-301` FROM (SELECT LAST_ROW(reading) AS running, NULL AS trip FROM cement.cf_301 WHERE tag_id='CF-301.run_feedback' AND ts >= NOW - 10s UNION ALL SELECT NULL AS running, LAST_ROW(reading) AS trip FROM cement.cf_301 WHERE tag_id='CF-301.trip_feedback' AND ts >= NOW - 10s)"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(trip)=1 THEN '2' WHEN MAX(running) IS NULL OR MAX(trip) IS NULL THEN NULL WHEN MAX(running)=1 THEN '1' ELSE '0' END AS `CL-301` FROM (SELECT LAST_ROW(reading) AS running, NULL AS trip FROM cement.cl_301 WHERE tag_id='CL-301.run_feedback' AND ts >= NOW - 10s UNION ALL SELECT NULL AS running, LAST_ROW(reading) AS trip FROM cement.cl_301 WHERE tag_id='CL-301.trip_feedback' AND ts >= NOW - 10s)"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT COUNT(*) AS `Trip` FROM (SELECT tag_id,zone_id,line_id,device_id,LAST_ROW(ts) AS started_at,LAST_ROW(active) AS active FROM cement.alarms WHERE zone_id='Z02' GROUP BY tag_id,zone_id,line_id,device_id) WHERE active=TRUE AND tag_id LIKE '%.trip_feedback'"
+        },
+        {
+          "refId": "E",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT COUNT(*) AS `Cảnh báo` FROM (SELECT tag_id,zone_id,line_id,device_id,LAST_ROW(ts) AS started_at,LAST_ROW(active) AS active FROM cement.alarms WHERE zone_id='Z02' GROUP BY tag_id,zone_id,line_id,device_id) WHERE active=TRUE AND tag_id NOT LIKE '%.trip_feedback'"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "/.*/",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "Cấp lò",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 10,
+        "w": 3,
+        "h": 5
+      },
+      "description": "",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "links": [
+            {
+              "title": "Mở dashboard khu vực",
+              "url": "/d/cement-z02?${__url_time_range}"
+            }
+          ],
+          "mappings": [
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^OK[|](.*)$",
+                "result": {
+                  "text": "$1",
+                  "color": "green"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^L[|](.*)$",
+                "result": {
+                  "text": "$1 · L",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^LL[|](.*)$",
+                "result": {
+                  "text": "$1 · LL",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^H[|](.*)$",
+                "result": {
+                  "text": "$1 · H",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^HH[|](.*)$",
+                "result": {
+                  "text": "$1 · HH",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^TRIP[|](.*)$",
+                "result": {
+                  "text": "$1 · Trip",
+                  "color": "red"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^UNKNOWN[|](.*)$",
+                "result": {
+                  "text": "Mất dữ liệu / BAD",
+                  "color": "gray"
+                }
+              }
+            }
+          ],
+          "noValue": "Mất dữ liệu",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(reading) IS NULL OR MAX(quality)=0 OR MAX(quality) IS NULL THEN 'UNKNOWN|' WHEN MAX(severity)=5 THEN CONCAT('TRIP|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=1 THEN CONCAT('L|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=2 THEN CONCAT('H|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=3 THEN CONCAT('LL|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) WHEN MAX(severity)=4 THEN CONCAT('HH|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) ELSE CONCAT('OK|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), ' t/h')) END AS value FROM (SELECT LAST_ROW(reading) AS reading, NULL AS quality, NULL AS severity FROM cement.kf_301 WHERE tag_id='KF-301.outlet_tph' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, LAST_ROW(reading) AS quality, NULL AS severity FROM cement.kf_301 WHERE tag_id='KF-301.load_cell.signal_quality' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, NULL AS quality, MAX(CASE WHEN tag_id='KF-301.trip_feedback' THEN 5 WHEN tag_id='KF-301.outlet_tph.alarm_L' THEN 1 WHEN tag_id='KF-301.outlet_tph.alarm_H' THEN 2 ELSE 0 END) AS severity FROM (SELECT tag_id,LAST_ROW(active) AS active FROM cement.alarms WHERE tag_id IN ('KF-301.trip_feedback', 'KF-301.outlet_tph.alarm_L', 'KF-301.outlet_tph.alarm_H') GROUP BY tag_id) WHERE active=TRUE)"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "/^value$/",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 10,
+      "title": "Mức clinker",
+      "type": "stat",
+      "gridPos": {
+        "x": 9,
+        "y": 10,
+        "w": 3,
+        "h": 5
+      },
+      "description": "",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "links": [
+            {
+              "title": "Mở dashboard khu vực",
+              "url": "/d/cement-z02?${__url_time_range}"
+            }
+          ],
+          "mappings": [
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^OK[|](.*)$",
+                "result": {
+                  "text": "$1",
+                  "color": "green"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^L[|](.*)$",
+                "result": {
+                  "text": "$1 · L",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^LL[|](.*)$",
+                "result": {
+                  "text": "$1 · LL",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^H[|](.*)$",
+                "result": {
+                  "text": "$1 · H",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^HH[|](.*)$",
+                "result": {
+                  "text": "$1 · HH",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^TRIP[|](.*)$",
+                "result": {
+                  "text": "$1 · Trip",
+                  "color": "red"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^UNKNOWN[|](.*)$",
+                "result": {
+                  "text": "Mất dữ liệu / BAD",
+                  "color": "gray"
+                }
+              }
+            }
+          ],
+          "noValue": "Mất dữ liệu",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(reading) IS NULL OR MAX(quality)=0 OR MAX(quality) IS NULL THEN 'UNKNOWN|' WHEN MAX(severity)=5 THEN CONCAT('TRIP|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) WHEN MAX(severity)=1 THEN CONCAT('L|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) WHEN MAX(severity)=2 THEN CONCAT('H|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) WHEN MAX(severity)=3 THEN CONCAT('LL|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) WHEN MAX(severity)=4 THEN CONCAT('HH|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) ELSE CONCAT('OK|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) END AS value FROM (SELECT LAST_ROW(reading) AS reading, NULL AS quality, NULL AS severity FROM cement.sl_302 WHERE tag_id='SL-302.level_sensor.measured_level_fraction' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, LAST_ROW(reading) AS quality, NULL AS severity FROM cement.sl_302 WHERE tag_id='SL-302.level_sensor.signal_quality' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, NULL AS quality, MAX(CASE WHEN tag_id='SL-302.level_sensor.measured_level_fraction.alarm_L' THEN 1 WHEN tag_id='SL-302.level_sensor.measured_level_fraction.alarm_LL' THEN 3 WHEN tag_id='SL-302.level_sensor.measured_level_fraction.alarm_H' THEN 2 WHEN tag_id='SL-302.level_sensor.measured_level_fraction.alarm_HH' THEN 4 ELSE 0 END) AS severity FROM (SELECT tag_id,LAST_ROW(active) AS active FROM cement.alarms WHERE tag_id IN ('SL-302.level_sensor.measured_level_fraction.alarm_L', 'SL-302.level_sensor.measured_level_fraction.alarm_LL', 'SL-302.level_sensor.measured_level_fraction.alarm_H', 'SL-302.level_sensor.measured_level_fraction.alarm_HH') GROUP BY tag_id) WHERE active=TRUE)"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "/^value$/",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 11,
+      "title": "Z03 · Nghiền xi măng",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 6,
+        "h": 5
+      },
+      "description": "Phản hồi RUN của thiết bị chính và số trip/cảnh báo đang hoạt động trong khu vực. Bấm giá trị để mở dashboard khu vực.",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "links": [
+            {
+              "title": "Mở dashboard khu vực",
+              "url": "/d/cement-z03?${__url_time_range}"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^[A-Z]+-[0-9]+[AB]?$/"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "Stop",
+                        "color": "gray"
+                      },
+                      "1": {
+                        "text": "Run",
+                        "color": "green"
+                      },
+                      "2": {
+                        "text": "Trip",
+                        "color": "red"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "Mất dữ liệu",
+                        "color": "gray"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Trip"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Cảnh báo"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(trip)=1 THEN '2' WHEN MAX(running) IS NULL OR MAX(trip) IS NULL THEN NULL WHEN MAX(running)=1 THEN '1' ELSE '0' END AS `CM-401A` FROM (SELECT LAST_ROW(reading) AS running, NULL AS trip FROM cement.cm_401a WHERE tag_id='CM-401A.run_feedback' AND ts >= NOW - 10s UNION ALL SELECT NULL AS running, LAST_ROW(reading) AS trip FROM cement.cm_401a WHERE tag_id='CM-401A.trip_feedback' AND ts >= NOW - 10s)"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(trip)=1 THEN '2' WHEN MAX(running) IS NULL OR MAX(trip) IS NULL THEN NULL WHEN MAX(running)=1 THEN '1' ELSE '0' END AS `CM-401B` FROM (SELECT LAST_ROW(reading) AS running, NULL AS trip FROM cement.cm_401b WHERE tag_id='CM-401B.run_feedback' AND ts >= NOW - 10s UNION ALL SELECT NULL AS running, LAST_ROW(reading) AS trip FROM cement.cm_401b WHERE tag_id='CM-401B.trip_feedback' AND ts >= NOW - 10s)"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT COUNT(*) AS `Trip` FROM (SELECT tag_id,zone_id,line_id,device_id,LAST_ROW(ts) AS started_at,LAST_ROW(active) AS active FROM cement.alarms WHERE zone_id='Z03' GROUP BY tag_id,zone_id,line_id,device_id) WHERE active=TRUE AND tag_id LIKE '%.trip_feedback'"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT COUNT(*) AS `Cảnh báo` FROM (SELECT tag_id,zone_id,line_id,device_id,LAST_ROW(ts) AS started_at,LAST_ROW(active) AS active FROM cement.alarms WHERE zone_id='Z03' GROUP BY tag_id,zone_id,line_id,device_id) WHERE active=TRUE AND tag_id NOT LIKE '%.trip_feedback'"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "/.*/",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 12,
+      "title": "Mức ô A",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 10,
+        "w": 3,
+        "h": 5
+      },
+      "description": "",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "links": [
+            {
+              "title": "Mở dashboard khu vực",
+              "url": "/d/cement-z03?${__url_time_range}"
+            }
+          ],
+          "mappings": [
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^OK[|](.*)$",
+                "result": {
+                  "text": "$1",
+                  "color": "green"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^L[|](.*)$",
+                "result": {
+                  "text": "$1 · L",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^LL[|](.*)$",
+                "result": {
+                  "text": "$1 · LL",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^H[|](.*)$",
+                "result": {
+                  "text": "$1 · H",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^HH[|](.*)$",
+                "result": {
+                  "text": "$1 · HH",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^TRIP[|](.*)$",
+                "result": {
+                  "text": "$1 · Trip",
+                  "color": "red"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^UNKNOWN[|](.*)$",
+                "result": {
+                  "text": "Mất dữ liệu / BAD",
+                  "color": "gray"
+                }
+              }
+            }
+          ],
+          "noValue": "Mất dữ liệu",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(reading) IS NULL OR MAX(quality)=0 OR MAX(quality) IS NULL THEN 'UNKNOWN|' WHEN MAX(severity)=5 THEN CONCAT('TRIP|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) WHEN MAX(severity)=1 THEN CONCAT('L|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) WHEN MAX(severity)=2 THEN CONCAT('H|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) WHEN MAX(severity)=3 THEN CONCAT('LL|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) WHEN MAX(severity)=4 THEN CONCAT('HH|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) ELSE CONCAT('OK|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) END AS value FROM (SELECT LAST_ROW(reading) AS reading, NULL AS quality, NULL AS severity FROM cement.sl_401 WHERE tag_id='SL-401.cell_A.measured_level_fraction' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, LAST_ROW(reading) AS quality, NULL AS severity FROM cement.sl_401 WHERE tag_id='SL-401.level_sensor.signal_quality' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, NULL AS quality, MAX(CASE WHEN tag_id='SL-401.cell_A.measured_level_fraction.alarm_L' THEN 1 WHEN tag_id='SL-401.cell_A.measured_level_fraction.alarm_LL' THEN 3 WHEN tag_id='SL-401.cell_A.measured_level_fraction.alarm_H' THEN 2 WHEN tag_id='SL-401.cell_A.measured_level_fraction.alarm_HH' THEN 4 ELSE 0 END) AS severity FROM (SELECT tag_id,LAST_ROW(active) AS active FROM cement.alarms WHERE tag_id IN ('SL-401.cell_A.measured_level_fraction.alarm_L', 'SL-401.cell_A.measured_level_fraction.alarm_LL', 'SL-401.cell_A.measured_level_fraction.alarm_H', 'SL-401.cell_A.measured_level_fraction.alarm_HH') GROUP BY tag_id) WHERE active=TRUE)"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "/^value$/",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 13,
+      "title": "Mức ô B",
+      "type": "stat",
+      "gridPos": {
+        "x": 15,
+        "y": 10,
+        "w": 3,
+        "h": 5
+      },
+      "description": "",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "links": [
+            {
+              "title": "Mở dashboard khu vực",
+              "url": "/d/cement-z03?${__url_time_range}"
+            }
+          ],
+          "mappings": [
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^OK[|](.*)$",
+                "result": {
+                  "text": "$1",
+                  "color": "green"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^L[|](.*)$",
+                "result": {
+                  "text": "$1 · L",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^LL[|](.*)$",
+                "result": {
+                  "text": "$1 · LL",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^H[|](.*)$",
+                "result": {
+                  "text": "$1 · H",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^HH[|](.*)$",
+                "result": {
+                  "text": "$1 · HH",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^TRIP[|](.*)$",
+                "result": {
+                  "text": "$1 · Trip",
+                  "color": "red"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^UNKNOWN[|](.*)$",
+                "result": {
+                  "text": "Mất dữ liệu / BAD",
+                  "color": "gray"
+                }
+              }
+            }
+          ],
+          "noValue": "Mất dữ liệu",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(reading) IS NULL OR MAX(quality)=0 OR MAX(quality) IS NULL THEN 'UNKNOWN|' WHEN MAX(severity)=5 THEN CONCAT('TRIP|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) WHEN MAX(severity)=1 THEN CONCAT('L|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) WHEN MAX(severity)=2 THEN CONCAT('H|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) WHEN MAX(severity)=3 THEN CONCAT('LL|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) WHEN MAX(severity)=4 THEN CONCAT('HH|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) ELSE CONCAT('OK|', CONCAT(CAST(ROUND(MAX(reading),1) AS VARCHAR(32)), '%')) END AS value FROM (SELECT LAST_ROW(reading) AS reading, NULL AS quality, NULL AS severity FROM cement.sl_401 WHERE tag_id='SL-401.cell_B.measured_level_fraction' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, LAST_ROW(reading) AS quality, NULL AS severity FROM cement.sl_401 WHERE tag_id='SL-401.level_sensor.signal_quality' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, NULL AS quality, MAX(CASE WHEN tag_id='SL-401.cell_B.measured_level_fraction.alarm_L' THEN 1 WHEN tag_id='SL-401.cell_B.measured_level_fraction.alarm_LL' THEN 3 WHEN tag_id='SL-401.cell_B.measured_level_fraction.alarm_H' THEN 2 WHEN tag_id='SL-401.cell_B.measured_level_fraction.alarm_HH' THEN 4 ELSE 0 END) AS severity FROM (SELECT tag_id,LAST_ROW(active) AS active FROM cement.alarms WHERE tag_id IN ('SL-401.cell_B.measured_level_fraction.alarm_L', 'SL-401.cell_B.measured_level_fraction.alarm_LL', 'SL-401.cell_B.measured_level_fraction.alarm_H', 'SL-401.cell_B.measured_level_fraction.alarm_HH') GROUP BY tag_id) WHERE active=TRUE)"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "/^value$/",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 14,
+      "title": "Z04 · Đóng bao và xuất hàng",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 5,
+        "w": 6,
+        "h": 5
+      },
+      "description": "Phản hồi RUN của thiết bị chính và số trip/cảnh báo đang hoạt động trong khu vực. Bấm giá trị để mở dashboard khu vực.",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "links": [
+            {
+              "title": "Mở dashboard khu vực",
+              "url": "/d/cement-z04?${__url_time_range}"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^[A-Z]+-[0-9]+[AB]?$/"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "Stop",
+                        "color": "gray"
+                      },
+                      "1": {
+                        "text": "Run",
+                        "color": "green"
+                      },
+                      "2": {
+                        "text": "Trip",
+                        "color": "red"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "Mất dữ liệu",
+                        "color": "gray"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Trip"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Cảnh báo"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(trip)=1 THEN '2' WHEN MAX(running) IS NULL OR MAX(trip) IS NULL THEN NULL WHEN MAX(running)=1 THEN '1' ELSE '0' END AS `PK-501` FROM (SELECT LAST_ROW(reading) AS running, NULL AS trip FROM cement.pk_501 WHERE tag_id='PK-501.run_feedback' AND ts >= NOW - 10s UNION ALL SELECT NULL AS running, LAST_ROW(reading) AS trip FROM cement.pk_501 WHERE tag_id='PK-501.trip_feedback' AND ts >= NOW - 10s)"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(trip)=1 THEN '2' WHEN MAX(running) IS NULL OR MAX(trip) IS NULL THEN NULL WHEN MAX(running)=1 THEN '1' ELSE '0' END AS `SP-502` FROM (SELECT LAST_ROW(reading) AS running, NULL AS trip FROM cement.sp_502 WHERE tag_id='SP-502.run_feedback' AND ts >= NOW - 10s UNION ALL SELECT NULL AS running, LAST_ROW(reading) AS trip FROM cement.sp_502 WHERE tag_id='SP-502.trip_feedback' AND ts >= NOW - 10s)"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT COUNT(*) AS `Trip` FROM (SELECT tag_id,zone_id,line_id,device_id,LAST_ROW(ts) AS started_at,LAST_ROW(active) AS active FROM cement.alarms WHERE zone_id='Z04' GROUP BY tag_id,zone_id,line_id,device_id) WHERE active=TRUE AND tag_id LIKE '%.trip_feedback'"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT COUNT(*) AS `Cảnh báo` FROM (SELECT tag_id,zone_id,line_id,device_id,LAST_ROW(ts) AS started_at,LAST_ROW(active) AS active FROM cement.alarms WHERE zone_id='Z04' GROUP BY tag_id,zone_id,line_id,device_id) WHERE active=TRUE AND tag_id NOT LIKE '%.trip_feedback'"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "/.*/",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 15,
+      "title": "Tuyến bao",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 10,
+        "w": 3,
+        "h": 5
+      },
+      "description": "",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "links": [
+            {
+              "title": "Mở dashboard khu vực",
+              "url": "/d/cement-z04?${__url_time_range}"
+            }
+          ],
+          "mappings": [
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^OK[|](.*)$",
+                "result": {
+                  "text": "$1",
+                  "color": "green"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^L[|](.*)$",
+                "result": {
+                  "text": "$1 · L",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^LL[|](.*)$",
+                "result": {
+                  "text": "$1 · LL",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^H[|](.*)$",
+                "result": {
+                  "text": "$1 · H",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^HH[|](.*)$",
+                "result": {
+                  "text": "$1 · HH",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^TRIP[|](.*)$",
+                "result": {
+                  "text": "$1 · Trip",
+                  "color": "red"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^UNKNOWN[|](.*)$",
+                "result": {
+                  "text": "Mất dữ liệu / BAD",
+                  "color": "gray"
+                }
+              }
+            }
+          ],
+          "noValue": "Mất dữ liệu",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(reading) IS NULL THEN 'UNKNOWN|' WHEN MAX(severity)=5 THEN CONCAT('TRIP|', CONCAT(CAST(ROUND(MAX(reading),0) AS VARCHAR(32)), ' bao/phút')) WHEN MAX(severity)=1 THEN CONCAT('L|', CONCAT(CAST(ROUND(MAX(reading),0) AS VARCHAR(32)), ' bao/phút')) WHEN MAX(severity)=2 THEN CONCAT('H|', CONCAT(CAST(ROUND(MAX(reading),0) AS VARCHAR(32)), ' bao/phút')) WHEN MAX(severity)=3 THEN CONCAT('LL|', CONCAT(CAST(ROUND(MAX(reading),0) AS VARCHAR(32)), ' bao/phút')) WHEN MAX(severity)=4 THEN CONCAT('HH|', CONCAT(CAST(ROUND(MAX(reading),0) AS VARCHAR(32)), ' bao/phút')) ELSE CONCAT('OK|', CONCAT(CAST(ROUND(MAX(reading),0) AS VARCHAR(32)), ' bao/phút')) END AS value FROM (SELECT LAST_ROW(reading) AS reading, NULL AS quality, NULL AS severity FROM cement.pk_501 WHERE tag_id='PK-501.bags_per_min' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, NULL AS quality, MAX(CASE WHEN tag_id='PK-501.trip_feedback' THEN 5 ELSE 0 END) AS severity FROM (SELECT tag_id,LAST_ROW(active) AS active FROM cement.alarms WHERE tag_id IN ('PK-501.trip_feedback') GROUP BY tag_id) WHERE active=TRUE)"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "/^value$/",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 16,
+      "title": "Khối lượng trên cân xe",
+      "type": "stat",
+      "gridPos": {
+        "x": 21,
+        "y": 10,
+        "w": 3,
+        "h": 5
+      },
+      "description": "",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "links": [
+            {
+              "title": "Mở dashboard khu vực",
+              "url": "/d/cement-z04?${__url_time_range}"
+            }
+          ],
+          "mappings": [
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^OK[|](.*)$",
+                "result": {
+                  "text": "$1",
+                  "color": "green"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^L[|](.*)$",
+                "result": {
+                  "text": "$1 · L",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^LL[|](.*)$",
+                "result": {
+                  "text": "$1 · LL",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^H[|](.*)$",
+                "result": {
+                  "text": "$1 · H",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^HH[|](.*)$",
+                "result": {
+                  "text": "$1 · HH",
+                  "color": "yellow"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^TRIP[|](.*)$",
+                "result": {
+                  "text": "$1 · Trip",
+                  "color": "red"
+                }
+              }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": "^UNKNOWN[|](.*)$",
+                "result": {
+                  "text": "Mất dữ liệu / BAD",
+                  "color": "gray"
+                }
+              }
+            }
+          ],
+          "noValue": "Mất dữ liệu",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "gray",
+                "value": null
+              }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT CASE WHEN MAX(reading) IS NULL OR MAX(quality)=0 OR MAX(quality) IS NULL THEN 'UNKNOWN|' WHEN MAX(severity)=5 THEN CONCAT('TRIP|', CONCAT(CAST(ROUND(MAX(reading),2) AS VARCHAR(32)), ' t')) WHEN MAX(severity)=1 THEN CONCAT('L|', CONCAT(CAST(ROUND(MAX(reading),2) AS VARCHAR(32)), ' t')) WHEN MAX(severity)=2 THEN CONCAT('H|', CONCAT(CAST(ROUND(MAX(reading),2) AS VARCHAR(32)), ' t')) WHEN MAX(severity)=3 THEN CONCAT('LL|', CONCAT(CAST(ROUND(MAX(reading),2) AS VARCHAR(32)), ' t')) WHEN MAX(severity)=4 THEN CONCAT('HH|', CONCAT(CAST(ROUND(MAX(reading),2) AS VARCHAR(32)), ' t')) ELSE CONCAT('OK|', CONCAT(CAST(ROUND(MAX(reading),2) AS VARCHAR(32)), ' t')) END AS value FROM (SELECT LAST_ROW(reading) AS reading, NULL AS quality, NULL AS severity FROM cement.ws_502 WHERE tag_id='WS-502.truck_net_t' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, LAST_ROW(reading) AS quality, NULL AS severity FROM cement.ws_502 WHERE tag_id='WS-502.load_cell.signal_quality' AND ts >= NOW - 10s UNION ALL SELECT NULL AS reading, NULL AS quality, MAX(CASE WHEN tag_id='WS-502.trip_feedback' THEN 5 WHEN tag_id='WS-502.truck_net_t.alarm_H' THEN 2 WHEN tag_id='WS-502.truck_net_t.alarm_HH' THEN 4 ELSE 0 END) AS severity FROM (SELECT tag_id,LAST_ROW(active) AS active FROM cement.alarms WHERE tag_id IN ('WS-502.trip_feedback', 'WS-502.truck_net_t.alarm_H', 'WS-502.truck_net_t.alarm_HH') GROUP BY tag_id) WHERE active=TRUE)"
+        }
+      ],
+      "options": {
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "/^value$/",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 17,
+      "title": "Lưu lượng qua các công đoạn",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 12,
+        "h": 9
+      },
+      "description": "Các đường biểu diễn những điểm đo khác nhau trên dây chuyền.",
+      "datasource": {
+        "type": "tdengine-datasource",
+        "uid": "cement-tdengine"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:t/h",
+          "custom": {
+            "lineInterpolation": "smooth",
+            "lineWidth": 2
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "sql": "SELECT ts,reading AS `Z01 · Liệu thô qua cân băng` FROM cement.bc_101 WHERE tag_id='BC-101.belt_scale.measured_flow_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "sql": "SELECT ts,reading AS `Z01 · Liệu mới vào nghiền` FROM cement.rm_201 WHERE tag_id='RM-201.fresh_inlet_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "sql": "SELECT ts,reading AS `Z02 · Phối liệu cấp lò` FROM cement.kf_301 WHERE tag_id='KF-301.outlet_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "sql": "SELECT ts,reading AS `Z04 · Xi măng cấp tuyến rời` FROM cement.fd_502 WHERE tag_id='FD-502.outlet_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Mức tồn tại các điểm đệm",
       "type": "timeseries",
       "gridPos": {
         "x": 12,
-        "y": 16,
+        "y": 15,
         "w": 12,
-        "h": 8
+        "h": 9
       },
+      "description": "",
       "datasource": {
         "type": "tdengine-datasource",
         "uid": "cement-tdengine"
@@ -232,32 +2302,94 @@
             "type": "tdengine-datasource",
             "uid": "cement-tdengine"
           },
-          "sql": "SELECT ts, reading FROM cement.sl_302 WHERE tag_id = 'SL-302.level_sensor.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+          "queryType": "SQL",
+          "sql": "SELECT ts,reading AS `ST-101` FROM cement.st_101 WHERE tag_id='ST-101.level_sensor.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "sql": "SELECT ts,reading AS `BN-101` FROM cement.bn_101 WHERE tag_id='BN-101.level_sensor.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "sql": "SELECT ts,reading AS `SL-301` FROM cement.sl_301 WHERE tag_id='SL-301.level_sensor.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "sql": "SELECT ts,reading AS `SL-302` FROM cement.sl_302 WHERE tag_id='SL-302.level_sensor.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "E",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "sql": "SELECT ts,reading AS `SL-401 · A` FROM cement.sl_401 WHERE tag_id='SL-401.cell_A.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "F",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "sql": "SELECT ts,reading AS `SL-401 · B` FROM cement.sl_401 WHERE tag_id='SL-401.cell_B.measured_level_fraction' AND ts >= $from AND ts <= $to ORDER BY ts"
         }
       ]
     },
     {
-      "id": 7,
-      "title": "CM-401A · Công suất máy nghiền xi măng",
-      "type": "timeseries",
+      "id": 19,
+      "title": "Cảnh báo và trip đang hoạt động",
+      "type": "table",
       "gridPos": {
         "x": 0,
         "y": 24,
-        "w": 12,
-        "h": 8
+        "w": 24,
+        "h": 9
       },
+      "description": "Bấm mã thiết bị để mở dashboard chi tiết.",
       "datasource": {
         "type": "tdengine-datasource",
         "uid": "cement-tdengine"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "kwatt",
-          "custom": {
-            "lineInterpolation": "smooth",
-            "lineWidth": 2
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Thiết bị"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Mở thiết bị",
+                    "url": "/d/cement-${__data.fields.Zone}?var-line=${__data.fields.Line}&var-equipment=${__value.raw}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
           }
-        }
+        ]
       },
       "targets": [
         {
@@ -266,41 +2398,9 @@
             "type": "tdengine-datasource",
             "uid": "cement-tdengine"
           },
-          "sql": "SELECT ts, reading FROM cement.cm_401a WHERE tag_id = 'CM-401A.drive.power_kw' AND ts >= $from AND ts <= $to ORDER BY ts"
-        }
-      ]
-    },
-    {
-      "id": 8,
-      "title": "PK-501 · Tốc độ đóng bao",
-      "type": "timeseries",
-      "gridPos": {
-        "x": 12,
-        "y": 24,
-        "w": 12,
-        "h": 8
-      },
-      "datasource": {
-        "type": "tdengine-datasource",
-        "uid": "cement-tdengine"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "suffix: bao/phút",
-          "custom": {
-            "lineInterpolation": "smooth",
-            "lineWidth": 2
-          }
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "tdengine-datasource",
-            "uid": "cement-tdengine"
-          },
-          "sql": "SELECT ts, reading FROM cement.pk_501 WHERE tag_id = 'PK-501.bags_per_min' AND ts >= $from AND ts <= $to ORDER BY ts"
+          "queryType": "SQL",
+          "formatType": "Table",
+          "sql": "SELECT started_at AS `Thời điểm bật`,LOWER(zone_id) AS Zone,LOWER(line_id) AS Line,device_id AS `Thiết bị`,tag_id AS `Tín hiệu` FROM (SELECT tag_id,zone_id,line_id,device_id,LAST_ROW(ts) AS started_at,LAST_ROW(active) AS active FROM cement.alarms  GROUP BY tag_id,zone_id,line_id,device_id) WHERE active=TRUE ORDER BY started_at DESC"
         }
       ]
     }

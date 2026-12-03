@@ -76,11 +76,11 @@
           "type": "tdengine-datasource",
           "uid": "cement-tdengine"
         },
-        "query": "SELECT DISTINCT tag_id FROM cement.z04_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z04_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z04_l00 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')",
-        "definition": "SELECT DISTINCT tag_id FROM cement.z04_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z04_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z04_l00 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')",
+        "query": "SELECT CASE tag_id WHEN 'FD-501.feeder_drive.current_a' THEN 'Dòng motor (A)' WHEN 'FD-502.feeder_drive.current_a' THEN 'Dòng motor (A)' WHEN 'PK-501.rotor_drive.current_a' THEN 'Dòng motor (A)' WHEN 'PK-501.rotor.speed_rpm' THEN 'Tốc độ rotor (rpm)' WHEN 'PK-501.checkweigher.bag_weight_kg' THEN 'Khối lượng bao gần nhất (kg)' WHEN 'PK-501.fault_feedback' THEN 'Phản hồi lỗi máy đóng bao' WHEN 'BC-501.drive.current_a' THEN 'Dòng motor (A)' WHEN 'BC-501.drive_pulley.speed_m_s' THEN 'Tốc độ pulley chủ động (m/s)' WHEN 'BC-501.discharge.bags_count' THEN 'Đếm bao cuối băng (bao)' WHEN 'LD-501.discharge.loaded_bags_count' THEN 'Đếm bao qua điểm xếp (bao)' WHEN 'BC-501.bearing.temperature_c' THEN 'Nhiệt độ ổ trục (°C)' WHEN 'LD-501.bearing.temperature_c' THEN 'Nhiệt độ ổ trục (°C)' WHEN 'BC-501.bearing.vibration_mm_s' THEN 'Rung RMS ổ trục pulley (mm/s)' WHEN 'SL-401.level_sensor.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'SL-401.cell_A.measured_level_fraction' THEN 'Mức ô A (%)' WHEN 'SL-401.cell_B.measured_level_fraction' THEN 'Mức ô B (%)' WHEN 'FD-501.outlet_tph' THEN 'Lưu lượng cân cấp (t/h)' WHEN 'FD-501.feeder_drive.speed_m_s' THEN 'Tốc độ (m/s)' WHEN 'FD-501.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'FD-501.run_feedback' THEN 'Phản hồi chạy' WHEN 'FD-501.trip_feedback' THEN 'Phản hồi trip' WHEN 'PK-501.run_feedback' THEN 'Phản hồi chạy' WHEN 'PK-501.trip_feedback' THEN 'Phản hồi trip' WHEN 'PK-501.bags_count' THEN 'Số bao đã đếm (bao)' WHEN 'PK-501.bags_per_min' THEN 'Tốc độ đếm bao trong 60 giây (bao/phút)' WHEN 'BC-501.belt.speed_m_s' THEN 'Tốc độ (m/s)' WHEN 'BC-501.run_feedback' THEN 'Phản hồi chạy' WHEN 'BC-501.trip_feedback' THEN 'Phản hồi trip' WHEN 'LD-501.drive.current_a' THEN 'Truyền động · Dòng điện (A)' WHEN 'LD-501.bearing.vibration_mm_s' THEN 'Ổ trục · Độ rung RMS (mm/s)' WHEN 'LD-501.run_feedback' THEN 'Phản hồi chạy' WHEN 'LD-501.trip_feedback' THEN 'Phản hồi trip' WHEN 'FD-502.outlet_tph' THEN 'Lưu lượng cân cấp (t/h)' WHEN 'FD-502.feeder_drive.speed_m_s' THEN 'Tốc độ (m/s)' WHEN 'FD-502.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'FD-502.run_feedback' THEN 'Phản hồi chạy' WHEN 'FD-502.trip_feedback' THEN 'Phản hồi trip' WHEN 'SP-502.run_feedback' THEN 'Phản hồi chạy' WHEN 'SP-502.trip_feedback' THEN 'Phản hồi trip' WHEN 'WS-502.trip_feedback' THEN 'Phản hồi trip' WHEN 'WS-502.truck_net_t' THEN 'Khối lượng hàng trên xe (t)' WHEN 'WS-502.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'SL-401.cell_A.level_high_switch' THEN 'Công tắc mức cao cell_A' WHEN 'SL-401.cell_A.level_low_switch' THEN 'Công tắc mức thấp cell_A' WHEN 'SL-401.cell_B.level_high_switch' THEN 'Công tắc mức cao cell_B' WHEN 'SL-401.cell_B.level_low_switch' THEN 'Công tắc mức thấp cell_B' ELSE tag_id END AS __text, tag_id AS __value FROM (SELECT DISTINCT tag_id FROM cement.z04_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z04_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z04_l00 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')) ORDER BY __text",
+        "definition": "SELECT CASE tag_id WHEN 'FD-501.feeder_drive.current_a' THEN 'Dòng motor (A)' WHEN 'FD-502.feeder_drive.current_a' THEN 'Dòng motor (A)' WHEN 'PK-501.rotor_drive.current_a' THEN 'Dòng motor (A)' WHEN 'PK-501.rotor.speed_rpm' THEN 'Tốc độ rotor (rpm)' WHEN 'PK-501.checkweigher.bag_weight_kg' THEN 'Khối lượng bao gần nhất (kg)' WHEN 'PK-501.fault_feedback' THEN 'Phản hồi lỗi máy đóng bao' WHEN 'BC-501.drive.current_a' THEN 'Dòng motor (A)' WHEN 'BC-501.drive_pulley.speed_m_s' THEN 'Tốc độ pulley chủ động (m/s)' WHEN 'BC-501.discharge.bags_count' THEN 'Đếm bao cuối băng (bao)' WHEN 'LD-501.discharge.loaded_bags_count' THEN 'Đếm bao qua điểm xếp (bao)' WHEN 'BC-501.bearing.temperature_c' THEN 'Nhiệt độ ổ trục (°C)' WHEN 'LD-501.bearing.temperature_c' THEN 'Nhiệt độ ổ trục (°C)' WHEN 'BC-501.bearing.vibration_mm_s' THEN 'Rung RMS ổ trục pulley (mm/s)' WHEN 'SL-401.level_sensor.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'SL-401.cell_A.measured_level_fraction' THEN 'Mức ô A (%)' WHEN 'SL-401.cell_B.measured_level_fraction' THEN 'Mức ô B (%)' WHEN 'FD-501.outlet_tph' THEN 'Lưu lượng cân cấp (t/h)' WHEN 'FD-501.feeder_drive.speed_m_s' THEN 'Tốc độ (m/s)' WHEN 'FD-501.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'FD-501.run_feedback' THEN 'Phản hồi chạy' WHEN 'FD-501.trip_feedback' THEN 'Phản hồi trip' WHEN 'PK-501.run_feedback' THEN 'Phản hồi chạy' WHEN 'PK-501.trip_feedback' THEN 'Phản hồi trip' WHEN 'PK-501.bags_count' THEN 'Số bao đã đếm (bao)' WHEN 'PK-501.bags_per_min' THEN 'Tốc độ đếm bao trong 60 giây (bao/phút)' WHEN 'BC-501.belt.speed_m_s' THEN 'Tốc độ (m/s)' WHEN 'BC-501.run_feedback' THEN 'Phản hồi chạy' WHEN 'BC-501.trip_feedback' THEN 'Phản hồi trip' WHEN 'LD-501.drive.current_a' THEN 'Truyền động · Dòng điện (A)' WHEN 'LD-501.bearing.vibration_mm_s' THEN 'Ổ trục · Độ rung RMS (mm/s)' WHEN 'LD-501.run_feedback' THEN 'Phản hồi chạy' WHEN 'LD-501.trip_feedback' THEN 'Phản hồi trip' WHEN 'FD-502.outlet_tph' THEN 'Lưu lượng cân cấp (t/h)' WHEN 'FD-502.feeder_drive.speed_m_s' THEN 'Tốc độ (m/s)' WHEN 'FD-502.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'FD-502.run_feedback' THEN 'Phản hồi chạy' WHEN 'FD-502.trip_feedback' THEN 'Phản hồi trip' WHEN 'SP-502.run_feedback' THEN 'Phản hồi chạy' WHEN 'SP-502.trip_feedback' THEN 'Phản hồi trip' WHEN 'WS-502.trip_feedback' THEN 'Phản hồi trip' WHEN 'WS-502.truck_net_t' THEN 'Khối lượng hàng trên xe (t)' WHEN 'WS-502.load_cell.signal_quality' THEN 'Chất lượng tín hiệu' WHEN 'SL-401.cell_A.level_high_switch' THEN 'Công tắc mức cao cell_A' WHEN 'SL-401.cell_A.level_low_switch' THEN 'Công tắc mức thấp cell_A' WHEN 'SL-401.cell_B.level_high_switch' THEN 'Công tắc mức cao cell_B' WHEN 'SL-401.cell_B.level_low_switch' THEN 'Công tắc mức thấp cell_B' ELSE tag_id END AS __text, tag_id AS __value FROM (SELECT DISTINCT tag_id FROM cement.z04_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z04_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab') UNION ALL SELECT DISTINCT tag_id FROM cement.z04_l00 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND channel IN ('measurements','lab')) ORDER BY __text",
         "refresh": 1,
         "current": {
-          "text": "PK-501.bags_per_min",
+          "text": "Tốc độ đếm bao trong 60 giây (bao/phút)",
           "value": "PK-501.bags_per_min",
           "selected": true
         },
@@ -153,7 +153,7 @@
             "uid": "cement-tdengine"
           },
           "queryType": "SQL",
-          "sql": "SELECT * FROM (SELECT ts,reading FROM cement.z04_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} UNION ALL SELECT ts,reading FROM cement.z04_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} UNION ALL SELECT ts,reading FROM cement.z04_l00 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring}) ORDER BY ts"
+          "sql": "SELECT * FROM (SELECT ts,reading FROM cement.z04_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '') UNION ALL SELECT ts,reading FROM cement.z04_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '') UNION ALL SELECT ts,reading FROM cement.z04_l00 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '')) ORDER BY ts"
         }
       ]
     },
@@ -183,62 +183,7 @@
           },
           "queryType": "SQL",
           "formatType": "Table",
-          "sql": "SELECT * FROM (SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z04_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} UNION ALL SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z04_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} UNION ALL SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z04_l00 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring}) ORDER BY ts DESC LIMIT 200"
-        }
-      ]
-    },
-    {
-    "id": 5,
-      "title": "Trạng thái theo thời gian · $tag",
-      "description": "Dành cho tín hiệu dạng chữ như hướng di chuyển, giới hạn hành trình và chất lượng tín hiệu.",
-      "type": "state-timeline",
-      "transformations": [
-        {
-          "id": "convertFieldType",
-          "options": {
-            "conversions": [
-              {
-                "targetField": "ts",
-                "destinationType": "time"
-              }
-            ]
-          }
-        }
-      ],
-      "gridPos": {
-        "x": 0,
-        "y": 18,
-        "w": 24,
-        "h": 7
-      },
-      "datasource": {
-        "type": "tdengine-datasource",
-        "uid": "cement-tdengine"
-      },
-      "options": {
-        "mergeValues": true,
-        "showValue": "auto"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "continuous-GrYlRd"
-          },
-          "custom": {
-            "fillOpacity": 80
-          }
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "tdengine-datasource",
-            "uid": "cement-tdengine"
-          },
-          "queryType": "SQL",
-          "sql": "SELECT * FROM (SELECT ts,reading_text AS state_text FROM cement.z04_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} UNION ALL SELECT ts,reading_text AS state_text FROM cement.z04_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring} UNION ALL SELECT ts,reading_text AS state_text FROM cement.z04_l00 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = ${tag:sqlstring}) ORDER BY ts",
-          "formatType": "Table"
+          "sql": "SELECT * FROM (SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z04_l01 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '') UNION ALL SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z04_l02 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '') UNION ALL SELECT ts,reading,reading_text,sim_time_s,session_id FROM cement.z04_l00 WHERE tbname = LOWER(REPLACE(${equipment:sqlstring},'-','_')) AND ts >= $from AND ts <= $to AND channel IN ('measurements','lab') AND tag_id = REPLACE(${tag:sqlstring}, \"'\", '')) ORDER BY ts DESC LIMIT 200"
         }
       ]
     },
@@ -248,7 +193,7 @@
       "type": "table",
       "gridPos": {
         "x": 0,
-        "y": 25,
+        "y": 18,
         "w": 24,
         "h": 9
       },
