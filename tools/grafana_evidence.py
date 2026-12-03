@@ -2,19 +2,17 @@
 
 Run with Python 3.13 from the repository and the Compose telemetry profile
 running. --dashboards regenerates the provisioned Grafana JSON without Docker.
---summary writes the run digest and selected sample values to a JSON file.
+--summary writes the run digest and row counts to a JSON file.
+--events-only loads just the chart annotations into an existing evidence database.
 """
 
 import argparse
 import hashlib
 import json
-import os
 import subprocess
 import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from urllib.parse import urlencode
-from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 DATABASE = "cement_v13_evidence"
@@ -130,7 +128,7 @@ def collect():
     return rows
 
 
-def store(rows):
+def store(rows, *, events_only=False):
     # Run against the configured REST connection inside the telemetry container.
     # Repeat loads overwrite only matching evidence keys in this dedicated DB.
     worker = """
@@ -140,7 +138,10 @@ from bridge import sql
 
 database = "cement_v13_evidence"
 table = database + ".samples"
+events = database + ".events"
 sql(f"CREATE DATABASE IF NOT EXISTS {database} KEEP 36500")
+sql(f"CREATE TABLE IF NOT EXISTS {events} (ts TIMESTAMP, run_id VARCHAR(80) COMPOSITE KEY, "
+    "sim_time_s INT, annotation_text NCHAR(160))")
 sql(f"CREATE TABLE IF NOT EXISTS {table} (ts TIMESTAMP, series_id VARCHAR(220) COMPOSITE KEY, "
     "run_id VARCHAR(80), case_name VARCHAR(80), phase VARCHAR(16), step_s INT, sim_time_s INT, "
     "signal VARCHAR(160), source VARCHAR(24), unit NCHAR(16), reading DOUBLE, "
@@ -152,6 +153,13 @@ def literal(item):
     if isinstance(item, str):
         return "'" + item.replace("'", "''") + "'"
     return repr(item)
+
+options = json.loads(sys.stdin.readline())
+markers = ["(" + ",".join(map(literal, row)) + ")" for row in options["events"]]
+sql(f"INSERT INTO {events} VALUES " + " ".join(markers))
+if options["events_only"]:
+    print(json.dumps({"events": sql(f"SELECT run_id, sim_time_s FROM {events} ORDER BY run_id")}))
+    sys.exit()
 
 while batch := list(islice(sys.stdin, 400)):
     tuples = ["(" + ",".join(map(literal, json.loads(line))) + ")" for line in batch]
@@ -167,10 +175,13 @@ for run_id, total in counts:
 print(json.dumps({"database_rows": sum(total for _, total in counts),
                   "database_sha256": digest.hexdigest(), "counts": counts}))
 """
+    marker = int(EPOCH.timestamp() + 600) * 1000
+    events = [(marker, f"{run}_incident", 600, "Chèn lỗi tại t = 600 s (00:10:00 UTC)") for run in RUNS]
+    header = json.dumps({"events": events, "events_only": events_only}) + "\n"
     result = subprocess.run(
         ["docker", "compose", "exec", "-T", "telemetry", "python", "-c",
          "import sys; sys.path.insert(0, '/app')\n" + worker],
-        cwd=ROOT, input="".join(json.dumps(row, separators=(",", ":")) + "\n" for row in rows),
+        cwd=ROOT, input=header + "".join(json.dumps(row, separators=(",", ":")) + "\n" for row in rows),
         text=True, encoding="utf-8", capture_output=True,
     )
     if result.returncode:
@@ -185,6 +196,9 @@ def iso(seconds):
 def dashboard(number, title, run, start, stop, groups):
     panels = []
     columns = min(len(groups), 3 if len(groups) > 4 else 2)
+    event_filter = f"run_id='{run}_incident' AND ts >= $from AND ts <= $to"
+    event_table = f"{DATABASE}.events"
+    marker = "Chèn lỗi · 600 s"
     for index, (name, unit, *signals) in enumerate(groups):
         targets, overrides = [], []
         for signal_index, signal in enumerate(signals):
@@ -209,6 +223,30 @@ WHERE run_id='{run}_{phase}' AND signal='{signal}' AND ts >= $from AND ts <= $to
                     "matcher": {"id": "byName", "options": legend},
                     "properties": properties,
                 })
+        # The installed TDengine plugin returns legacy series. Draw the same
+        # event on an independent scale so the marker remains visible even
+        # when Grafana does not map the annotation response into its data layer.
+        targets.append({
+            "refId": "Event", "datasource": DS, "queryType": "SQL", "formatType": "Time series",
+            "sql": f"SELECT * FROM (SELECT ts AS event_time, 0 AS `{marker}` "
+                   f"FROM {event_table} WHERE {event_filter} UNION ALL "
+                   f"SELECT ts + 1a AS event_time, 1 AS `{marker}` "
+                   f"FROM {event_table} WHERE {event_filter}) ORDER BY event_time",
+        })
+        overrides.append({
+            "matcher": {"id": "byName", "options": marker},
+            "properties": [
+                {"id": "color", "value": {"mode": "fixed", "fixedColor": "#a92336"}},
+                {"id": "unit", "value": "suffix: event"},
+                {"id": "min", "value": 0}, {"id": "max", "value": 1},
+                {"id": "custom.axisPlacement", "value": "hidden"},
+                {"id": "custom.lineWidth", "value": 2},
+                {"id": "custom.lineInterpolation", "value": "linear"},
+                {"id": "custom.showPoints", "value": "never"},
+                {"id": "custom.lineStyle", "value": {"fill": "dash", "dash": [5, 4]}},
+                {"id": "custom.hideFrom", "value": {"legend": True, "tooltip": True, "viz": False}},
+            ],
+        })
         internal = any(signal in INTERNAL for signal in signals)
         panels.append({
             "id": index + 1, "type": "timeseries", "datasource": DS,
@@ -230,37 +268,23 @@ WHERE run_id='{run}_{phase}' AND signal='{signal}' AND ts >= $from AND ts <= $to
         "description": f"UTC 01/01/2026 00:00:00 = t 0 s. Chèn lỗi t = 600 s. Bước {step} s.",
         "timezone": "utc", "schemaVersion": 41, "tags": ["report-v13", "evidence"],
         "time": {"from": iso(start), "to": iso(stop)}, "panels": panels,
-        "annotations": {"list": [{"builtIn": 1, "datasource": {"type": "grafana", "uid": "-- Grafana --"},
-                                   "enable": True, "hide": True, "iconColor": "#a92336",
-                                   "name": "Mốc chèn lỗi", "type": "dashboard"}]},
+        "annotations": {"list": [{
+            "datasource": DS, "enable": True, "hide": True, "iconColor": "#a92336",
+            "name": "Mốc chèn lỗi",
+            "mappings": {"text": {"source": "text", "value": "Chèn lỗi tại t = 600 s (00:10:00 UTC)"}},
+            "target": {
+                "refId": "annotation_query", "datasource": DS, "queryType": "SQL", "formatType": "Time series",
+                "sql": f"SELECT ts, sim_time_s FROM {event_table} WHERE {event_filter}",
+            },
+        }]},
     }
-
-
-def annotate(base_url):
-    """Add the event marker to each provisioned dashboard via Grafana's API."""
-    marker = int(EPOCH.timestamp() + 600) * 1000
-    token = os.getenv("GRAFANA_EVIDENCE_TOKEN")
-    headers = {"Content-Type": "application/json"}
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    for figure in FIGURES:
-        uid = dashboard(*figure)["uid"]
-        query = urlencode({"dashboardUID": uid, "from": marker, "to": marker + 1, "tags": "report-v13"})
-        endpoint = base_url.rstrip("/") + "/api/annotations"
-        with urlopen(Request(endpoint + "?" + query, headers=headers), timeout=10) as response:
-            existing = json.load(response)
-        if not existing:
-            data = {"dashboardUID": uid, "time": marker, "tags": ["report-v13"],
-                    "text": "Chèn lỗi tại t = 600 s (00:10:00 UTC)"}
-            with urlopen(Request(endpoint, json.dumps(data).encode(), headers), timeout=10) as response:
-                print(uid, json.load(response))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dashboards", action="store_true")
     parser.add_argument("--summary", type=Path)
-    parser.add_argument("--annotate", metavar="GRAFANA_URL", help="Add the 600 s marker to provisioned dashboards.")
+    parser.add_argument("--events-only", action="store_true", help="Load only the 600 s annotations into TDengine.")
     args = parser.parse_args()
     if args.dashboards:
         for figure in FIGURES:
@@ -269,8 +293,8 @@ def main():
                 json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
             )
         return
-    if args.annotate:
-        annotate(args.annotate)
+    if args.events_only:
+        print(json.dumps(store((), events_only=True)))
         return
     rows = collect()
     report = store(rows)

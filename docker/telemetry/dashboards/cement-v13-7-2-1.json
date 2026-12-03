@@ -47,6 +47,16 @@
           "queryType": "SQL",
           "formatType": "Time series",
           "sql": "SELECT ts, reading AS `SP-401A.separator_drive.current_a · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='sp401a_incident' AND signal='SP-401A.separator_drive.current_a' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "Event",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT * FROM (SELECT ts AS event_time, 0 AS `Chèn lỗi · 600 s` FROM cement_v13_evidence.events WHERE run_id='sp401a_incident' AND ts >= $from AND ts <= $to UNION ALL SELECT ts + 1a AS event_time, 1 AS `Chèn lỗi · 600 s` FROM cement_v13_evidence.events WHERE run_id='sp401a_incident' AND ts >= $from AND ts <= $to) ORDER BY event_time"
         }
       ],
       "options": {
@@ -112,6 +122,67 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Chèn lỗi · 600 s"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#a92336"
+                }
+              },
+              {
+                "id": "unit",
+                "value": "suffix: event"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 1
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "hidden"
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 2
+              },
+              {
+                "id": "custom.lineInterpolation",
+                "value": "linear"
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    5,
+                    4
+                  ]
+                }
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": true,
+                  "viz": false
+                }
+              }
+            ]
           }
         ]
       }
@@ -150,6 +221,16 @@
           "queryType": "SQL",
           "formatType": "Time series",
           "sql": "SELECT ts, reading AS `SP-401A.separator.differential_pressure_pa · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='sp401a_incident' AND signal='SP-401A.separator.differential_pressure_pa' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "Event",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT * FROM (SELECT ts AS event_time, 0 AS `Chèn lỗi · 600 s` FROM cement_v13_evidence.events WHERE run_id='sp401a_incident' AND ts >= $from AND ts <= $to UNION ALL SELECT ts + 1a AS event_time, 1 AS `Chèn lỗi · 600 s` FROM cement_v13_evidence.events WHERE run_id='sp401a_incident' AND ts >= $from AND ts <= $to) ORDER BY event_time"
         }
       ],
       "options": {
@@ -215,6 +296,67 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Chèn lỗi · 600 s"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#a92336"
+                }
+              },
+              {
+                "id": "unit",
+                "value": "suffix: event"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 1
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "hidden"
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 2
+              },
+              {
+                "id": "custom.lineInterpolation",
+                "value": "linear"
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    5,
+                    4
+                  ]
+                }
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": true,
+                  "viz": false
+                }
+              }
+            ]
           }
         ]
       }
@@ -273,6 +415,16 @@
           "queryType": "SQL",
           "formatType": "Time series",
           "sql": "SELECT ts, reading AS `SP-401A.trip_feedback · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='sp401a_incident' AND signal='SP-401A.trip_feedback' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "Event",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT * FROM (SELECT ts AS event_time, 0 AS `Chèn lỗi · 600 s` FROM cement_v13_evidence.events WHERE run_id='sp401a_incident' AND ts >= $from AND ts <= $to UNION ALL SELECT ts + 1a AS event_time, 1 AS `Chèn lỗi · 600 s` FROM cement_v13_evidence.events WHERE run_id='sp401a_incident' AND ts >= $from AND ts <= $to) ORDER BY event_time"
         }
       ],
       "options": {
@@ -384,6 +536,67 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Chèn lỗi · 600 s"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#a92336"
+                }
+              },
+              {
+                "id": "unit",
+                "value": "suffix: event"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 1
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "hidden"
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 2
+              },
+              {
+                "id": "custom.lineInterpolation",
+                "value": "linear"
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    5,
+                    4
+                  ]
+                }
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": true,
+                  "viz": false
+                }
+              }
+            ]
           }
         ]
       }
@@ -422,6 +635,16 @@
           "queryType": "SQL",
           "formatType": "Time series",
           "sql": "SELECT ts, reading AS `CM-401A.drive.current_a · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='sp401a_incident' AND signal='CM-401A.drive.current_a' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "Event",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT * FROM (SELECT ts AS event_time, 0 AS `Chèn lỗi · 600 s` FROM cement_v13_evidence.events WHERE run_id='sp401a_incident' AND ts >= $from AND ts <= $to UNION ALL SELECT ts + 1a AS event_time, 1 AS `Chèn lỗi · 600 s` FROM cement_v13_evidence.events WHERE run_id='sp401a_incident' AND ts >= $from AND ts <= $to) ORDER BY event_time"
         }
       ],
       "options": {
@@ -487,6 +710,67 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Chèn lỗi · 600 s"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#a92336"
+                }
+              },
+              {
+                "id": "unit",
+                "value": "suffix: event"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 1
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "hidden"
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 2
+              },
+              {
+                "id": "custom.lineInterpolation",
+                "value": "linear"
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    5,
+                    4
+                  ]
+                }
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": true,
+                  "viz": false
+                }
+              }
+            ]
           }
         ]
       }
@@ -525,6 +809,16 @@
           "queryType": "SQL",
           "formatType": "Time series",
           "sql": "SELECT ts, reading AS `CM-401A.drive.power_kw · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='sp401a_incident' AND signal='CM-401A.drive.power_kw' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "Event",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT * FROM (SELECT ts AS event_time, 0 AS `Chèn lỗi · 600 s` FROM cement_v13_evidence.events WHERE run_id='sp401a_incident' AND ts >= $from AND ts <= $to UNION ALL SELECT ts + 1a AS event_time, 1 AS `Chèn lỗi · 600 s` FROM cement_v13_evidence.events WHERE run_id='sp401a_incident' AND ts >= $from AND ts <= $to) ORDER BY event_time"
         }
       ],
       "options": {
@@ -590,6 +884,67 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Chèn lỗi · 600 s"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#a92336"
+                }
+              },
+              {
+                "id": "unit",
+                "value": "suffix: event"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 1
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "hidden"
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 2
+              },
+              {
+                "id": "custom.lineInterpolation",
+                "value": "linear"
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    5,
+                    4
+                  ]
+                }
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": true,
+                  "viz": false
+                }
+              }
+            ]
           }
         ]
       }
@@ -648,6 +1003,16 @@
           "queryType": "SQL",
           "formatType": "Time series",
           "sql": "SELECT ts, reading AS `SP-401A.product_tph · sự cố` FROM cement_v13_evidence.samples\nWHERE run_id='sp401a_incident' AND signal='SP-401A.product_tph' AND ts >= $from AND ts <= $to ORDER BY ts"
+        },
+        {
+          "refId": "Event",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT * FROM (SELECT ts AS event_time, 0 AS `Chèn lỗi · 600 s` FROM cement_v13_evidence.events WHERE run_id='sp401a_incident' AND ts >= $from AND ts <= $to UNION ALL SELECT ts + 1a AS event_time, 1 AS `Chèn lỗi · 600 s` FROM cement_v13_evidence.events WHERE run_id='sp401a_incident' AND ts >= $from AND ts <= $to) ORDER BY event_time"
         }
       ],
       "options": {
@@ -759,6 +1124,67 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Chèn lỗi · 600 s"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#a92336"
+                }
+              },
+              {
+                "id": "unit",
+                "value": "suffix: event"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 1
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "hidden"
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 2
+              },
+              {
+                "id": "custom.lineInterpolation",
+                "value": "linear"
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    5,
+                    4
+                  ]
+                }
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": true,
+                  "viz": false
+                }
+              }
+            ]
           }
         ]
       }
@@ -767,16 +1193,30 @@
   "annotations": {
     "list": [
       {
-        "builtIn": 1,
         "datasource": {
-          "type": "grafana",
-          "uid": "-- Grafana --"
+          "type": "tdengine-datasource",
+          "uid": "cement-tdengine"
         },
         "enable": true,
         "hide": true,
         "iconColor": "#a92336",
         "name": "Mốc chèn lỗi",
-        "type": "dashboard"
+        "mappings": {
+          "text": {
+            "source": "text",
+            "value": "Chèn lỗi tại t = 600 s (00:10:00 UTC)"
+          }
+        },
+        "target": {
+          "refId": "annotation_query",
+          "datasource": {
+            "type": "tdengine-datasource",
+            "uid": "cement-tdengine"
+          },
+          "queryType": "SQL",
+          "formatType": "Time series",
+          "sql": "SELECT ts, sim_time_s FROM cement_v13_evidence.events WHERE run_id='sp401a_incident' AND ts >= $from AND ts <= $to"
+        }
       }
     ]
   }
