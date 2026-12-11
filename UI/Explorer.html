@@ -81,6 +81,17 @@ header{background:#131a21;border-bottom:1px solid var(--line);padding:12px 18px;
 .line-pid.pid-summary .pid-instrument,.line-pid.pid-summary [data-pid-value]{font-size:16px}
 .line-pid.pid-summary .pid-equipment>.pid-label{font-size:16px;pointer-events:none}
 .line-pid.pid-summary [data-pid-trip]>text{font-size:13px}
+.line-pid .pid-equipment[data-pid-state=trip] .pid-symbol{stroke:var(--fault);stroke-width:5}
+.line-pid .pid-equipment[data-pid-state=urgent] .pid-symbol{stroke:var(--heat);stroke-width:5}
+.line-pid .pid-equipment[data-pid-state=alarm] .pid-symbol{stroke:var(--material);stroke-width:5}
+.line-pid .pid-equipment[data-pid-state=bad] .pid-symbol{stroke:var(--crusher-bad);stroke-width:5}
+.pid-run-dot{fill:var(--muted)}
+.pid-run-dot[data-run-state=running]{fill:var(--accent)}
+.pid-run-dot[data-run-state=trip]{fill:var(--fault)}
+.pid-run-dot[data-run-state=unknown]{fill:none;stroke:var(--muted)}
+.pid-run-key{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.pid-run-key.running{background:var(--accent)}
+.pid-run-key.trip{background:var(--fault)}
 .line-pid .pid-sheet-link:focus-visible .pid-symbol{stroke:var(--text);stroke-width:3}
 .pid-key.crusher-gas{border-color:#a4cbdf}
 .line-pid .pid-duct{fill:none}
@@ -1343,6 +1354,7 @@ function updatePidDemo() {
   const sheet=linePidSheets[activeLinePid];
   if (!$('pid-content') || !sheet) return;
   updatePidReadings(sheet.points || []);
+  if (sheet.summary) updatePidEquipmentStates();
   updatePidCapacities();
 }
 /* Line 1 P&ID data. Each coordinate is in sheet units. */
@@ -1702,6 +1714,8 @@ function renderPid(id='Overview') {
   $('canvas').classList.add('pid-view');
   $('canvas').innerHTML=pidSheetSvg(id,sheet);
   $('legend').innerHTML=pidLineKeys.map(([key,label])=>'<span><i class="pid-key '+key+'"></i>'+esc(label)+'</span>').join('');
+  if (sheet.summary) $('legend').insertAdjacentHTML('beforeend',
+    '<span><b class="pid-run-key running"></b>Chạy</span><span><b class="pid-run-key"></b>Dừng</span><span><b class="pid-run-key trip"></b>Trip</span>');
   $('canvas-notes').innerHTML='<section id="pid-content" class="pid-content">'+
     (sheet.capacity?'<p data-pid-capacity="'+sheet.capacity[0]+'">—</p>':'')+
     (sheet.capacities?'<p>'+sheet.capacities.map(code=>'<span data-pid-capacity="'+code+'">—</span>').join(' · ')+'</p>':'')+
@@ -1777,7 +1791,7 @@ function mountPidPoints(drawing,pointsData) {
 function updatePidReadings(points) {
   const detail=$('pid-point-detail');
   const frame=simulation.error?null:simulation.frame;
-  for (const {code,tag:tagId,label,alarms={}} of points) {
+  for (const {code,tag:tagId,label,alarms={},companionTag,companionCode} of points) {
     if (!tagId) continue;
     const node=$('canvas').querySelector('[data-pid-point="'+code+'"]');
     const device=tagId.split('.')[0];
@@ -1799,7 +1813,9 @@ function updatePidReadings(points) {
     const output=node.querySelector('[data-pid-value]');
     const reading=bad?(raw==null?'— · BAD':value+' · BAD'):value;
     if (output.textContent!==reading) output.textContent=reading;
-    const title=[label,tagId,reading,status,...rules].filter(Boolean).join(' · ');
+    const companion=companionTag && simulation.tags.find(item=>item.tag_id===companionTag);
+    const extra=companionTag?companionCode+' · '+companionTag+' · '+pidReading(values?.[companionTag],companion):'';
+    const title=[label,tagId,reading,status,extra,...rules].filter(Boolean).join(' · ');
     if (node.firstElementChild.textContent!==title) node.firstElementChild.textContent=title;
     if (detail?.dataset.point===code && detail.textContent!==code+' · '+title) detail.textContent=code+' · '+title;
     if (tag?.unit==='%' && Object.keys(alarms).length===4) {
@@ -1824,6 +1840,73 @@ function updatePidReadings(points) {
     const output=node.querySelector('[data-pid-trip-value]');
     const status=tripped===true?'TRIP':tripped===false?'Chưa trip':'—';
     if (output.textContent!==status) output.textContent=status;
+  }
+}
+
+const pidAlarmRank={BAD:1,L:2,H:2,LL:3,HH:3};
+function pidEquipmentStatus(device,tags,frame) {
+  const readings=frame?.measurements?.[device];
+  const alarms=frame?.alarms?.[device];
+  const equipmentTags=tags.filter(tag=>tag.device_id===device);
+  const events=[];
+  for (const tag of equipmentTags) {
+    const severity=tag.rule?.severity;
+    if (tag.channel==='alarm' && pidAlarmRank[severity] && alarms?.[tag.tag_id]===true) {
+      events.push({severity,label:tag.label,id:tag.tag_id,input:tag.rule.input_tag});
+    }
+  }
+  const reportedBad=new Set(events.filter(event=>event.severity==='BAD').map(event=>event.input));
+  for (const id of new Set(equipmentTags.map(tag=>tag.quality_tag).filter(Boolean))) {
+    if (readings?.[id]==='BAD' && !reportedBad.has(id)) {
+      const tag=equipmentTags.find(item=>item.tag_id===id);
+      events.push({severity:'BAD',label:'BAD · '+(tag?.label || id),id});
+    }
+  }
+  if (device==='BC-101' && readings?.['BC-101.misalignment_switch.condition']==='ACTIVE') {
+    events.push({severity:'H',label:'H · Tiếp điểm lệch băng',id:'BC-101.misalignment_switch.condition'});
+  }
+  events.sort((a,b)=>pidAlarmRank[b.severity]-pidAlarmRank[a.severity]);
+  const tripped=readings?.[device+'.trip_feedback']===true;
+  const run=readings?.[device+'.run_feedback'];
+  const hasRun=equipmentTags.some(tag=>tag.tag_id===device+'.run_feedback');
+  const rank=pidAlarmRank[events[0]?.severity];
+  return {
+    events,
+    tripped,
+    state:tripped?'trip':rank===3?'urgent':rank===2?'alarm':rank===1?'bad':'normal',
+    run:hasRun?(tripped?'trip':run===true?'running':run===false?'stopped':'unknown'):null
+  };
+}
+
+function updatePidEquipmentStates() {
+  const frame=simulation.error?null:simulation.frame;
+  const runLabels={running:'Chạy',stopped:'Dừng',trip:'Trip',unknown:'Chưa có dữ liệu chạy'};
+  const states=new Map();
+  for (const node of $('diagram').querySelectorAll('[data-pid-equipment]:not(.pid-hold)')) {
+    const code=node.dataset.pidEquipment;
+    const device=code==='CR-101-M1'?'CR-101':code;
+    if (!states.has(device)) states.set(device,pidEquipmentStatus(device,simulation.tags,frame));
+    const {events,tripped,state,run}=states.get(device);
+    const title=node.querySelector('title');
+    if (!node.dataset.pidTitle) node.dataset.pidTitle=title.textContent;
+    const items=events.map(event=>event.label+' · '+event.id);
+    const tooltip=[node.dataset.pidTitle,tripped?'TRIP · '+device+'.trip_feedback':'',...items].filter(Boolean).join('\n');
+    if (title.textContent!==tooltip) title.textContent=tooltip;
+    if (node.getAttribute('aria-label')!==tooltip) node.setAttribute('aria-label',tooltip);
+    node.dataset.pidState=state;
+    if (!run || code!==device) continue;
+    let dot=node.querySelector('.pid-run-dot');
+    if (!dot) {
+      dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('class','pid-run-dot');
+      dot.setAttribute('cx','36');
+      dot.setAttribute('cy','-30');
+      dot.setAttribute('r','5');
+      dot.append(document.createElementNS('http://www.w3.org/2000/svg','title'));
+      node.append(dot);
+    }
+    dot.dataset.runState=run;
+    if (dot.firstElementChild.textContent!==runLabels[run]) dot.firstElementChild.textContent=runLabels[run];
   }
 }
 
