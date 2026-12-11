@@ -1592,6 +1592,44 @@ const linePidSheets = {
     notes:['Nguồn vào tương ứng feeds.crusher. AF-101, cụm lọc bụi và tuyến dầu là cấu hình minh họa.',
       'VT-1011 ở gối DE là giả định bản vẽ. I-1010 đọc phản hồi trip của solver.']
   },
+
+  P02:{
+    title:'Vận chuyển', faultAsset:'BC-101',
+    equipment:[
+      ['BC-101','belt',550,370,false,'Băng tải chính'],
+      ['MS-101','box',306,202,true,'Tách sắt treo',-35],
+      ['MD-101','box',494,202,true,'Dò kim loại',-35],
+      ['AT-101','box',687,202,true,'Phân tích online tùy chọn',-35]
+    ],
+    routes:[
+      ['material','M169 370H375',true],['material','M725 370H1028',true],
+      ['sense','M306 224V349H379M494 224V355M687 224V355',false,true],
+      ['sense','M425 319V355M592 319V355M516 385V437M350 468H390V382M692 385V437M897 298V370M543 112H494V180M741 111H687V180M744 319V338H710V355'],
+      ['electric','M494 180V109H462',true,true],['electric','M412 109H398V304H401V355',true,true],
+      ['electric','M992 444V491H1040',true,true]
+    ],
+    connectors:[['L1-12','P01',18,370,'L1-12 · Từ CR-101'],['L1-23','P03',1028,370,'L1-23 · Đến SK-101']],
+    labels:[[390,540,'Puly đuôi'],[713,416,'Puly đầu'],[899,315,'Máng chuyển liệu'],[1038,512,'Về P01']],
+    points:[
+      {code:'ST-1021',x:425,y:293,side:-1,label:'Tốc độ băng',tag:'BC-101.belt.speed_m_s'},
+      {code:'WIT-1022',x:592,y:293,side:-1,label:'Lưu lượng cân băng',tag:'BC-101.belt_scale.measured_flow_tph'},
+      {code:'ZS-1023',x:516,y:463,side:1,label:'Công tắc lệch băng',tag:'BC-101.misalignment_switch.condition'},
+      {code:'SSL-1024',x:324,y:468,label:'Zero-speed puly đuôi',hold:true},
+      {code:'IT-1025',x:744,y:293,side:1,label:'Dòng motor băng ước tính',tag:'BC-101.belt_drive.current_a',alarms:{H:'IAH'}},
+      {code:'HS-1026',x:692,y:463,label:'Công tắc giật dây',hold:true},
+      {code:'LSH-1027',x:897,y:272,label:'Mức cao máng chuyển',hold:true},
+      {code:'XS-1028',x:569,y:112,label:'Tiếp điểm dò kim loại',hold:true},
+      {code:'AT-1029',x:767,y:111,label:'Đầu đo phân tích online',hold:true}
+    ],
+    trips:[
+      {code:'I-1020',x:828,y:453,tag:'BC-101.trip_feedback',reasons:['belt_misalignment'],
+        description:'Lệch băng ≥15 s. Trip và tiếp điểm ZS cùng sinh từ fault nội bộ.'},
+      {code:'I-1028',x:437,y:109,description:'MD-101 phát hiện kim loại → dừng BC-101'},
+      {code:'I-1029',x:992,y:420,description:'BC-101 dừng → dừng CR-101 và AF-101'}
+    ],
+    notes:['Trượt băng và tắc máng làm giảm lưu lượng. Tắc hoàn toàn hiển thị BLOCKED; không có trip zero-speed.',
+      'I-1020 và ZS-1023 dùng hai kênh phản hồi riêng. Cả hai xuất phát từ fault lệch băng nội bộ.']
+  },
   Legend:{title:'Ký hiệu P&ID Line 1', legend:true}
 };
 
