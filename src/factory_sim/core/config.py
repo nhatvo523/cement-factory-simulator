@@ -2,6 +2,7 @@
 
 import json
 import math
+from os import environ
 from pathlib import Path
 
 from factory_sim.equipment import IMPLEMENTATIONS
@@ -14,6 +15,8 @@ from factory_sim.cement_dispatch import CementDispatch
 
 
 COMPONENT_MODELS = {**BULK_COMPONENT_MODELS, **MILLING_COMPONENT_MODELS, **KILN_COMPONENT_MODELS, **FINISHING_COMPONENT_MODELS}
+
+DEFAULT_PLANT_PATH = Path(environ.get("CEMENT_FACTORY_PLANT", "configs/plants/bulk_material_line.json"))
 
 
 def read_json(path):

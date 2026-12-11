@@ -1,0 +1,13 @@
+services:
+  demo:
+    ports:
+      - "${CEMENT_FACTORY_LAN_IP:?Set CEMENT_FACTORY_LAN_IP to the Docker host LAN IPv4 address}:${DEMO_PORT:-8000}:8000"
+  cement-factory-demo-02:
+    ports:
+      - "${CEMENT_FACTORY_LAN_IP}:8001:8000"
+  mosquitto:
+    ports:
+      - "${CEMENT_FACTORY_LAN_IP}:${MQTT_PORT:-1883}:1883"
+  opcua:
+    ports:
+      - "${CEMENT_FACTORY_LAN_IP}:${OPCUA_PORT:-4840}:4840"

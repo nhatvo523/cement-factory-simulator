@@ -2,7 +2,7 @@ name: cement-factory-sim
 
 services:
   demo:
-    build:
+    build: &demo-build
       context: .
     image: cement-factory-demo
     container_name: cement-factory-demo
@@ -10,6 +10,18 @@ services:
       - "127.0.0.1:${DEMO_PORT:-8000}:8000"
     volumes:
       - cement-factory-runs:/app/runs
+
+  cement-factory-demo-02:
+    build: *demo-build
+    image: cement-factory-demo
+    container_name: cement-factory-demo-02
+    profiles: ["demo-02"]
+    environment:
+      CEMENT_FACTORY_PLANT: configs/plants/bulk_material_line_x120.json
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - cement-factory-runs-02:/app/runs
 
   test:
     build:
@@ -22,6 +34,8 @@ services:
   mosquitto:
     image: eclipse-mosquitto:2
     profiles: ["telemetry"]
+    ports:
+      - "127.0.0.1:${MQTT_PORT:-1883}:1883"
     volumes:
       - ./docker/telemetry/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
 
@@ -39,6 +53,8 @@ services:
       context: .
       dockerfile: docker/telemetry/Dockerfile
     profiles: ["telemetry"]
+    environment:
+      CLONE_EXPLORER_URL: http://cement-factory-demo-02:8000
     depends_on:
       demo:
         condition: service_healthy
@@ -53,6 +69,8 @@ services:
       context: .
       dockerfile: docker/opcua/Dockerfile
     profiles: ["telemetry"]
+    environment:
+      CLONE_EXPLORER_URL: http://cement-factory-demo-02:8000
     depends_on:
       - mosquitto
       - telemetry
@@ -81,4 +99,5 @@ volumes:
     name: cement-factory-runs
     external: true
   cement-factory-tdengine:
+  cement-factory-runs-02:
   cement-factory-grafana:

@@ -4,6 +4,7 @@ import json
 from base64 import b64encode
 from http.client import HTTPException
 from math import isfinite
+from os import getenv
 from pathlib import Path
 from queue import SimpleQueue
 from re import fullmatch
@@ -16,6 +17,7 @@ import paho.mqtt.client as mqtt
 
 
 FACTORY = "factory"
+CLONE_FACTORY = "factory-02"
 TOPIC_FILTER = f"{FACTORY}/+/+/+/+"
 CHANNELS = ("measurements", "alarms", "lab")
 TOPIC_GROUPS = json.loads(Path(__file__).with_name("equipment-topics.json").read_text(encoding="utf-8"))
@@ -69,12 +71,12 @@ def sql(statement):
     return result.get("data") or []
 
 
-def equipment_messages(frame, captured_ms):
+def equipment_messages(frame, captured_ms, prefix=FACTORY):
     for device, topic in TOPICS.items():
         signals = {channel: frame[channel][device] for channel in CHANNELS
                    if device in frame.get(channel, {})}
         if signals:
-            yield topic, {"session": frame["session"], "time_s": frame["time_s"],
+            yield prefix + topic[len(FACTORY):], {"session": frame["session"], "time_s": frame["time_s"],
                           "session_started_ms": frame["session_started_ms"],
                           "captured_ms": captured_ms, **signals}
 
@@ -168,6 +170,30 @@ def archive_messages(client, messages):
                 sleep(3)
 
 
+def publish_snapshots(client, subscribed, explorer, prefix):
+    last_error = None
+    while True:
+        subscribed.wait()
+        started = monotonic()
+        try:
+            with urlopen(f"{explorer}/api/live-telemetry?advance=1", timeout=5) as response:
+                sample = json.load(response)
+            for topic, payload in equipment_messages(sample, time_ns() // 1_000_000, prefix):
+                result = client.publish(topic, json.dumps(payload), qos=1)
+                if result.rc != mqtt.MQTT_ERR_SUCCESS:
+                    print(f"MQTT publish {topic}: {mqtt.error_string(result.rc)}")
+            last_error = None
+        except HTTPError as error:
+            if error.code != 404:
+                print(f"Explorer telemetry ({prefix}): {error}")
+        except NETWORK_ERRORS as error:
+            if str(error) != last_error:
+                last_error = str(error)
+                print(f"Explorer telemetry ({prefix}): {error}")
+
+        sleep(max(0, 1 - (monotonic() - started)))
+
+
 def main():
     while True:
         try:
@@ -189,24 +215,9 @@ def main():
     client.connect_async("mosquitto", 1883)
     client.loop_start()
     Thread(target=archive_messages, args=(client, messages), daemon=True).start()
-
-    while True:
-        subscribed.wait()
-        started = monotonic()
-        try:
-            with urlopen("http://demo:8000/api/live-telemetry?advance=1", timeout=5) as response:
-                sample = json.load(response)
-            for topic, payload in equipment_messages(sample, time_ns() // 1_000_000):
-                result = client.publish(topic, json.dumps(payload), qos=1)
-                if result.rc != mqtt.MQTT_ERR_SUCCESS:
-                    print(f"MQTT publish {topic}: {mqtt.error_string(result.rc)}")
-        except HTTPError as error:
-            if error.code != 404:
-                print(f"Explorer telemetry: {error}")
-        except NETWORK_ERRORS as error:
-            print(f"Explorer telemetry: {error}")
-
-        sleep(max(0, 1 - (monotonic() - started)))
+    if clone_url := getenv("CLONE_EXPLORER_URL"):
+        Thread(target=publish_snapshots, args=(client, subscribed, clone_url, CLONE_FACTORY), daemon=True).start()
+    publish_snapshots(client, subscribed, "http://demo:8000", FACTORY)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,379 @@
+{
+  "id": "bulk_material_line_x120",
+  "provenance": "Synthetic engineering assumptions. No measured factory data. Scaled nominal loads and inventories by 1.2.",
+  "step_s": 60,
+  "thermal_coupling": {
+    "enabled": true,
+    "ambient_c": 25,
+    "assets": {
+      "kiln": "rotary_kiln",
+      "cooler": "clinker_cooler",
+      "preheater": "preheater",
+      "draft_fan": "kiln_id_fan",
+      "mill": "drying_mill",
+      "meal_silo": "product_silo",
+      "clinker_silo": "clinker_silo"
+    },
+    "kiln": {
+      "nominal_burning_c": 1450,
+      "burning_time_s": 240,
+      "reference_feed_tph": 80.94,
+      "reference_recovered_kw": 7087.06593,
+      "secondary_heat_share": 0.72,
+      "reference_fuel_per_feed": 0.035,
+      "fuel_gain_c": 420,
+      "secondary_heat_gain_c": 90,
+      "tertiary_heat_gain_c": 120,
+      "load_gain_c": 45,
+      "reference_residence_s": 1800,
+      "minimum_residence_load": 0.35,
+      "nominal_free_lime_pct": 1.2,
+      "minimum_free_lime_pct": 0.3,
+      "maximum_free_lime_pct": 8,
+      "free_lime_per_degree": 0.026,
+      "free_lime_residence_gain_pct": 1.0
+    },
+    "drying": {
+      "nominal_exhaust_c": 340,
+      "exhaust_time_s": 180,
+      "heat_hold_time_s": 120,
+      "water_evaporation_kwh_per_t": 720,
+      "gas_heat_capacity_kw_per_m3_s_c": 0.03855,
+      "minimum_stable_feed_tph": 57.59999999999999,
+      "wet_threshold_fraction": 0.005000001,
+      "backup_air_c": 210,
+      "outlet_drop_c_per_tph": 31.66666666666667
+    },
+    "gas_route": {
+      "damper_travel_s": 120,
+      "stable_run_s": 120,
+      "stop_confirm_s": 120,
+      "return_hot_c": 195,
+      "dropout_c": 170,
+      "bypass_airflow_factor": 1.07,
+      "bypass_pressure_factor": 0.76,
+      "cyclone_bypass_pressure_factor": 0.85,
+      "pilot_feed_tph": 57.59999999999999,
+      "full_feed_tph": 138,
+      "restart_ramp_tph_per_s": 0.3
+    },
+    "lab": {
+      "analysis_type": "automatic",
+      "profiles": {
+        "automatic": {"sample_interval_s": 600, "report_delay_s": 300},
+        "manual_hourly": {"sample_interval_s": 3600, "report_delay_s": 1800}
+      }
+    },
+    "baseline_tolerance": {
+      "relative": 0.0,
+      "mass_t": 1e-08,
+      "flow_tph": 1e-08,
+      "airflow_m3_s": 1e-08,
+      "moisture_fraction": 1e-10
+    }
+  },
+  "feeds": {
+    "crusher": {
+      "flow_tph": 120,
+      "moisture_fraction": 0.05
+    }
+  },
+  "equipment": [
+    {
+      "id": "crusher",
+      "model_type": "rotor_crusher_v1",
+      "parameters": {
+        "capacity_tph": 120,
+        "motor_current_a": 174,
+        "motor_temperature_c": 72,
+        "motor_trip_c": 110,
+        "rotor_speed_rpm": 590,
+        "bearing_temperature_c": 61,
+        "bearing_trip_c": 90,
+        "oil_pressure_bar": 3.2
+      }
+    },
+    {
+      "id": "transfer_conveyor",
+      "model_type": "belt_conveyor_v1",
+      "parameters": {
+        "capacity_t": 4.2,
+        "initial_t": 2,
+        "rated_flow_tph": 120,
+        "belt_speed_m_s": 1.8,
+        "trip_delay_s": 15,
+        "initial_moisture_fraction": 0.05
+      }
+    },
+    {
+      "id": "stockpile",
+      "model_type": "stockpile_v1",
+      "parameters": {
+        "capacity_t": 288,
+        "initial_t": 57.59999999999999,
+        "high_level_interlock": 1,
+        "initial_moisture_fraction": 0.05
+      }
+    },
+    {
+      "id": "reclaimer",
+      "model_type": "reclaimer_v1",
+      "parameters": {
+        "capacity_tph": 120,
+        "chain_speed_m_s": 0.45,
+        "bridge_travel_m": 45,
+        "bridge_speed_m_min": 0.3,
+        "harrow_travel_m": 10,
+        "harrow_speed_m_min": 6,
+        "travel_trip_delay_s": 10,
+        "motor_current_a": 90,
+        "trip_delay_s": 30
+      }
+    },
+    {
+      "id": "feed_bin",
+      "model_type": "feed_bin_v1",
+      "parameters": {
+        "capacity_t": 48,
+        "initial_t": 10.8,
+        "outlet_capacity_tph": 120,
+        "initial_moisture_fraction": 0.05
+      }
+    },
+    {
+      "id": "weigh_feeder",
+      "model_type": "belt_weigh_feeder_v1",
+      "parameters": {
+        "capacity_tph": 120,
+        "belt_speed_m_s": 0.45
+      }
+    },
+    {
+      "id": "drying_mill",
+      "model_type": "vertical_raw_mill_v1",
+      "parameters": {
+        "capacity_tph": 252,
+        "target_moisture_fraction": 0.005,
+        "evaporation_capacity_tph": 6,
+        "heat_availability_fraction": 1,
+        "backup_heat_fraction": 0.65,
+        "reference_airflow_m3_s": 96,
+        "motor_current_a": 384,
+        "grinding_pressure_bar": 105,
+        "vibration_trip_delay_s": 30
+      }
+    },
+    {
+      "id": "separator",
+      "model_type": "rotor_separator_v1",
+      "parameters": {
+        "capacity_tph": 246,
+        "fines_fraction": 0.55,
+        "rotor_speed_rpm": 140
+      }
+    },
+    {
+      "id": "process_fan",
+      "model_type": "monitored_process_fan_v1",
+      "parameters": {
+        "airflow_m3_s": 96,
+        "fan_speed_rpm": 990,
+        "bearing_temperature_c": 58,
+        "bearing_trip_c": 90
+      }
+    },
+    {
+      "id": "product_silo",
+      "model_type": "feed_bin_v1",
+      "parameters": {
+        "capacity_t": 66,
+        "initial_t": 42,
+        "outlet_capacity_tph": 132,
+        "initial_moisture_fraction": 0.005
+      }
+    },
+    {
+      "id": "downstream_feeder",
+      "model_type": "belt_weigh_feeder_v1",
+      "parameters": {
+        "capacity_tph": 114.572864321608,
+        "belt_speed_m_s": 0.38
+      }
+    },
+    {
+      "id": "preheater",
+      "model_type": "cyclone_preheater_v1",
+      "parameters": {
+        "capacity_tph": 132,
+        "reference_exhaust_m3_s": 132,
+        "minimum_draft_fraction": 0.35,
+        "cyclone_dp_pa": 2500,
+        "outlet_temperature_c": 760
+      }
+    },
+    {
+      "id": "precalciner",
+      "model_type": "precalciner_v1",
+      "parameters": {"capacity_tph": 132, "co2_release_fraction": 0.29, "fuel_per_feed": 0.05, "outlet_temperature_c": 875}
+    },
+    {
+      "id": "rotary_kiln",
+      "model_type": "rotary_kiln_v1",
+      "parameters": {
+        "capacity_tph": 102,
+        "co2_release_fraction": 0.07,
+        "fuel_per_feed": 0.035,
+        "fuel_energy_kwh_t": 6500,
+        "heat_reference_tph": 78,
+        "outlet_temperature_c": 1450,
+        "rotation_rpm": 3
+      }
+    },
+    {
+      "id": "clinker_cooler",
+      "model_type": "grate_cooler_v1",
+      "parameters": {
+        "capacity_tph": 90, "airflow_m3_s": 108, "clinker_temperature_c": 105, "grate_speed_m_s": 0.015,
+        "clinker_specific_heat_kj_kg_k": 0.9, "heat_recovery_fraction": 0.28
+      }
+    },
+    {
+      "id": "kiln_id_fan",
+      "model_type": "induced_draft_fan_v1",
+      "parameters": {
+        "airflow_m3_s": 132,
+        "fan_speed_rpm": 980,
+        "bearing_temperature_c": 59,
+        "bearing_trip_c": 90,
+        "reference_airflow_m3_s": 132,
+        "reference_suction_pa": 5200
+      }
+    },
+    {
+      "id": "clinker_silo",
+      "model_type": "feed_bin_v1",
+      "parameters": {"capacity_t": 540, "initial_t": 90, "initial_moisture_fraction": 0, "outlet_capacity_tph": 108}
+    },
+    {"id": "WF-401A", "model_type": "belt_weigh_feeder_v1", "parameters": {"capacity_tph": 43.2, "belt_speed_m_s": 0.65}},
+    {"id": "CM-401A", "model_type": "closed_circuit_finish_mill_v1", "parameters": {"capacity_tph": 81.6, "motor_current_a": 198, "reference_airflow_m3_s": 66}},
+    {"id": "SP-401A", "model_type": "rotor_separator_v1", "parameters": {"capacity_tph": 81.6, "fines_fraction": 0.58, "rotor_speed_rpm": 880}},
+    {"id": "FN-401A", "model_type": "monitored_process_fan_v1", "parameters": {"airflow_m3_s": 66, "fan_speed_rpm": 980, "bearing_temperature_c": 52, "bearing_trip_c": 85}},
+    {"id": "WF-401B", "model_type": "belt_weigh_feeder_v1", "parameters": {"capacity_tph": 42, "belt_speed_m_s": 0.65}},
+    {"id": "CM-401B", "model_type": "closed_circuit_finish_mill_v1", "parameters": {"capacity_tph": 81.6, "motor_current_a": 198, "reference_airflow_m3_s": 63.59999999999999}},
+    {"id": "SP-401B", "model_type": "rotor_separator_v1", "parameters": {"capacity_tph": 81.6, "fines_fraction": 0.56, "rotor_speed_rpm": 880}},
+    {"id": "FN-401B", "model_type": "monitored_process_fan_v1", "parameters": {"airflow_m3_s": 63.59999999999999, "fan_speed_rpm": 980, "bearing_temperature_c": 52, "bearing_trip_c": 85}},
+    {"id": "SL-401", "model_type": "compartment_silo_v1", "parameters": {}},
+    {"id": "FD-501", "model_type": "belt_weigh_feeder_v1", "parameters": {"capacity_tph": 40.8, "belt_speed_m_s": 0.4}},
+    {"id": "FD-502", "model_type": "belt_weigh_feeder_v1", "parameters": {"capacity_tph": 39.6, "belt_speed_m_s": 0.4}},
+    {"id": "PK-501", "model_type": "rotary_bag_packer_v1", "parameters": {"capacity_tph": 45.6, "bag_mass_kg": 50}},
+    {"id": "BC-501", "model_type": "bag_conveyor_v1", "parameters": {"capacity_tph": 48, "belt_speed_m_s": 0.75}},
+    {"id": "LD-501", "model_type": "truck_bag_loader_v1", "parameters": {"capacity_tph": 45.6, "motor_current_a": 28.8}},
+    {"id": "SP-502", "model_type": "bulk_loading_spout_v1", "parameters": {"capacity_tph": 44.4}},
+    {"id": "WS-502", "model_type": "truck_scale_v1", "parameters": {"capacity_tph": 44.4, "truck_target_t": 33.6, "exchange_s": 120}}
+  ],
+  "connections": [
+    {
+      "from": "crusher.outlet",
+      "to": "transfer_conveyor.inlet",
+      "kind": "material"
+    },
+    {
+      "from": "transfer_conveyor.outlet",
+      "to": "stockpile.inlet",
+      "kind": "material"
+    },
+    {
+      "from": "stockpile.outlet",
+      "to": "reclaimer.inlet",
+      "kind": "material"
+    },
+    {
+      "from": "reclaimer.outlet",
+      "to": "feed_bin.inlet",
+      "kind": "material"
+    },
+    {
+      "from": "feed_bin.outlet",
+      "to": "weigh_feeder.inlet",
+      "kind": "material"
+    },
+    {
+      "from": "weigh_feeder.outlet",
+      "to": "drying_mill.inlet",
+      "kind": "material"
+    },
+    {
+      "from": "drying_mill.outlet",
+      "to": "separator.inlet",
+      "kind": "material"
+    },
+    {
+      "from": "separator.outlet",
+      "to": "product_silo.inlet",
+      "kind": "material"
+    },
+    {
+      "from": "product_silo.outlet",
+      "to": "downstream_feeder.inlet",
+      "kind": "material"
+    },
+    {"from": "downstream_feeder.outlet", "to": "preheater.inlet", "kind": "material"},
+    {"from": "preheater.outlet", "to": "precalciner.inlet", "kind": "material"},
+    {"from": "precalciner.outlet", "to": "rotary_kiln.inlet", "kind": "material"},
+    {"from": "rotary_kiln.outlet", "to": "clinker_cooler.inlet", "kind": "material"},
+    {"from": "clinker_cooler.outlet", "to": "clinker_silo.inlet", "kind": "material"},
+    {"from": "preheater.gas_out", "to": "kiln_id_fan.air_in", "kind": "gas"},
+    {"from": "clinker_cooler.heat_out", "to": "rotary_kiln.heat_in", "kind": "heat"},
+    {"from": "rotary_kiln.exhaust_heat_out", "to": "preheater.kiln_heat_in", "kind": "heat"},
+    {"from": "preheater.exhaust_heat_out", "to": "drying_mill.heat_in", "kind": "heat"},
+    {
+      "from": "separator.coarse_out",
+      "to": "drying_mill.recycle_in",
+      "kind": "recycle"
+    },
+    {
+      "from": "process_fan.air_out",
+      "to": "drying_mill.air_in",
+      "kind": "gas"
+    },
+    {"from": "clinker_silo.outlet", "to": "WF-401A.inlet", "kind": "material"},
+    {"from": "WF-401A.outlet", "to": "CM-401A.inlet", "kind": "material"},
+    {"from": "CM-401A.outlet", "to": "SP-401A.inlet", "kind": "material"},
+    {"from": "SP-401A.outlet", "to": "SL-401.inlet_a", "kind": "material"},
+    {"from": "SP-401A.coarse_out", "to": "CM-401A.recycle_in", "kind": "recycle"},
+    {"from": "FN-401A.air_out", "to": "CM-401A.air_in", "kind": "gas"},
+    {"from": "clinker_silo.outlet", "to": "WF-401B.inlet", "kind": "material"},
+    {"from": "WF-401B.outlet", "to": "CM-401B.inlet", "kind": "material"},
+    {"from": "CM-401B.outlet", "to": "SP-401B.inlet", "kind": "material"},
+    {"from": "SP-401B.outlet", "to": "SL-401.inlet_b", "kind": "material"},
+    {"from": "SP-401B.coarse_out", "to": "CM-401B.recycle_in", "kind": "recycle"},
+    {"from": "FN-401B.air_out", "to": "CM-401B.air_in", "kind": "gas"},
+    {"from": "SL-401.outlet_a", "to": "FD-501.inlet", "kind": "material"},
+    {"from": "FD-501.outlet", "to": "PK-501.inlet", "kind": "material"},
+    {"from": "PK-501.outlet", "to": "BC-501.inlet", "kind": "material"},
+    {"from": "BC-501.outlet", "to": "LD-501.inlet", "kind": "material"},
+    {"from": "SL-401.outlet_b", "to": "FD-502.inlet", "kind": "material"},
+    {"from": "FD-502.outlet", "to": "SP-502.inlet", "kind": "material"},
+    {"from": "SP-502.outlet", "to": "WS-502.inlet", "kind": "material"}
+  ],
+  "cement_dispatch": {
+    "clinker_source": "clinker_silo",
+    "silo": "SL-401",
+    "compartments": {
+      "a": {
+        "grade": "A",
+        "capacity_t": 108,
+        "initial_t": 30,
+        "gypsum_per_clinker": 0.045,
+        "additive_per_clinker": 0.02
+      },
+      "b": {
+        "grade": "B",
+        "capacity_t": 108,
+        "initial_t": 30,
+        "gypsum_per_clinker": 0.045,
+        "additive_per_clinker": 0.045
+      }
+    }
+  }
+}

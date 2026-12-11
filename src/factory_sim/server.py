@@ -10,7 +10,7 @@ from time import monotonic, time_ns
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
-from factory_sim.core.config import load_plant, load_scenario
+from factory_sim.core.config import DEFAULT_PLANT_PATH, load_plant, load_scenario
 from factory_sim.core.engine import simulate
 from factory_sim.core.results import build_result
 from factory_sim.core.telemetry import load_tag_config, public_frames
@@ -54,7 +54,7 @@ PAGES = {
 class LiveOperation:
     def __init__(self, thermal_coupling=None, conditioning_enabled=None):
         plant, self.assets = load_plant(
-            CONFIGS / "model_types", CONFIGS / "plants/bulk_material_line.json",
+            CONFIGS / "model_types", ROOT / DEFAULT_PLANT_PATH,
         )
         if thermal_coupling is not None:
             plant["thermal_coupling"]["enabled"] = thermal_coupling
@@ -127,7 +127,7 @@ class ExplorerHandler(BaseHTTPRequestHandler):
     def simulation(self, scenario, faults=(), ground_truth=None, thermal_coupling=None,
                    conditioning_enabled=None):
         return build_result(
-            CONFIGS / "model_types", CONFIGS / "plants/bulk_material_line.json",
+            CONFIGS / "model_types", ROOT / DEFAULT_PLANT_PATH,
             CONFIGS / "scenarios" / f"{scenario}.json", faults, ground_truth, thermal_coupling, conditioning_enabled,
         )
 

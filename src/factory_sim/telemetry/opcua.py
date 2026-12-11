@@ -6,6 +6,7 @@ import logging
 from collections import defaultdict
 from datetime import UTC, datetime
 from math import isfinite
+from os import getenv
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import urlopen
@@ -15,6 +16,7 @@ from asyncua import Server, ua
 
 
 NAMESPACE = "urn:cement-factory-sim:telemetry"
+CLONE_NAMESPACE = "urn:cement-factory-sim:telemetry:factory-02"
 STALE_AFTER_S = 10
 DEFAULTS = {ua.VariantType.Boolean: False, ua.VariantType.String: "", ua.VariantType.Double: 0.0}
 
@@ -40,8 +42,8 @@ async def write_sample(node, value, kind, timestamp=None, status=ua.StatusCodes.
     await node.write_value(ua.DataValue(ua.Variant(value, kind), ua.StatusCode(status), timestamp))
 
 
-async def build_nodes(server, topics, catalog):
-    namespace = await server.register_namespace(NAMESPACE)
+async def build_nodes(server, topics, catalog, prefix="factory", namespace_uri=NAMESPACE):
+    namespace = await server.register_namespace(namespace_uri)
     objects = {"": server.nodes.objects}
     equipment = {}
     tags = defaultdict(list)
@@ -49,7 +51,7 @@ async def build_nodes(server, topics, catalog):
         tags[tag["device_id"]].append(tag)
     for path, devices in topics.items():
         for device in devices:
-            topic = f"factory/{path}/{device}"
+            topic = f"{prefix}/{path}/{device}"
             parent = ""
             for name in topic.split("/"):
                 branch = f"{parent}/{name}" if parent else name
@@ -81,9 +83,9 @@ async def update_device(variables, payload, status=ua.StatusCodes.Good):
         await write_sample(node, value, kind, timestamp, status)
 
 
-def read_snapshot():
+def read_snapshot(explorer):
     try:
-        with urlopen("http://demo:8000/api/live-telemetry", timeout=5) as response:
+        with urlopen(f"{explorer}/api/live-telemetry", timeout=5) as response:
             return json.load(response)
     except HTTPError as error:
         if error.code != 404:
@@ -91,8 +93,8 @@ def read_snapshot():
         return None
 
 
-async def seed_values(equipment):
-    frame = await asyncio.to_thread(read_snapshot)
+async def seed_values(equipment, explorer):
+    frame = await asyncio.to_thread(read_snapshot, explorer)
     if frame is None:
         return
     timestamp = frame["session_started_ms"] + max(0, frame["time_s"] - 1) * 1000
@@ -117,11 +119,18 @@ async def main():
     topics = json.loads(Path("equipment-topics.json").read_text(encoding="utf-8"))
     catalog = json.loads(Path("equipment_tags.json").read_text(encoding="utf-8"))
     equipment = await build_nodes(server, topics, catalog)
+    sources = [("http://demo:8000", equipment)]
+    filters = [("factory/+/+/+/+", 1)]
+    if clone_url := getenv("CLONE_EXPLORER_URL"):
+        clone_equipment = await build_nodes(server, topics, catalog, "factory-02", CLONE_NAMESPACE)
+        sources.append((clone_url, clone_equipment))
+        filters.append(("factory-02/+/+/+/+", 1))
+        equipment = {**equipment, **clone_equipment}
 
     loop = asyncio.get_running_loop()
     pending = asyncio.Queue()
     broker = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-    broker.on_connect = lambda client, *_: client.subscribe("factory/+/+/+/+", qos=1)
+    broker.on_connect = lambda client, *_: client.subscribe(filters)
     broker.on_message = lambda _client, _data, message: loop.call_soon_threadsafe(
         pending.put_nowait, (message.topic, message.payload)
     )
@@ -133,10 +142,11 @@ async def main():
         logger.info("OPC UA ready with %d equipment and %d tags",
                     len(equipment), sum(map(len, equipment.values())))
         try:
-            try:
-                await seed_values(equipment)
-            except (OSError, ValueError, KeyError) as error:
-                logger.warning("Could not load the last Explorer snapshot: %s", error)
+            for explorer, devices in sources:
+                try:
+                    await seed_values(devices, explorer)
+                except (OSError, ValueError, KeyError) as error:
+                    logger.warning("Could not load the last Explorer snapshot from %s: %s", explorer, error)
             while True:
                 try:
                     topic, raw = await asyncio.wait_for(pending.get(), timeout=1)

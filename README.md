@@ -168,12 +168,36 @@ Bảng thiết bị lưu giá trị số trong `reading`, trạng thái chữ tr
 
 Supertable `cement.alarms` lưu lịch sử chuyển trạng thái cảnh báo và phản hồi trip. Các bảng con có tên theo zone, line và thiết bị, ví dụ `alarm_z02_l01_cf_301`. Cột `active` là `true` lúc phát sinh và `false` lúc trở về bình thường. Các mẫu liên tiếp cùng trạng thái không tạo thêm sự kiện. Truy vấn lịch sử có thể lọc theo `zone_id`, `line_id`, `process_id`, `device_id` và `session_id`.
 
-Giao diện TDengine (taosExplorer) mở tại http://localhost:6060 với tài khoản mặc định `root` / `taosdata`. Đổi cổng bằng biến `TDENGINE_UI_PORT`. Mosquitto và các cổng cơ sở dữ liệu TDengine chỉ dùng trong mạng Compose. Grafana mở trên localhost, đổi cổng bằng biến `GRAFANA_PORT`. Lần chạy đầu cần mạng để tải plugin nguồn dữ liệu TDengine. Lịch sử TDengine và cấu hình Grafana nằm trong các volume riêng.
+Giao diện TDengine (taosExplorer) mở tại http://localhost:6060 với tài khoản mặc định `root` / `taosdata`. Đổi cổng bằng biến `TDENGINE_UI_PORT`. Các cổng cơ sở dữ liệu TDengine dùng trong mạng Compose. Mosquitto mở trên localhost, đổi cổng bằng biến MQTT_PORT. Grafana mở trên localhost, đổi cổng bằng biến `GRAFANA_PORT`. Lần chạy đầu cần mạng để tải plugin nguồn dữ liệu TDengine. Lịch sử TDengine và cấu hình Grafana nằm trong các volume riêng.
 
 ```powershell
 docker compose --profile telemetry stop
 docker compose --profile telemetry start
 ```
+
+## Telemetry của cement-factory-demo-02
+
+```powershell
+docker compose --profile telemetry --profile demo-02 up -d --build cement-factory-demo-02 opcua
+```
+
+| Giao thức | Kết nối mặc định | Địa chỉ dữ liệu bản sao |
+| --- | --- | --- |
+| MQTT | `mqtt://127.0.0.1:1883` | Topic `factory-02/#`, ví dụ `factory-02/Z01/L01/P01/CR-101` |
+| OPC UA | `opc.tcp://127.0.0.1:4840/telemetry/` | `Objects → factory-02`, namespace URI `urn:cement-factory-sim:telemetry:factory-02` |
+
+Hai nhà máy dùng chung Mosquitto và OPC UA server, với topic và namespace riêng. Tra namespace index qua URI để đọc node theo mã tag, ví dụ `CR-101.main_motor.current_a`. Các cổng host chỉ mở trên loopback và có thể đổi qua `MQTT_PORT` và `OPCUA_PORT`. Bridge lưu lịch sử nhà máy gốc vào TDengine theo topic `factory/#`.
+
+## Truy cập từ máy khác trong LAN
+
+Trên máy chạy Docker, đặt `CEMENT_FACTORY_LAN_IP` thành IPv4 của card mạng LAN. Ví dụ trên Windows PowerShell:
+
+```powershell
+$env:CEMENT_FACTORY_LAN_IP = Read-Host 'IPv4 LAN của máy chạy Docker'
+docker compose -f compose.yaml -f compose.lan.yaml --profile telemetry --profile demo-02 up -d cement-factory-demo-02 opcua
+```
+
+Cho phép TCP inbound trên card mạng LAN từ subnet nội bộ qua các cổng 8000, 8001, 1883 và 4840. Từ máy đọc dữ liệu, thay `127.0.0.1` bằng IP LAN trong địa chỉ Explorer, MQTT và OPC UA. Dùng lại các topic MQTT và namespace OPC UA của từng nhà máy.
 
 ## Đọc telemetry qua OPC UA
 
