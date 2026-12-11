@@ -77,6 +77,10 @@ header{background:#131a21;border-bottom:1px solid var(--line);padding:12px 18px;
 .line-pid .pid-equipment{text-anchor:middle}
 .line-pid .pid-sheet-link{cursor:pointer}
 .line-pid>text{pointer-events:none}
+.line-pid .pid-stage-band{fill:#1b283330;stroke:#405164;stroke-dasharray:7 6}
+.line-pid.pid-summary .pid-instrument,.line-pid.pid-summary [data-pid-value]{font-size:16px}
+.line-pid.pid-summary .pid-equipment>.pid-label{font-size:16px;pointer-events:none}
+.line-pid.pid-summary [data-pid-trip]>text{font-size:13px}
 .line-pid .pid-sheet-link:focus-visible .pid-symbol{stroke:var(--text);stroke-width:3}
 .pid-key.crusher-gas{border-color:#a4cbdf}
 .line-pid .pid-duct{fill:none}
@@ -1344,6 +1348,52 @@ function updatePidDemo() {
 /* Line 1 P&ID data. Each coordinate is in sheet units. */
 const pidRevision = 'Rev A · 2026-12-11';
 const linePidSheets = {
+  Summary:{
+    title:'Line 1 · Rev B', revision:'Rev B · 2026-12-11', size:[1240,548], summary:true,
+    bands:[
+      [177,73,219,427,'P01 · Đập'],[400,73,125,427,'P02 · Vận chuyển'],
+      [529,73,183,427,'P03 · Lưu trữ'],[716,73,339,427,'P04 · Thu hồi và cấp phễu']
+    ],
+    equipment:[
+      ['AF-101','feeder',222,285,true,'Máy cấp liệu tấm xích',49,'P01',0,.52],
+      ['CR-101','crusher',335,285,false,'Máy đập rotor',57,'P01',0,.5],
+      ['CR-101-M1','motor',335,399,false,'Motor truyền động trực tiếp',35,'P01',0,.59],
+      ['BC-101','belt',461,285,false,'Băng tải chính',49,'P02',0,.29],
+      ['SK-101','stacker',565,285,true,'Máy rải liệu chevron',49,'P03',0,.48],
+      ['ST-101','pile',669,269,false,'Kho đồng nhất ST-101',65,'P03',0,.51],
+      ['RC-101','reclaimer',761,285,false,'Máy rút liệu cầu cào',49,'P04',0,.52],
+      ['BC-102','belt',874,285,true,'Băng thu hồi',49,'P04',0,.29],
+      ['BN-101','bin',999,285,false,'Phễu trung gian',49,'P04',0,.52]
+    ],
+    routes:[
+      ['material','M164 285H187',true],['material','M257 285H296',true],
+      ['material','M374 285H410',true],['material','M512 285H540',true],
+      ['material','M592 285H629',true],['material','M709 285H728',true],
+      ['material','M794 285H823',true],['material','M925 285H967',true],['material','M1031 285H1075',true],
+      ['shaft','M335 318V380'],
+      ['sense','M361 141H386V245H335V252M487 141H502V250H461V280M695 141H709V232H669V251M787 141H802V247H761V269M1025 141H1041V242H999V257'],
+      ['electric','M309 141H189V413H222V419',true,true],['electric','M222 471V483H183V309H222V296',true,true],
+      ['electric','M973 141H939V421H999',true,true],['electric','M999 473V485H754V310',true,true]
+    ],
+    connectors:[['feed',null,13,285,'Nguyên liệu|Đá vôi / đất sét'],['outlet',null,1075,285,'Đến WF-201']],
+    points:[
+      {code:'II-1015',x:335,y:141,dcs:true,label:'Tải motor máy đập',tag:'CR-101.main_motor.current_a',alarms:{H:'IAH'},
+        companionTag:'CR-101.main_motor.power_kw',companionCode:'JI-1015'},
+      {code:'WIT-1022',x:461,y:141,label:'Sản lượng băng tải',tag:'BC-101.belt_scale.measured_flow_tph'},
+      {code:'LI-1051',x:669,y:141,dcs:true,label:'Mức kho ST-101',tag:'ST-101.level_sensor.measured_level_fraction'},
+      {code:'WIT-1062',x:761,y:141,label:'Lưu lượng rút liệu',tag:'RC-101.reclaim_belt_scale.flow_tph'},
+      {code:'LI-1081',x:999,y:141,dcs:true,label:'Mức phễu BN-101',tag:'BN-101.level_sensor.measured_level_fraction'},
+      {code:'SIC-1001',x:222,y:445,dcs:true,label:'Tốc độ AF-101 theo II-1015',hold:true},
+      {code:'LIC-1086',x:999,y:447,dcs:true,label:'Tốc độ RC-101 theo LI-1081',hold:true}
+    ],
+    trips:[
+      {code:'I-1010',x:372,y:353,tag:'CR-101.trip_feedback',reasons:['motor_overcurrent','low_oil_pressure','motor_overtemperature','bearing_overtemperature'],description:'Bảo vệ motor CR-101'},
+      {code:'I-1020',x:461,y:378,tag:'BC-101.trip_feedback',reasons:['belt_misalignment'],description:'Trip lệch băng sau 15 s'},
+      {code:'I-1060',x:761,y:370,tag:'RC-101.trip_feedback',reasons:['reclaimer_overload','reclaimer_travel_stall'],description:'Trip kẹt xích hoặc kẹt cầu'}
+    ],
+    capacities:['ST-101','BN-101'],
+    notes:['HOLD = chưa mô phỏng.','Chọn thiết bị để mở sheet chi tiết Rev A.']
+  },
 
   P01:{
     title:'Tiếp nhận và đập', size:[1200,720], faultAsset:'CR-101',
@@ -1584,11 +1634,14 @@ function pidSheetSvg(id,sheet) {
   const routes=(sheet.routes || []).map(([kind,path,arrow,hold])=>
     '<path class="pid-'+kind+(hold?' pid-hold-route':'')+'" d="'+path+'"'+
     (arrow?' marker-end="url(#line-pid-'+kind+')"':'')+'/>').join('');
-  const equipment=(sheet.equipment || []).map(([code,kind,x,y,hold=false,description='',dy,target,dx=0])=>
+  const bands=(sheet.bands || []).map(([x,y,w,h,label])=>
+    '<rect class="pid-stage-band" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6"/>'+
+    pidLabel(x+w/2,y-14,label,'pid-small')).join('');
+  const equipment=(sheet.equipment || []).map(([code,kind,x,y,hold=false,description='',dy,target,dx=0,scale=1])=>
     '<g transform="translate('+x+' '+y+')" data-pid-equipment="'+code+'" class="pid-equipment'+(hold?' pid-hold':'')+
     (target?' pid-sheet-link':'')+'"'+(target?' data-pid-sheet="'+target+'" tabindex="0" role="link" aria-label="'+esc(code+' · '+description)+'"':'')+'>'+
     '<title>'+esc([code,description,hold?'HOLD · chưa mô phỏng':''].filter(Boolean).join(' · '))+'</title>'+
-    '<g class="pid-symbol">'+pidShapes[kind]+'</g>'+
+    '<g class="pid-symbol" transform="scale('+scale+')">'+pidShapes[kind]+'</g>'+
     pidLabel(dx,dy ?? (kind==='crusher'?-76:kind==='bin'?75:kind==='pile'?57:kind==='belt'?37:48),code)+
     (hold?pidLabel(0,(dy ?? (kind==='belt'?37:48))+16,'HOLD','pid-small'):'')+'</g>').join('');
   const connectors=(sheet.connectors || []).map(([key,target,x,y,label])=>
@@ -1600,16 +1653,17 @@ function pidSheetSvg(id,sheet) {
     '<g class="pid-trip-node'+(tag?'':' pid-hold')+'" transform="translate('+x+' '+y+')"'+
     (tag?' data-pid-trip="'+tag+'" data-pid-solver="'+reasons.join(' ')+'"':'')+'>'+
     '<title>'+esc(description)+(tag?' · '+tag:' · HOLD · chưa mô phỏng')+'</title>'+
-    '<path d="M0 -24L24 0 0 24 -24 0Z"/>'+pidLabel(0,5,'I')+pidLabel(0,41,code,'pid-small')+
-    (tag?'<text y="57" class="pid-small" data-pid-trip-value>—</text>':pidLabel(0,57,'HOLD','pid-small'))+'</g>').join('');
+    (sheet.summary?'<path d="M0 -15L15 0 0 15 -15 0Z"/>':'<path d="M0 -24L24 0 0 24 -24 0Z"/>')+
+    pidLabel(0,5,'I')+pidLabel(0,sheet.summary?31:41,code,'pid-small')+
+    (tag?'<text y="'+(sheet.summary?48:57)+'" class="pid-small" data-pid-trip-value>—</text>':pidLabel(0,57,'HOLD','pid-small'))+'</g>').join('');
   const labels=(sheet.labels || []).map(([x,y,label])=>pidLabel(x,y,label,'pid-small')).join('');
   const capacity=sheet.capacity?'<text x="'+sheet.capacity[1]+'" y="'+sheet.capacity[2]+
     '" text-anchor="middle" class="pid-small" data-pid-capacity="'+sheet.capacity[0]+'">—</text>':'';
   const [width,height]=sheet.size || [1200,635];
-  return '<svg id="diagram" class="line-pid" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="'+esc(sheet.title)+'">'+defs+
-    (sheet.legend?pidLegendDrawing():routes+equipment+connectors+labels+capacity+trips+'<g data-pid-points></g>')+
+  return '<svg id="diagram" class="line-pid'+(sheet.summary?' pid-summary':'')+'" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="'+esc(sheet.title)+'">'+defs+
+    (sheet.legend?pidLegendDrawing():bands+routes+equipment+connectors+labels+capacity+trips+'<g data-pid-points></g>')+
     '<path class="pid-sense" d="M24 '+(height-51)+'H'+(width-24)+'"/>'+
-    pidLabel(width/2,height-23,'Cement Factory Simulator  ·  Z01–L01  ·  '+id+'  ·  '+pidRevision,'pid-small')+'</svg>';
+    pidLabel(width/2,height-23,'Cement Factory Simulator  ·  Z01–L01  ·  '+(sheet.summary?'Tổng hợp':id)+'  ·  '+(sheet.revision || pidRevision),'pid-small')+'</svg>';
 }
 
 function pidLegendDrawing() {
@@ -1639,7 +1693,7 @@ function renderPid(id='Overview') {
   $('toolbar').hidden=false;
   $('toolbar').innerHTML='<button data-action="zoom-out" aria-label="Thu nhỏ">−</button><button data-action="zoom-in" aria-label="Phóng to">+</button>'+
     '<button data-action="reset">Đặt lại góc nhìn</button><select id="switch-pid-sheet" aria-label="Chọn bản vẽ P&amp;ID">'+
-    ['Overview','Legend','P01','P02','P03','P04'].map(key=>'<option value="'+key+'">'+
+    ['Summary','Overview','Legend','P01','P02','P03','P04'].map(key=>'<option value="'+key+'">'+
       (key.startsWith('P')?key+' · ':'')+esc(linePidSheets[key].title)+'</option>').join('')+
     '</select>'+link(factory,'Sơ đồ nhà máy');
   $('switch-pid-sheet').value=id;
@@ -1650,6 +1704,7 @@ function renderPid(id='Overview') {
   $('legend').innerHTML=pidLineKeys.map(([key,label])=>'<span><i class="pid-key '+key+'"></i>'+esc(label)+'</span>').join('');
   $('canvas-notes').innerHTML='<section id="pid-content" class="pid-content">'+
     (sheet.capacity?'<p data-pid-capacity="'+sheet.capacity[0]+'">—</p>':'')+
+    (sheet.capacities?'<p>'+sheet.capacities.map(code=>'<span data-pid-capacity="'+code+'">—</span>').join(' · ')+'</p>':'')+
     (sheet.notes || []).map(note=>'<p class="muted">'+esc(note)+'</p>').join('')+
     (sheet.points?.length?'<div id="pid-point-detail" class="pid-point-detail" aria-live="polite">Chọn một bong bóng để xem tag và ngưỡng alarm.</div>':'')+
     (sheet.readings?'<section><h3>Hành trình cầu và giàn cào RC-101</h3><dl class="pid-readings">'+
@@ -1679,7 +1734,7 @@ function renderPid(id='Overview') {
   $('app').querySelectorAll('.nav-item[aria-current]').forEach(button=>button.removeAttribute('aria-current'));
   $('open-pid').setAttribute('aria-current','true');
   updatePidDemo();
-  if (sheet.capacity) readPidPlant();
+  if (sheet.capacity || sheet.capacities) readPidPlant();
 }
 
 function mountPidPoints(drawing,pointsData) {
