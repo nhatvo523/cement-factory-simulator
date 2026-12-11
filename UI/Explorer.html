@@ -1630,6 +1630,41 @@ const linePidSheets = {
     notes:['Trượt băng và tắc máng làm giảm lưu lượng. Tắc hoàn toàn hiển thị BLOCKED; không có trip zero-speed.',
       'I-1020 và ZS-1023 dùng hai kênh phản hồi riêng. Cả hai xuất phát từ fault lệch băng nội bộ.']
   },
+
+  P03:{
+    title:'Lưu trữ và phối trộn sơ bộ', capacity:'ST-101', faultAsset:'ST-101',
+    equipment:[
+      ['SK-101','stacker',349,321,true,'Máy rải liệu chevron',53],
+      ['ST-101A','pile',597,257,true,'Đống A chỉ là cấu hình minh họa',57],
+      ['ST-101B','pile',597,425,true,'Đống B chỉ là cấu hình minh họa',57]
+    ],
+    routes:[
+      ['material','M169 321H313',true],['material','M406 310H477V287H519',true,true],
+      ['material','M477 310V455H519',true,true],['material','M675 287H754V362H1028',true,true],
+      ['material','M675 455H754V362',false,true],
+      ['sense','M274 281V321H313M392 256V282M277 423V348H313M631 169V221H597'],
+      ['electric','M657 143H749V149H802',true],['electric','M854 149H928',true],['electric','M980 149H1051',true],
+      ['electric','M322 500H242V337H313',true,true],['electric','M502 512H477V455',true,true]
+    ],
+    connectors:[['L1-23','P02',18,321,'L1-23 · Từ BC-101'],['L1-34','P04',1028,362,'L1-34 · Đến RC-101']],
+    labels:[[731,235,'ST-101 · Một kho mô phỏng'],[915,326,'Mức và dung tích dùng chung cho A/B'],
+      [930,420,'Khóa nhận liệu · mức cao giả khi bật interlock'],[930,441,'hoặc lỗi truyền động stacker; đầy kho giới hạn nhập']],
+    points:[
+      {code:'ZT-1041',x:274,y:255,label:'Vị trí di chuyển stacker',hold:true},
+      {code:'ZT-1042',x:392,y:230,label:'Chiều cao cần stacker',hold:true},
+      {code:'ZS-1043',x:277,y:449,label:'Tiếp điểm cuối hành trình stacker',hold:true},
+      {code:'LT-1051',x:631,y:143,side:-1,label:'Mức liệu chung ST-101',tag:'ST-101.level_sensor.measured_level_fraction'},
+      {code:'LI-1051',x:828,y:149,dcs:true,label:'Mức liệu ST-101 trên DCS',tag:'ST-101.level_sensor.measured_level_fraction',alarms:{L:'LAL',LL:'LALL',H:'LAH',HH:'LAHH'}},
+      {code:'LSH-1052',x:954,y:149,dcs:true,label:'Tiếp điểm DCS mức cao ≥90%',tag:'ST-101.level_high_switch'},
+      {code:'LSL-1053',x:1077,y:149,dcs:true,label:'Tiếp điểm DCS mức thấp ≤10%',tag:'ST-101.level_low_switch'}
+    ],
+    trips:[
+      {code:'I-1040',x:346,y:500,description:'Đảo chiều stacker ở cuối hành trình'},
+      {code:'I-1050',x:526,y:512,description:'Đống đầy → chuyển đống A/B'}
+    ],
+    notes:['ST-101 được mô phỏng là một kho. A/B minh họa hai đống cùng dùng số đo mức, alarm và dung tích của ST-101.',
+      'Chuyển đống A/B là logic HOLD. Solver khóa nhận liệu khi có mức cao giả với high_level_interlock bật hoặc lỗi truyền động stacker; kho đầy giới hạn lượng nhập.']
+  },
   Legend:{title:'Ký hiệu P&ID Line 1', legend:true}
 };
 
