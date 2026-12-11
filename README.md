@@ -128,6 +128,14 @@ Phiên live nằm trong RAM và mất khi dừng container. `docker compose down
 
 Tham khảo quy trình sản xuất xi măng Portland trong [EPA AP-42, mục 11.6 (PDF)](https://www.epa.gov/system/files/documents/2025-02/c11s06_final_2-2025_0.pdf).
 
+## Revision bản vẽ P&ID
+
+Trong Explorer, chọn **P&ID** rồi chọn một trong bốn công đoạn của Line 1 hoặc mở **Legend**.
+
+| Bản vẽ | Revision | Ngày | Commit nội dung |
+| --- | --- | --- | --- |
+| Z01–L01, Legend và P01–P04 | Rev A | 2026-12-11 | `8d2b2c3` |
+
 ## Phạm vi mô hình
 
 - Mô phỏng dây chuyền xi măng Portland **phương pháp khô**, từ tiếp nhận nguyên liệu, nghiền sấy và nung clinker đến nghiền xi măng, đóng bao và xuất rời.
