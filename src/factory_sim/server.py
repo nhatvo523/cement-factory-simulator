@@ -185,6 +185,18 @@ class ExplorerHandler(BaseHTTPRequestHandler):
         if url.path in PAGES:
             path, content_type = PAGES[url.path]
             self.send_content(200, (ROOT / path).read_bytes(), content_type)
+        elif url.path == "/api/pid/line-1":
+            try:
+                plant, assets = load_plant(CONFIGS / "model_types", ROOT / DEFAULT_PLANT_PATH)
+                capacities = {
+                    tag: assets[asset]["parameters"]["capacity_t"]
+                    for tag, asset in (("ST-101", "stockpile"), ("BN-101", "feed_bin"))
+                    if "capacity_t" in assets.get(asset, {}).get("parameters", {})
+                }
+                self.send_json(200, {"plant_id": plant["id"], "capacities_t": capacities})
+            except (OSError, ValueError, KeyError) as error:
+                self.log_error("P&ID plant metadata unavailable: %s", error)
+                self.send_json(500, {"error": "P&ID plant metadata unavailable"})
         elif url.path == "/api/live-telemetry":
             advance = parse_qs(url.query).get("advance") == ["1"]
             with self.live_lock:

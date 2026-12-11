@@ -70,6 +70,14 @@ header{background:#131a21;border-bottom:1px solid var(--line);padding:12px 18px;
 .crusher-pid{--crusher-signal:#83baff;--crusher-oil:#83d5bb;--crusher-bad:#d4a1ff}
 .crusher-pid .pid-material{stroke-width:4}
 .crusher-pid .pid-sense,.crusher-pid .pid-electric,.crusher-pid .pid-oil{fill:none;stroke-width:1.4}
+.crusher-pid .pid-shaft,.crusher-pid .pid-gas{fill:none;stroke:var(--muted);stroke-width:2}
+.crusher-pid{--pid-gas:#a4cbdf}
+.crusher-pid .pid-gas{stroke:var(--pid-gas)}
+.crusher-pid .pid-hold-route{stroke-dasharray:5 4}
+.crusher-pid .pid-equipment{text-anchor:middle}
+.crusher-pid .pid-sheet-link{cursor:pointer}
+.crusher-pid .pid-sheet-link:focus-visible .pid-symbol{stroke:var(--text);stroke-width:3}
+.pid-key.crusher-gas{border-color:#a4cbdf}
 .crusher-pid .pid-duct{fill:none}
 .crusher-pid .pid-electric{stroke:var(--crusher-signal);stroke-dasharray:6 4}
 .crusher-pid .pid-oil{stroke:var(--crusher-oil)}
@@ -1522,6 +1530,157 @@ function updatePidDemo() {
   updateCrusherPid();
 }
 
+
+/* Line 1 P&ID data. Each coordinate is in sheet units. */
+const pidRevision = 'Rev A · 2026-12-11';
+const linePidSheets = {
+  Legend:{title:'Ký hiệu P&ID Line 1', legend:true}
+};
+
+const pidShapes = {
+  feeder:'<rect x="-67" y="-21" width="134" height="42" rx="4"/><path d="M-52 10H52M-40 -10V10M-20 -10V10M0 -10V10M20 -10V10M40 -10V10"/>',
+  crusher:'<path d="M-78 -65H78L59 65H-59Z"/><circle r="30"/><path d="M-30 0H30M0 -30V30M-21 -21L21 21M21 -21L-21 21M-82 -4V8Q-72 25 -62 8V-4M62 -4V8Q72 25 82 8V-4"/>',
+  motor:'<circle r="32"/><text y="6" class="pid-label">M</text>',
+  box:'<rect x="-55" y="-22" width="110" height="44" rx="4"/>',
+  filter:'<rect x="-50" y="-25" width="100" height="50"/><path d="M-25 -12V12M0 -12V12M25 -12V12"/>',
+  fan:'<circle r="23"/><path d="M-10 10L0 -13 10 10Z"/>',
+  valve:'<circle r="18"/><path d="M-13 0H13M0 -13V13"/>',
+  belt:'<rect x="-175" y="-15" width="350" height="30" rx="15"/><circle cx="-160" r="12"/><circle cx="160" r="12"/>',
+  stacker:'<path d="M-55 27H46M-36 27V-11L57 -39V-20L-20 10V27"/>',
+  pile:'<path d="M-78 30L0 -35 78 30Z M-82 34H82"/>',
+  reclaimer:'<path d="M-63 25V-30H63V25M-63 -15H63M-44 14L-15 -10M-4 14L25 -10M35 14L58 -7"/>',
+  bin:'<path d="M-62 -53H62V19L21 54H-21L-62 19Z"/>'
+};
+
+const pidLineKeys = [
+  ['material','Dòng vật liệu'],['crusher-electric','Tín hiệu điện'],['crusher-gas','Khí bụi'],
+  ['crusher-oil','Dầu bôi trơn'],['','Đường process instrument'],['crusher-field','Thiết bị trường'],
+  ['crusher-dcs','DCS/PLC'],['crusher-trip','Liên động'],['crusher-hold','HOLD · chưa mô phỏng']
+];
+
+let activeLinePid='', pidPlantMetadata, pidPlantLoading;
+function readPidPlant() {
+  if (location.protocol==='file:' || pidPlantLoading || pidPlantMetadata) return;
+  pidPlantLoading=fetch('/api/pid/line-1').then(response=>{
+    if (!response.ok) throw Error(response.status);
+    return response.json();
+  }).then(metadata=>{
+    pidPlantMetadata=metadata;
+  }).catch(()=>{
+    pidPlantMetadata={};
+  }).finally(updatePidCapacities);
+}
+function updatePidCapacities() {
+  for (const node of document.querySelectorAll('[data-pid-capacity]')) {
+    const tonnes=pidPlantMetadata?.capacities_t?.[node.dataset.pidCapacity];
+    node.textContent=Number.isFinite(tonnes)?tonnes.toLocaleString('vi-VN')+' t':
+      location.protocol==='file:'?'— · Cần máy chủ Explorer':pidPlantMetadata?'— · Cấu hình không khả dụng':'Đang tải…';
+  }
+}
+
+function pidLabel(x,y,label,extra='') {
+  return '<text x="'+x+'" y="'+y+'" class="pid-label '+extra+'" text-anchor="middle">'+esc(label)+'</text>';
+}
+function pidSheetSvg(id,sheet) {
+  const marker=(name,color)=>'<marker id="line-pid-'+name+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="'+color+'"/></marker>';
+  const defs='<defs>'+marker('material','var(--material)')+marker('electric','var(--crusher-signal)')+
+    marker('oil','var(--crusher-oil)')+marker('gas','var(--pid-gas)')+'</defs>';
+  const routes=(sheet.routes || []).map(([kind,path,arrow,hold])=>
+    '<path class="pid-'+kind+(hold?' pid-hold-route':'')+'" d="'+path+'"'+
+    (arrow?' marker-end="url(#line-pid-'+kind+')"':'')+'/>').join('');
+  const equipment=(sheet.equipment || []).map(([code,kind,x,y,hold=false,description='',dy])=>
+    '<g transform="translate('+x+' '+y+')" data-pid-equipment="'+code+'" class="pid-equipment'+(hold?' pid-hold':'')+'">'+
+    '<title>'+esc([code,description,hold?'HOLD · chưa mô phỏng':''].filter(Boolean).join(' · '))+'</title>'+
+    '<g class="pid-symbol">'+pidShapes[kind]+'</g>'+
+    pidLabel(0,dy ?? (kind==='crusher'?-76:kind==='bin'?75:kind==='pile'?57:kind==='belt'?37:48),code)+
+    (hold?pidLabel(0,(dy ?? (kind==='belt'?37:48))+16,'HOLD','pid-small'):'')+'</g>').join('');
+  const connectors=(sheet.connectors || []).map(([key,target,x,y,label])=>
+    '<g class="pid-connector'+(target?' pid-sheet-link':'')+'" transform="translate('+x+' '+y+')" data-pid-connector="'+key+'"'+
+    (target?' data-pid-sheet="'+target+'" tabindex="0" role="link" aria-label="'+esc(label)+'"':'')+'>'+
+    '<path class="pid-symbol" d="M0 -20H131L151 0 131 20H0Z"/>'+pidLabel(69,5,label,'pid-small')+'</g>').join('');
+  const trips=(sheet.trips || []).map(({code,x,y,tag,reasons,description})=>
+    '<g class="pid-trip-node'+(tag?'':' pid-hold')+'" transform="translate('+x+' '+y+')"'+
+    (tag?' data-pid-trip="'+tag+'" data-pid-solver="'+reasons.join(' ')+'"':'')+'>'+
+    '<title>'+esc(description)+(tag?' · '+tag:' · HOLD · chưa mô phỏng')+'</title>'+
+    '<path d="M0 -24L24 0 0 24 -24 0Z"/>'+pidLabel(0,5,'I')+pidLabel(0,41,code,'pid-small')+
+    (tag?'<text y="57" class="pid-small" data-pid-trip-value>—</text>':pidLabel(0,57,'HOLD','pid-small'))+'</g>').join('');
+  const labels=(sheet.labels || []).map(([x,y,label])=>pidLabel(x,y,label,'pid-small')).join('');
+  const [width,height]=sheet.size || [1200,635];
+  return '<svg id="diagram" class="crusher-pid" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="'+esc(sheet.title)+'">'+defs+
+    (sheet.legend?pidLegendDrawing():routes+equipment+connectors+labels+trips+'<g data-crusher-points></g>')+
+    '<path class="pid-sense" d="M24 '+(height-51)+'H'+(width-24)+'"/>'+
+    pidLabel(width/2,height-23,'Cement Factory Simulator  ·  Z01–L01  ·  '+id+'  ·  '+pidRevision,'pid-small')+'</svg>';
+}
+
+function pidLegendDrawing() {
+  const equipment=[['feeder','Cấp liệu'],['crusher','Máy đập rotor'],['belt','Băng tải'],['stacker','Stacker'],
+    ['pile','Đống liệu'],['reclaimer','Cầu cào'],['bin','Phễu trung gian'],['filter','Lọc túi'],['motor','Motor']];
+  return '<g class="pid-equipment">'+equipment.map(([kind,label],i)=>
+    '<g transform="translate('+(120+(i%5)*240)+' '+(110+Math.floor(i/5)*155)+')">'+
+    '<g class="pid-symbol" transform="scale(.52)">'+pidShapes[kind]+'</g>'+pidLabel(0,58,label)+'</g>').join('')+'</g>'+
+    pidLabel(600,395,'ISA-5.1 · Đo lường và điều khiển    |    ISO 10628-2 · Ký hiệu thiết bị')+
+    pidLabel(600,435,'I dòng điện · J công suất · L mức · P áp suất · S tốc độ · T nhiệt độ · V rung · W cân/lưu lượng · X dò kim loại · Z vị trí','pid-small')+
+    pidLabel(600,465,'T truyền tín hiệu · I hiển thị · C điều khiển · S công tắc · A alarm · D chênh lệch · H cao · L thấp','pid-small')+
+    pidLabel(600,505,'Loop 4 chữ số theo thiết bị. Hậu tố A/B chỉ các phần tử trong cùng loop. HOLD dùng viền đứt.','pid-small')+
+    '<g transform="translate(270 550)" class="pid-point"><circle class="pid-symbol" r="18"/>'+pidLabel(85,5,'Thiết bị trường','pid-small')+'</g>'+
+    '<g transform="translate(540 550)" class="pid-point"><rect class="pid-symbol" x="-18" y="-18" width="36" height="36"/><circle class="pid-symbol" r="18"/><path class="pid-dcs-crossbar" d="M-18 0H18"/>'+pidLabel(77,5,'DCS/PLC','pid-small')+'</g>'+
+    '<g transform="translate(800 550)" class="pid-trip-node"><path d="M0 -18L18 0 0 18 -18 0Z"/>'+pidLabel(0,5,'I')+pidLabel(78,5,'Liên động','pid-small')+'</g>';
+}
+
+function renderLinePid(id) {
+  const sheet=linePidSheets[id];
+  activeLinePid=id;
+  simulation.asset=null;
+  camera=null;
+  const [width,height]=sheet.size || [1200,635];
+  currentDiagram={width,height};
+  $('crumbs').innerHTML=link(factory,factoryLabel)+'<span aria-hidden="true">›</span><span aria-current="page">P&amp;ID</span>';
+  $('canvas-heading').innerHTML='<div><span class="eyebrow">P&amp;ID · Z01-L01 · '+id+'</span><h2>'+esc(sheet.title)+'</h2></div>';
+  $('toolbar').hidden=false;
+  $('toolbar').innerHTML='<button data-action="zoom-out" aria-label="Thu nhỏ">−</button><button data-action="zoom-in" aria-label="Phóng to">+</button>'+
+    '<button data-action="reset">Đặt lại góc nhìn</button><select id="switch-pid-sheet" aria-label="Chọn bản vẽ P&amp;ID">'+
+    Object.entries(linePidSheets).map(([key,item])=>'<option value="'+key+'">'+key+' · '+esc(item.title)+'</option>').join('')+
+    '</select>'+link(factory,'Sơ đồ nhà máy');
+  $('switch-pid-sheet').value=id;
+  $('switch-pid-sheet').addEventListener('change',event=>renderPid(event.target.value));
+  $('canvas-hint').hidden=false;
+  $('canvas').classList.add('pid-view');
+  $('canvas').innerHTML=pidSheetSvg(id,sheet);
+  $('legend').innerHTML=pidLineKeys.map(([key,label])=>'<span><i class="pid-key '+key+'"></i>'+esc(label)+'</span>').join('');
+  $('canvas-notes').innerHTML='<section id="pid-content" class="pid-content">'+
+    (sheet.capacity?'<p>Dung tích '+sheet.capacity+' theo plant đang chạy · <strong data-pid-capacity="'+sheet.capacity+'">—</strong></p>':'')+
+    (sheet.notes || []).map(note=>'<p class="muted">'+esc(note)+'</p>').join('')+
+    (sheet.points?.length?'<div id="pid-point-detail" class="pid-point-detail" aria-live="polite">Chọn một bong bóng để xem tag và ngưỡng alarm.</div>':'')+
+    (sheet.readings?'<section><h3>Hành trình cầu và giàn cào RC-101</h3><dl class="pid-readings">'+
+      sheet.readings.map(([label,tag])=>'<div><dt title="'+tag+'">'+esc(label)+'</dt><dd data-line-pid-reading="'+tag+'">—</dd></div>').join('')+'</dl></section>':'')+
+    (sheet.faultAsset?'<div><button type="button" id="pid-fault-controls">Thông số và sự cố '+sheet.faultAsset+'</button></div>':'')+'</section>';
+  $('pid-fault-controls')?.addEventListener('click',()=>{
+    simulation.asset=sheet.faultAsset;
+    renderOperationWindow();
+  });
+  if (sheet.points) mountCrusherPid($('diagram'),sheet.points);
+  const go=event=>{
+    const item=event.target.closest('[data-pid-sheet]');
+    if (!item || suppressClick || !linePidSheets[item.dataset.pidSheet]) return;
+    renderPid(item.dataset.pidSheet);
+    $('switch-pid-sheet').focus({preventScroll:true});
+  };
+  $('diagram').addEventListener('click',go);
+  $('diagram').addEventListener('keydown',event=>{
+    if (event.target.closest('[data-pid-sheet]') && (event.key==='Enter' || event.key===' ')) {
+      event.preventDefault();
+      go(event);
+    }
+  });
+  setCamera();
+  renderInspector(record.get('Z01-L01'));
+  renderOperationWindow();
+  $('app').querySelectorAll('.nav-item[aria-current]').forEach(button=>button.removeAttribute('aria-current'));
+  $('open-pid').setAttribute('aria-current','true');
+  updatePidDemo();
+  if (sheet.capacity) readPidPlant();
+}
+
 const crusherPidPoints = [
   {code:'LSH-1017', x:332, y:166, label:'Công tắc mức cao máng nạp', hold:true},
   {code:'VT-1011', x:617, y:400, label:'Rung RMS tại gối DE (vị trí giả định)', side:1,
@@ -1547,9 +1706,9 @@ const crusherPidPoints = [
   {code:'SSL-1024', x:967, y:664, label:'Công tắc zero-speed puly đầu', hold:true}
 ];
 
-function mountCrusherPid(drawing) {
+function mountCrusherPid(drawing,pointsData=crusherPidPoints) {
   const points=drawing.querySelector('[data-crusher-points]');
-  points.innerHTML=crusherPidPoints.map(point=>{
+  points.innerHTML=pointsData.map(point=>{
     const {code,x,y,tag,label,hold,dcs,side,alarms}=point;
     const [prefix,loop]=code.split('-');
     const tooltip=label+' · '+(hold?'HOLD · chưa mô phỏng':tag);
@@ -1970,6 +2129,8 @@ function pidEquipmentDrawing(id, equipment, symbol) {
 }
 
 function renderPid(device='CR-101') {
+  if (linePidSheets[device]) return renderLinePid(device);
+  activeLinePid='';
   const content=$('pid-template').content.cloneNode(true);
   const panel=content.querySelector('#pid-content');
   const crusher=content.querySelector('#pid-crusher');
@@ -1991,7 +2152,7 @@ function renderPid(device='CR-101') {
     (equipment?esc(device+' · '+equipment.name):'Line 1 · Đập và lưu trữ nguyên liệu')+'</h2></div>';
   $('toolbar').hidden=false;
   $('toolbar').innerHTML='<button data-action="zoom-out" aria-label="Thu nhỏ">−</button><button data-action="zoom-in" aria-label="Phóng to">+</button><button data-action="reset">Đặt lại góc nhìn</button>'+
-    '<select id="switch-pid-sheet" aria-label="Chọn bản vẽ P&amp;ID"><option value="">Tổng quan Line 1</option>'+
+    '<select id="switch-pid-sheet" aria-label="Chọn bản vẽ P&amp;ID"><option value="">Tổng quan Line 1</option><option value="Legend">Legend · Ký hiệu</option>'+
     Object.entries(pidEquipment).map(([id,e])=>'<option value="'+id+'">'+esc(id+' · '+e.name)+'</option>').join('')+
     '</select>'+link(factory,'Sơ đồ nhà máy');
   $('canvas-hint').hidden=false;
