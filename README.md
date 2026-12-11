@@ -130,11 +130,12 @@ Tham khảo quy trình sản xuất xi măng Portland trong [EPA AP-42, mục 11
 
 ## Revision bản vẽ P&ID
 
-Trong Explorer, chọn **P&ID** rồi chọn một trong bốn công đoạn của Line 1 hoặc mở **Legend**.
+Trong Explorer, chọn **P&ID** để mở Line 1 · Rev B. Chọn một thiết bị để xem sheet chi tiết Rev A tương ứng. Danh sách bản vẽ có **Legend** và **Mục lục P01–P04**.
 
 | Bản vẽ | Revision | Ngày | Commit nội dung |
 | --- | --- | --- | --- |
 | Z01–L01, Legend và P01–P04 | Rev A | 2026-12-11 | `8d2b2c3` |
+| Z01–L01, sheet tổng | Rev B | 2026-12-11 | `1900e71` |
 
 ## Phạm vi mô hình
 

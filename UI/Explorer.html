@@ -82,6 +82,7 @@ header{background:#131a21;border-bottom:1px solid var(--line);padding:12px 18px;
 .line-pid.pid-summary .pid-point [data-pid-value]{font-size:14px}
 .line-pid.pid-summary .pid-equipment>.pid-label{font-size:16px;pointer-events:none}
 .line-pid.pid-summary [data-pid-trip]>text{font-size:13px}
+.line-pid.pid-summary [data-pid-trip]:not([data-pid-state=trip]) [data-pid-trip-value]{visibility:hidden}
 @media(min-width:1001px){.layout.pid-wide-summary{grid-template-columns:minmax(165px,min(16vw,232px)) minmax(0,1fr)}}
 .line-pid .pid-equipment[data-pid-state=trip] .pid-symbol{stroke:var(--fault);stroke-width:5}
 .line-pid .pid-equipment[data-pid-state=urgent] .pid-symbol{stroke:var(--heat);stroke-width:5}
@@ -1387,7 +1388,7 @@ const linePidSheets = {
       ['shaft','M335 318V380'],
       ['sense','M361 141H386V245H335V252M487 141H502V250H461V280M695 141H709V232H669V251M787 141H802V247H761V269M1025 141H1041V242H999V257'],
       ['electric','M309 141H189V413H222V419',true,true],['electric','M222 471V483H183V309H222V296',true,true],
-      ['electric','M973 141H939V421H999',true,true],['electric','M999 473V485H754V310',true,true]
+      ['electric','M973 141H939V421H999',true,true],['electric','M999 473V485H811V299H794',true,true]
     ],
     connectors:[['feed',null,13,285,'Nguyên liệu|Đá vôi / đất sét'],['outlet',null,1075,285,'Đến WF-201']],
     points:[
@@ -1714,7 +1715,8 @@ function renderPid(id='Summary') {
   const [width,height]=sheet.size || [1200,635];
   currentDiagram={width,height};
   $('crumbs').innerHTML=link(factory,factoryLabel)+'<span aria-hidden="true">›</span><span aria-current="page">P&amp;ID</span>';
-  $('canvas-heading').innerHTML='<div><span class="eyebrow">P&amp;ID · Z01-L01 · '+id+'</span><h2>'+esc(sheet.title)+'</h2></div>';
+  $('canvas-heading').innerHTML='<div><span class="eyebrow">P&amp;ID · Z01-L01'+
+    (sheet.summary?'':' · '+id)+'</span><h2>'+esc(sheet.title)+'</h2></div>';
   $('toolbar').hidden=false;
   $('toolbar').innerHTML='<button data-action="zoom-out" aria-label="Thu nhỏ">−</button><button data-action="zoom-in" aria-label="Phóng to">+</button>'+
     '<button data-action="reset">Đặt lại góc nhìn</button><select id="switch-pid-sheet" aria-label="Chọn bản vẽ P&amp;ID">'+

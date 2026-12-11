@@ -16,6 +16,7 @@ class LineOnePidTest(unittest.TestCase):
     def setUpClass(cls):
         html = (ROOT / "UI/Explorer.html").read_text(encoding="utf-8")
         data = html.split("const linePidSheets = {", 1)[1].split("const pidShapes =", 1)[0]
+        cls.summary = re.search(r"^  Summary:\{\n(.*?)^  \},", data, re.MULTILINE | re.DOTALL)[1]
         cls.sheets = dict(re.findall(
             r"^  (P0[1-4]):\{\n(.*?)^  \},", data, re.MULTILINE | re.DOTALL
         ))
@@ -105,3 +106,36 @@ class LineOnePidTest(unittest.TestCase):
                     (status, payload["capacities_t"]), (200, expected)
                 )
                 handler.do_GET()
+
+    def test_summary_keeps_the_process_chain_linked_to_rev_a(self):
+        equipment = self.section(self.summary, "equipment")
+        self.assertEqual(re.findall(r"^      \['([^']+)'", equipment, re.MULTILINE), [
+            "AF-101", "CR-101", "CR-101-M1", "BC-101", "SK-101", "ST-101", "RC-101", "BC-102", "BN-101"
+        ])
+        links = dict(re.findall(r"^      \['([^']+)'.*,'(P0[1-4])',[^\]]+\]", equipment, re.MULTILINE))
+        self.assertEqual(links, {
+            "AF-101": "P01", "CR-101": "P01", "CR-101-M1": "P01", "BC-101": "P02",
+            "SK-101": "P03", "ST-101": "P03", "RC-101": "P04", "BC-102": "P04", "BN-101": "P04",
+        })
+        self.assertEqual(set(re.findall(
+            r"^      \['([^']+)','[^']+',\d+,\d+,true,", equipment, re.MULTILINE
+        )), {"AF-101", "SK-101", "BC-102"})
+
+    def test_summary_reuses_live_measurements_and_protection(self):
+        points = self.section(self.summary, "points")
+        bindings = dict(re.findall(r"\{code:'([^']+)'[^\n]+\btag:'([^']+)'", points))
+        self.assertEqual(bindings, {
+            "II-1015": "CR-101.main_motor.current_a", "WIT-1022": "BC-101.belt_scale.measured_flow_tph",
+            "LI-1051": "ST-101.level_sensor.measured_level_fraction",
+            "WIT-1062": "RC-101.reclaim_belt_scale.flow_tph", "LI-1081": "BN-101.level_sensor.measured_level_fraction",
+        })
+        for tag in [*bindings.values(), *re.findall(r"companionTag:'([^']+)'", points)]:
+            self.assertIn(tag, self.catalog)
+        self.assertIn("companionTag:'CR-101.main_motor.power_kw',companionCode:'JI-1015'", points)
+        self.assertEqual(set(re.findall(r"\{code:'([^']+)'[^\n]+hold:true", points)), {"SIC-1001", "LIC-1086"})
+        self.assertEqual(dict(re.findall(r"\{code:'(I-[^']+)'[^\n]+\btag:'([^']+)'", self.summary)), {
+            "I-1010": "CR-101.trip_feedback", "I-1020": "BC-101.trip_feedback", "I-1060": "RC-101.trip_feedback",
+        })
+        routes = self.summary.split("    routes:[", 1)[1].split("    connectors:", 1)[0]
+        for route in re.findall(r"\['\w+','([^']+)'", routes):
+            self.assertRegex(route, r"^[\d .MHV-]+$")
