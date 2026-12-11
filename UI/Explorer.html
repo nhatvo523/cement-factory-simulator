@@ -78,9 +78,11 @@ header{background:#131a21;border-bottom:1px solid var(--line);padding:12px 18px;
 .line-pid .pid-sheet-link{cursor:pointer}
 .line-pid>text{pointer-events:none}
 .line-pid .pid-stage-band{fill:#1b283330;stroke:#405164;stroke-dasharray:7 6}
-.line-pid.pid-summary .pid-instrument,.line-pid.pid-summary [data-pid-value]{font-size:16px}
+.line-pid.pid-summary .pid-instrument{font-size:16px}
+.line-pid.pid-summary .pid-point [data-pid-value]{font-size:14px}
 .line-pid.pid-summary .pid-equipment>.pid-label{font-size:16px;pointer-events:none}
 .line-pid.pid-summary [data-pid-trip]>text{font-size:13px}
+@media(min-width:1001px){.layout.pid-wide-summary{grid-template-columns:minmax(165px,min(16vw,232px)) minmax(0,1fr)}}
 .line-pid .pid-equipment[data-pid-state=trip] .pid-symbol{stroke:var(--fault);stroke-width:5}
 .line-pid .pid-equipment[data-pid-state=urgent] .pid-symbol{stroke:var(--heat);stroke-width:5}
 .line-pid .pid-equipment[data-pid-state=alarm] .pid-symbol{stroke:var(--material);stroke-width:5}
@@ -1578,7 +1580,7 @@ const linePidSheets = {
     notes:['Công tắc mức vật lý độc lập: chưa mô phỏng. LSH-1084 và LSL-1085 là tiếp điểm DCS suy ra từ cùng số đo mức.']
   },
   Overview:{
-    title:'Line 1 · Đập và lưu trữ nguyên liệu', size:[1200,375],
+    title:'Mục lục P01–P04', size:[1200,375],
     equipment:[
       ['P01','overview',165,155,false,'Tiếp nhận và đập',-11,'P01'],
       ['P02','overview',455,155,false,'Vận chuyển',-11,'P02'],
@@ -1614,7 +1616,17 @@ const pidLineKeys = [
   ['crusher-dcs','DCS/PLC'],['crusher-trip','Liên động'],['crusher-hold','HOLD · chưa mô phỏng']
 ];
 
-let activeLinePid='', pidPlantMetadata, pidPlantLoading;
+let activeLinePid='', pidPlantMetadata, pidPlantLoading, pidSummaryInspectorOpen=false;
+function syncPidInspector(summary) {
+  const collapsed=summary && !pidSummaryInspectorOpen;
+  $('app').classList.toggle('pid-wide-summary',collapsed);
+  $('inspector').hidden=collapsed;
+  const toggle=$('pid-toggle-inspector');
+  if (toggle) {
+    toggle.textContent=collapsed?'Mở bảng chi tiết':'Thu gọn bảng chi tiết';
+    toggle.setAttribute('aria-expanded',String(!collapsed));
+  }
+}
 function readPidPlant() {
   if (location.protocol==='file:' || pidPlantLoading || pidPlantMetadata) return;
   pidPlantLoading=fetch('/api/pid/line-1').then(response=>{
@@ -1655,7 +1667,7 @@ function pidSheetSvg(id,sheet) {
     '<title>'+esc([code,description,hold?'HOLD · chưa mô phỏng':''].filter(Boolean).join(' · '))+'</title>'+
     '<g class="pid-symbol" transform="scale('+scale+')">'+pidShapes[kind]+'</g>'+
     pidLabel(dx,dy ?? (kind==='crusher'?-76:kind==='bin'?75:kind==='pile'?57:kind==='belt'?37:48),code)+
-    (hold?pidLabel(0,(dy ?? (kind==='belt'?37:48))+16,'HOLD','pid-small'):'')+'</g>').join('');
+    (hold?pidLabel(0,(dy ?? (kind==='belt'?37:48))+(sheet.summary?22:16),'HOLD','pid-small'):'')+'</g>').join('');
   const connectors=(sheet.connectors || []).map(([key,target,x,y,label])=>
     '<g class="pid-connector'+(target?' pid-sheet-link':'')+'" transform="translate('+x+' '+y+')" data-pid-connector="'+key+'"'+
     (target?' data-pid-sheet="'+target+'" tabindex="0" role="link" aria-label="'+esc(label)+'"':'')+'>'+
@@ -1693,8 +1705,9 @@ function pidLegendDrawing() {
     '<g transform="translate(800 550)" class="pid-trip-node"><path d="M0 -18L18 0 0 18 -18 0Z"/>'+pidLabel(0,5,'I')+pidLabel(78,5,'Liên động','pid-small')+'</g>';
 }
 
-function renderPid(id='Overview') {
+function renderPid(id='Summary') {
   const sheet=linePidSheets[id];
+  const entering=!activeLinePid;
   activeLinePid=id;
   simulation.asset=null;
   camera=null;
@@ -1707,7 +1720,20 @@ function renderPid(id='Overview') {
     '<button data-action="reset">Đặt lại góc nhìn</button><select id="switch-pid-sheet" aria-label="Chọn bản vẽ P&amp;ID">'+
     ['Summary','Overview','Legend','P01','P02','P03','P04'].map(key=>'<option value="'+key+'">'+
       (key.startsWith('P')?key+' · ':'')+esc(linePidSheets[key].title)+'</option>').join('')+
-    '</select>'+link(factory,'Sơ đồ nhà máy');
+    '</select>'+
+    (sheet.summary?'<button type="button" id="pid-toggle-inspector" aria-controls="inspector"></button>':
+      '<button type="button" id="pid-back-summary">Về Line 1 · Rev B</button>')+
+    link(factory,'Sơ đồ nhà máy');
+  $('pid-toggle-inspector')?.addEventListener('click',()=>{
+    pidSummaryInspectorOpen=!pidSummaryInspectorOpen;
+    syncPidInspector(true);
+    setCamera();
+  });
+  $('pid-back-summary')?.addEventListener('click',()=>{
+    renderPid('Summary');
+    $('switch-pid-sheet').focus({preventScroll:true});
+  });
+  syncPidInspector(Boolean(sheet.summary));
   $('switch-pid-sheet').value=id;
   $('switch-pid-sheet').addEventListener('change',event=>renderPid(event.target.value));
   $('canvas-hint').hidden=false;
@@ -1720,7 +1746,7 @@ function renderPid(id='Overview') {
     (sheet.capacity?'<p data-pid-capacity="'+sheet.capacity[0]+'">—</p>':'')+
     (sheet.capacities?'<p>'+sheet.capacities.map(code=>'<span data-pid-capacity="'+code+'">—</span>').join(' · ')+'</p>':'')+
     (sheet.notes || []).map(note=>'<p class="muted">'+esc(note)+'</p>').join('')+
-    (sheet.points?.length?'<div id="pid-point-detail" class="pid-point-detail" aria-live="polite">Chọn một bong bóng để xem tag và ngưỡng alarm.</div>':'')+
+    (sheet.points?.length?'<div id="pid-point-detail" class="pid-point-detail" aria-live="polite"'+(sheet.summary?' hidden':'')+'>Chọn một bong bóng để xem tag và ngưỡng alarm.</div>':'')+
     (sheet.readings?'<section><h3>Hành trình cầu và giàn cào RC-101</h3><dl class="pid-readings">'+
       sheet.readings.map(([label,tag])=>'<div><dt title="'+tag+'">'+esc(label)+'</dt><dd data-line-pid-reading="'+tag+'">—</dd></div>').join('')+'</dl></section>':'')+
     (sheet.faultAsset?'<div><button type="button" id="pid-fault-controls">Thông số và sự cố '+sheet.faultAsset+'</button></div>':'')+'</section>';
@@ -1743,7 +1769,7 @@ function renderPid(id='Overview') {
     }
   });
   setCamera();
-  renderInspector(record.get('Z01-L01'));
+  if (entering) renderInspector(record.get('Z01-L01'));
   renderOperationWindow();
   $('app').querySelectorAll('.nav-item[aria-current]').forEach(button=>button.removeAttribute('aria-current'));
   $('open-pid').setAttribute('aria-current','true');
@@ -1775,6 +1801,7 @@ function mountPidPoints(drawing,pointsData) {
   const choose=event=>{
     const point=event.target.closest('[data-pid-tag]');
     if (!point) return;
+    $('pid-point-detail').hidden=false;
     $('pid-point-detail').dataset.point=point.dataset.pidPoint;
     updatePidReadings(pointsData);
     $('pid-point-detail').scrollIntoView({block:'nearest'});
@@ -2179,6 +2206,10 @@ function render(id,preserveCamera=false,branchKey) {
   const d=record.get(id);
   if (!d) return false;
   try {
+    if (activeLinePid) {
+      activeLinePid='';
+      syncPidInspector(false);
+    }
     $('canvas').classList.remove('pid-view');
     if (!preserveCamera) simulation.asset=d.type==='Equipment' && simulation.asset!==id ? id : null;
     selected=id;
