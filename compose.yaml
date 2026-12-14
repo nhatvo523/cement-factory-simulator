@@ -109,6 +109,37 @@ services:
       - "127.0.0.1:${S7COMM_DEMO02_PORT:-1103}:1102"
     restart: unless-stopped
 
+  modbus-tcp:
+    build: &modbus-build
+      context: .
+      dockerfile: docker/modbus/Dockerfile
+    profiles: ["modbus"]
+    environment:
+      MODBUS_TCP_EXPLORER_URL: http://demo:8000
+      MODBUS_TCP_BIND: 0.0.0.0
+      MODBUS_TCP_SESSION: ${MODBUS_TCP_SESSION:-}
+    depends_on:
+      demo:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${MODBUS_TCP_PORT:-1502}:1502"
+    restart: unless-stopped
+
+  modbus-tcp-demo-02:
+    build: *modbus-build
+    profiles: ["modbus-demo-02"]
+    environment:
+      MODBUS_TCP_EXPLORER_URL: http://cement-factory-demo-02:8000
+      MODBUS_TCP_MAPPING: configs/operating_profiles/modbus_demo02_zone3_line1.json
+      MODBUS_TCP_BIND: 0.0.0.0
+      MODBUS_TCP_SESSION: ${MODBUS_TCP_DEMO02_SESSION:-}
+    depends_on:
+      cement-factory-demo-02:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${MODBUS_TCP_DEMO02_PORT:-1503}:1502"
+    restart: unless-stopped
+
   grafana:
     image: grafana/grafana:latest
     profiles: ["telemetry"]
