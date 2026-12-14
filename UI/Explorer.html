@@ -61,23 +61,27 @@ header{background:#131a21;border-bottom:1px solid var(--line);padding:12px 18px;
 @media(min-width:651px){.mobile-canvas-hint{display:none}}
 .pid-content{display:grid;gap:14px;padding:16px}
 @media(max-width:650px){.pid-content{padding:8px}}
-#pid-status{color:var(--accent);font-weight:600}
-#pid-status.pid-trip{color:var(--fault)}
-.pid-material,.pid-mechanical,.pid-symbol,.pid-sense{fill:none;stroke-width:2}
+.pid-material,.pid-symbol,.pid-sense{fill:none;stroke-width:2}
 .pid-material{stroke:var(--material)}
-.pid-symbol,.pid-sense,.pid-mechanical{stroke:var(--muted)}
-.pid-mechanical{stroke-dasharray:9 3 2 3}
-.line-pid{--crusher-signal:#83baff;--crusher-oil:#83d5bb;--crusher-bad:#d4a1ff}
+.pid-symbol,.pid-sense{stroke:var(--muted)}
+.line-pid{--crusher-signal:#83baff;--crusher-bad:#d4a1ff}
 .line-pid .pid-material{stroke-width:4}
-.line-pid .pid-sense,.line-pid .pid-electric,.line-pid .pid-oil{fill:none;stroke-width:1.4}
-.line-pid .pid-shaft,.line-pid .pid-gas{fill:none;stroke:var(--muted);stroke-width:2}
-.line-pid{--pid-gas:#a4cbdf}
-.line-pid .pid-gas{stroke:var(--pid-gas)}
-.line-pid .pid-hold-route{stroke-dasharray:5 4}
+.line-pid.pid-summary .pid-material{stroke-width:2}
+.line-pid .pid-sense,.line-pid .pid-electric{fill:none;stroke-width:1.4}
+.line-pid .pid-measure{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4}
+.line-pid .pid-data{fill:none;stroke:var(--crusher-signal);stroke-width:1.5;stroke-dasharray:2 4}
+.pid-key.data{border-top:2px dotted var(--crusher-signal)}
+.line-pid .pid-gas,.line-pid .pid-heat,.line-pid .pid-recycle{fill:none;stroke-width:2;stroke-dasharray:7 4}
+.line-pid .pid-gas{stroke:var(--gas)}
+.line-pid .pid-heat{stroke:var(--heat)}
+.line-pid .pid-recycle{stroke:var(--recycle)}
+.pid-key.gas{border-color:var(--gas);border-top-style:dashed}
+.pid-key.heat{border-color:var(--heat);border-top-style:dashed}
+.pid-key.recycle{border-color:var(--recycle);border-top-style:dashed}
+.line-pid .pid-shaft{fill:none;stroke:var(--muted);stroke-width:2}
 .line-pid .pid-equipment{text-anchor:middle}
 .line-pid .pid-sheet-link{cursor:pointer}
 .line-pid>text{pointer-events:none}
-.line-pid .pid-stage-band{fill:#1b283330;stroke:#405164;stroke-dasharray:7 6}
 .line-pid.pid-summary .pid-instrument{font-size:16px}
 .line-pid.pid-summary .pid-point [data-pid-value]{font-size:14px}
 .line-pid.pid-summary .pid-equipment>.pid-label{font-size:16px;pointer-events:none}
@@ -96,12 +100,8 @@ header{background:#131a21;border-bottom:1px solid var(--line);padding:12px 18px;
 .pid-run-key.running{background:var(--accent)}
 .pid-run-key.trip{background:var(--fault)}
 .line-pid .pid-sheet-link:focus-visible .pid-symbol{stroke:var(--text);stroke-width:3}
-.pid-key.crusher-gas{border-color:#a4cbdf}
-.line-pid .pid-duct{fill:none}
 .line-pid .pid-electric{stroke:var(--crusher-signal);stroke-dasharray:6 4}
-.line-pid .pid-oil{stroke:var(--crusher-oil)}
-.line-pid .pid-hold path,.line-pid .pid-hold rect,.line-pid .pid-hold circle{stroke-dasharray:5 4}
-.line-pid .pid-small,.line-pid .pid-hold-text{fill:var(--muted);font:600 13px system-ui,sans-serif}
+.line-pid .pid-small{fill:var(--muted);font:600 13px system-ui,sans-serif}
 .line-pid .pid-point,.line-pid .pid-trip-node{text-anchor:middle}
 .line-pid .pid-point[data-pid-tag]{cursor:pointer}
 .line-pid .pid-point:focus-visible{outline:none}
@@ -113,16 +113,12 @@ header{background:#131a21;border-bottom:1px solid var(--line);padding:12px 18px;
 .line-pid .pid-point[data-pid-state=bad] .pid-symbol{stroke:var(--crusher-bad);stroke-width:3}
 .line-pid .pid-point[data-pid-state=bad] [data-pid-value]{fill:var(--crusher-bad);text-decoration:line-through}
 .line-pid .pid-point .pid-small{font-size:12px}
-.line-pid .pid-point.pid-hold .pid-instrument{font-size:11px}
-.line-pid .pid-point .pid-hold-text{font-size:10px}
 .line-pid .pid-point .pid-alarm-label{fill:var(--muted);font-size:11px}
 .line-pid .pid-dcs-crossbar{stroke:var(--muted)}
 .pid-bad-reading{color:#d4a1ff;text-decoration:line-through}
 .pid-point-detail{padding:8px 10px;background:var(--raised);border-radius:6px;overflow-wrap:anywhere}
 .pid-point-detail p{margin:4px 0}
 .pid-key.crusher-electric{border-color:#83baff;border-top-style:dashed}
-.pid-key.crusher-oil{border-color:#83d5bb}
-.pid-key.crusher-hold{border-top-style:dashed}
 .pid-key.crusher-field,.pid-key.crusher-dcs,.pid-key.crusher-trip{width:14px;height:14px;border:1px solid var(--muted)}
 .pid-key.crusher-field{border-radius:50%}
 .pid-key.crusher-trip{transform:rotate(45deg);width:10px;height:10px;margin:0 7px 0 2px}
@@ -134,17 +130,10 @@ header{background:#131a21;border-bottom:1px solid var(--line);padding:12px 18px;
 .pid-instrument{font:600 13px Consolas,monospace}
 .pid-key{display:inline-block;width:17px;margin-right:5px;vertical-align:middle;border-top:2px solid var(--muted)}
 .pid-key.material{border-color:var(--material)}
-.pid-key.shaft{border-top-style:dashed}
 .pid-readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin:0}
 .pid-readings div{padding:8px 10px;background:var(--raised);border-radius:6px}
 .pid-readings dt{color:var(--muted);font-size:.8rem}
 .pid-readings dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
-.pid-line-readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
-.pid-line-readings section{padding:10px;background:var(--raised);border-radius:6px}
-.pid-line-readings dl{margin:6px 0 0;font-size:.84rem}
-.pid-line-readings dt{color:var(--muted)}
-.pid-line-readings dd{margin:0 0 4px;font-variant-numeric:tabular-nums}
-.pid-detail{border-top:1px solid var(--line);padding-top:12px}
 .pid-detail h3{margin-bottom:8px}
 </style>
 </head>
@@ -1356,265 +1345,286 @@ function refreshSimulation() {
 function updatePidDemo() {
   const sheet=linePidSheets[activeLinePid];
   if (!$('pid-content') || !sheet) return;
+  const register=$('pid-live-register');
+  if (register && !register.childElementCount && simulation.tags.length) {
+    const devices=sheet.equipment.filter(([, , , , , , target])=>target).map(([code])=>code);
+    register.innerHTML=devices.map(device=>{
+      const readings=simulation.tags.filter(tag=>tag.device_id===device && !tag.channel);
+      return '<section><h3>'+esc(device)+'</h3><dl class="pid-readings">'+readings.map(tag=>
+        '<div><dt title="'+esc(tag.tag_id)+'">'+esc(tag.label)+'</dt><dd data-line-pid-reading="'+esc(tag.tag_id)+'">—</dd></div>'
+      ).join('')+'</dl></section>';
+    }).join('');
+  }
   updatePidReadings(sheet.points || []);
-  if (sheet.summary) updatePidEquipmentStates();
+  if (sheet.equipmentReadings) updatePidEquipmentStates();
   updatePidCapacities();
 }
-/* Line 1 P&ID data. Each coordinate is in sheet units. */
-const pidRevision = 'Rev A · 2026-12-11';
+/* Zone 1 P&ID data. Each coordinate is in sheet units. */
+const pidRevision = 'Rev C';
 const linePidSheets = {
-  Summary:{
-    title:'Line 1 · Rev B', revision:'Rev B · 2026-12-11', size:[1240,548], summary:true,
-    bands:[
-      [177,73,219,427,'P01 · Đập'],[400,73,125,427,'P02 · Vận chuyển'],
-      [529,73,183,427,'P03 · Lưu trữ'],[716,73,339,427,'P04 · Thu hồi và cấp phễu']
-    ],
+  Zone1:{
+    title:'Zone 1 · Tiếp nhận, đập và nghiền liệu', revision:'Zone 1', size:[1410,558], summary:true, equipmentReadings:true,
     equipment:[
-      ['AF-101','feeder',222,285,true,'Máy cấp liệu tấm xích',49,'P01',0,.52],
-      ['CR-101','crusher',335,285,false,'Máy đập rotor',57,'P01',0,.5],
-      ['CR-101-M1','motor',335,399,false,'Motor truyền động trực tiếp',35,'P01',0,.59],
-      ['BC-101','belt',461,285,false,'Băng tải chính',49,'P02',0,.29],
-      ['SK-101','stacker',565,285,true,'Máy rải liệu chevron',49,'P03',0,.48],
-      ['ST-101','pile',669,269,false,'Kho đồng nhất ST-101',65,'P03',0,.51],
-      ['RC-101','reclaimer',761,285,false,'Máy rút liệu cầu cào',49,'P04',0,.52],
-      ['BC-102','belt',874,285,true,'Băng thu hồi',49,'P04',0,.29],
-      ['BN-101','bin',999,285,false,'Phễu trung gian',49,'P04',0,.52]
+      ['CR-101','crusher',213,289,'Máy đập rotor',78,'P01',0,.63],
+      ['CR-101-M1','motor',288,289,'Motor truyền động trực tiếp',31,null,0,.46],
+      ['BC-101','belt',398,330,'Băng tải chính',37,'P02',0,.29],
+      ['ST-101','pile',528,310,'Kho nguyên liệu',57,'P03',0,.66],
+      ['RC-101','reclaimer',652,319,'Máy rút liệu cầu cào',48,'P04',0,.71],
+      ['BN-101','bin',765,312,'Phễu trung gian',67,'P04',0,.66],
+      ['WF-201','weighFeeder',878,348,'Cân định lượng',38,'Z01-L02-P01',0,.83],
+      ['RM-201','rawMill',990,348,'Máy nghiền và sấy liệu',55,'Z01-L02-P02',0,.79],
+      ['SP-201','separator',1115,348,'Máy phân ly rotor',58,'Z01-L02-P03',0,.74],
+      ['FN-201','fan',1070,121,'Quạt cấp khí máy nghiền',36,'Z01-L02-P04',0,.69]
     ],
     routes:[
-      ['material','M164 285H187',true],['material','M257 285H296',true],
-      ['material','M374 285H410',true],['material','M512 285H540',true],
-      ['material','M592 285H629',true],['material','M709 285H728',true],
-      ['material','M794 285H823',true],['material','M925 285H967',true],['material','M1031 285H1075',true],
-      ['shaft','M335 318V380'],
-      ['sense','M361 141H386V245H335V252M487 141H502V250H461V280M695 141H709V232H669V251M787 141H802V247H761V269M1025 141H1041V242H999V257'],
-      ['electric','M309 141H189V413H222V419',true,true],['electric','M222 471V483H183V309H222V296',true,true],
-      ['electric','M973 141H939V421H999',true,true],['electric','M999 473V485H811V299H794',true,true]
+      ['material','M169 235H213V248',true],['material','M213 330H347',true],
+      ['material','M449 330H477',true],['material','M579 330H612',true],
+      ['material','M697 330H731',true],['material','M765 348H837',true],
+      ['material','M919 348H951',true],['material','M1029 348H1083',true],
+      ['material','M1147 348H1240',true],['shaft','M260 289H273'],
+      ['gas','M1049 121H1008V315',true],
+      ['heat','M915 97H966V316',true],
+      ['recycle','M1115 380V462H990V380',true],
+      ['measure','M239 164H255V255H224M424 164H443V308H398V323M554 164H573V269H528V287'],
+      ['measure','M678 164H714V330M791 164H811V282H788'],
+      ['measure','M904 264H928V329H878V338M988 228V315M1141 264H1161V329H1128M1146 121H1091']
     ],
-    connectors:[['feed',null,13,285,'Nguyên liệu|Đá vôi / đất sét'],['outlet',null,1075,285,'Đến WF-201']],
+    connectors:[['feed',null,18,235,'feeds.crusher|Nguồn cấp liệu'],['product',null,1240,348,'Đến SL-301|Z02–L01'],
+      ['heatSource',null,764,97,'Từ PH-301|Nhiệt thu hồi']],
+    labels:[[444,418,'Z01–L01 · Đập và lưu trữ'],[1041,421,'Z01–L02 · Nghiền, sấy và phân ly'],
+      [1054,479,'Hồi liệu thô · SP-201 → RM-201']],
     points:[
-      {code:'II-1015',x:335,y:141,dcs:true,label:'Tải motor máy đập',tag:'CR-101.main_motor.current_a',alarms:{H:'IAH'},
-        companionTag:'CR-101.main_motor.power_kw',companionCode:'JI-1015'},
-      {code:'WIT-1022',x:461,y:141,label:'Sản lượng băng tải',tag:'BC-101.belt_scale.measured_flow_tph'},
-      {code:'LI-1051',x:669,y:141,dcs:true,label:'Mức kho ST-101',tag:'ST-101.level_sensor.measured_level_fraction'},
-      {code:'WIT-1062',x:761,y:141,label:'Lưu lượng rút liệu',tag:'RC-101.reclaim_belt_scale.flow_tph'},
-      {code:'LI-1081',x:999,y:141,dcs:true,label:'Mức phễu BN-101',tag:'BN-101.level_sensor.measured_level_fraction'},
-      {code:'SIC-1001',x:222,y:445,dcs:true,label:'Tốc độ AF-101 theo II-1015',hold:true},
-      {code:'LIC-1086',x:999,y:447,dcs:true,label:'Tốc độ RC-101 theo LI-1081',hold:true}
-    ],
-    trips:[
-      {code:'I-1010',x:372,y:353,tag:'CR-101.trip_feedback',reasons:['motor_overcurrent','low_oil_pressure','motor_overtemperature','bearing_overtemperature'],description:'Bảo vệ motor CR-101'},
-      {code:'I-1020',x:461,y:378,tag:'BC-101.trip_feedback',reasons:['belt_misalignment'],description:'Trip lệch băng sau 15 s'},
-      {code:'I-1060',x:761,y:370,tag:'RC-101.trip_feedback',reasons:['reclaimer_overload','reclaimer_travel_stall'],description:'Trip kẹt xích hoặc kẹt cầu'}
+      {code:'ST-1012',x:213,y:164,label:'Tốc độ rotor',tag:'CR-101.rotor.speed_rpm'},
+      {code:'WIT-1022',x:398,y:164,label:'Lưu lượng cân băng',tag:'BC-101.belt_scale.measured_flow_tph'},
+      {code:'LI-1051',x:528,y:164,dcs:true,label:'Mức kho ST-101',tag:'ST-101.level_sensor.measured_level_fraction'},
+      {code:'WIT-1062',x:652,y:164,label:'Lưu lượng đầu ra reclaimer',tag:'RC-101.reclaim_belt_scale.flow_tph'},
+      {code:'LI-1081',x:765,y:164,dcs:true,label:'Mức phễu BN-101',tag:'BN-101.level_sensor.measured_level_fraction'},
+      {code:'WIT-2011',x:878,y:264,label:'Lưu lượng cân định lượng',tag:'WF-201.outlet_tph'},
+      {code:'TT-2021',x:988,y:202,side:1,label:'Nhiệt độ khí ra máy nghiền',tag:'RM-201.gas_outlet_temperature_c'},
+      {code:'ST-2031',x:1115,y:264,label:'Tốc độ rotor phân ly',tag:'SP-201.separator_drive.speed_rpm'},
+      {code:'FIT-2041',x:1172,y:121,label:'Lưu lượng khí FN-201',tag:'FN-201.airflow_m3_s'}
     ],
     capacities:['ST-101','BN-101'],
-    notes:['HOLD = chưa mô phỏng.','Chọn thiết bị để mở sheet chi tiết Rev A.']
+    notes:['Bấm thiết bị để mở sơ đồ công đoạn. SL-301 và PH-301 là các điểm nối với Zone 2.']
   },
 
   P01:{
-    title:'Tiếp nhận và đập', size:[1200,720], faultAsset:'CR-101',
+    title:'P01 · Tiếp nhận và đập', revision:'Rev C', size:[1200,590], equipmentReadings:true,
     equipment:[
-      ['AF-101','feeder',236,307,true,'Máy cấp liệu tấm xích và biến tần',45],
-      ['CR-101','crusher',528,395,false,'Máy đập rotor; loại cụ thể chưa xác định (Specification.md:1172)',-76,null,-42],
-      ['CR-101-M1','motor',791,395,false,'Truyền động trực tiếp'],
-      ['LU-101','box',198,470,true,'Cụm dầu bôi trơn',44],
-      ['DC-101','filter',700,91,true,'Lọc bụi túi',-36],
-      ['FN-101','fan',865,91,true,'Quạt hút',-36],
-      ['RV-101','valve',700,157,true,'Van quay',42]
+      ['CR-101','crusher',558,328,'Máy đập rotor',100,'CR-101',-62,1.3],
+      ['CR-101-M1','motor',807,328,'Motor truyền động trực tiếp',55,null,0,1.05]
     ],
     routes:[
-      ['material','M303 307H528V330',true],
-      ['material','M528 460V535H1028',true],['shaft','M600 395H759'],
-      ['gas','M552 330V91H650',true,true],['gas','M546 533H582V91',false,true],
-      ['gas','M750 91H842',true,true],['gas','M888 91H1035',true,true],['gas','M700 116V139',true,true],
-      ['oil','M253 459H416V405H447',true,true],['oil','M416 459H616V405H608',true,true],
-      ['oil','M451 413V485H253',true,true],['oil','M606 413V500H253',true,true],
-      ['sense','M304 469V470H288V459M402 396H446M444 343H471V378H503M628 424V406H608M653 341H602V390M757 462V420H772M841 396H823M662 558V535M885 478H850V521H586V446M768 136H750V103M794 162H820V68H750'],
-      ['electric','M867 370V238H927',true],['electric','M979 238H1019',true],
-      ['electric','M953 212V178H365V225',true,true],['electric','M339 251H236V286',true,true],
-      ['electric','M132 539H95V307H169',true,true],['electric','M955 561V548H1000V453H811V421',true,true]
+      ['material','M179 237H558V244',true],['material','M558 412V465H1021',true],
+      ['shaft','M655 328H773'],
+      ['measure','M398 328H460M584 139H590V259H573M680 165V328M807 165V294M899 328H841'],
+      ['measure','M394 265H470M406 389H492'],
+      ['data','M807 362V405H906',true]
     ],
-    connectors:[['feed',null,18,307,'Nguyên liệu|Đá vôi / đất sét'],['L1-12','P02',1028,535,'L1-12 · Đến BC-101']],
-    labels:[[528,445,'Máy đập rotor'],[435,385,'NDE'],[625,384,'DE'],[1045,78,'Ra ống khói'],
-      [377,447,'Cấp dầu'],[299,513,'Hồi dầu'],[581,520,'Máng xả'],[219,262,'Biến tần HOLD']],
+    connectors:[['feed',null,28,237,'feeds.crusher|Nguồn cấp liệu'],['L1-12','P02',1021,465,'L1-12 · Đến BC-101']],
+    labels:[[435,350,'NDE'],[671,351,'DE']],
     points:[
-      {code:'SIC-1001',x:365,y:251,label:'Điều khiển tải AF-101 theo dòng CR-101',hold:true,dcs:true},
-      {code:'VT-1011',x:628,y:450,side:1,label:'Rung RMS tại gối DE (vị trí giả định)',tag:'CR-101.vibration_sensor.vibration_mm_s',alarms:{H:'VAH',HH:'VAHH'}},
-      {code:'ST-1012',x:418,y:343,side:-1,label:'Tốc độ rotor',tag:'CR-101.rotor.speed_rpm'},
-      {code:'TT-1013A',x:653,y:315,side:1,label:'Nhiệt độ ổ DE máy đập',tag:'CR-101.drive_end_bearing.temperature_c',alarms:{H:'TAH',HH:'TAHH'}},
-      {code:'TT-1013B',x:376,y:396,side:-1,label:'Nhiệt độ ổ NDE máy đập',tag:'CR-101.non_drive_end_bearing.temperature_c',alarms:{H:'TAH',HH:'TAHH'}},
-      {code:'TT-1014',x:757,y:488,side:1,label:'Nhiệt độ cuộn dây motor',tag:'CR-101.main_motor.winding_temperature_c',alarms:{H:'TAH',HH:'TAHH'}},
-      {code:'IT-1015',x:867,y:396,side:1,label:'Đầu đo dòng motor',tag:'CR-101.main_motor.current_a'},
-      {code:'II-1015',x:953,y:238,dcs:true,label:'Dòng motor trên DCS',tag:'CR-101.main_motor.current_a',alarms:{H:'IAH'}},
-      {code:'JI-1015',x:1045,y:238,dcs:true,label:'Công suất điện ước tính từ dòng motor',tag:'CR-101.main_motor.power_kw'},
-      {code:'PT-1016',x:304,y:443,side:-1,label:'Áp suất dầu cấp',tag:'CR-101.lubrication.pressure_bar',alarms:{L:'PAL',LL:'PALL'}},
-      {code:'LSH-1017',x:662,y:584,label:'Mức cao máng xả',hold:true},
-      {code:'ZSC-1018',x:911,y:478,label:'Công tắc cửa kiểm tra',hold:true},
-      {code:'PDT-1031',x:768,y:162,label:'Chênh áp lọc túi',hold:true}
+      {code:'TT-1013B',x:372,y:328,side:-1,label:'Nhiệt độ ổ NDE',tag:'CR-101.non_drive_end_bearing.temperature_c',alarms:{H:'TAH',HH:'TAHH'}},
+      {code:'ST-1012',x:558,y:139,label:'Tốc độ rotor',tag:'CR-101.rotor.speed_rpm'},
+      {code:'TT-1013A',x:680,y:139,side:1,label:'Nhiệt độ ổ DE',tag:'CR-101.drive_end_bearing.temperature_c',alarms:{H:'TAH',HH:'TAHH'}},
+      {code:'TT-1014',x:807,y:139,side:1,label:'Nhiệt độ cuộn dây',tag:'CR-101.main_motor.winding_temperature_c',alarms:{H:'TAH',HH:'TAHH'}},
+      {code:'II-1015',x:925,y:328,side:1,dcs:true,label:'Dòng motor',tag:'CR-101.main_motor.current_a',alarms:{H:'IAH'},
+        companionTag:'CR-101.main_motor.power_kw',companionCode:'JI-1015'},
+      {code:'VT-1011',x:368,y:265,side:-1,label:'Rung RMS máy đập',tag:'CR-101.vibration_sensor.vibration_mm_s',alarms:{H:'VAH',HH:'VAHH'}},
+      {code:'PT-1016',x:380,y:389,side:-1,label:'Áp suất bôi trơn',tag:'CR-101.lubrication.pressure_bar',alarms:{L:'PAL',LL:'PALL'}}
     ],
     trips:[
-      {code:'I-1010',x:963,y:363,tag:'CR-101.trip_feedback',
-        reasons:['motor_overcurrent','low_oil_pressure','motor_overtemperature','bearing_overtemperature'],
-        description:'Kẹt rotor; fault mất áp ≥60 s; cuộn dây nội bộ ≥110 °C; ổ DE nội bộ ≥90 °C. NDE chỉ cảnh báo.'},
-      {code:'I-1000',x:156,y:539,description:'CR-101 trip → dừng AF-101'},
-      {code:'I-1019',x:955,y:585,description:'Áp dầu đủ mới cho phép khởi động CR-101'}
+      {code:'I-1010',x:930,y:405,tag:'CR-101.trip_feedback',reasons:['motor_overcurrent','low_oil_pressure','motor_overtemperature','bearing_overtemperature'],
+        description:'Kẹt rotor; mất áp dầu; cuộn dây nội bộ ≥110 °C; ổ DE nội bộ ≥90 °C.'}
     ],
-    notes:['Nguồn vào tương ứng feeds.crusher. AF-101, cụm lọc bụi và tuyến dầu là cấu hình minh họa.',
-      'VT-1011 ở gối DE là giả định bản vẽ. I-1010 đọc phản hồi trip của solver.']
+    notes:['JI-1015 là công suất ước tính, xem cùng II-1015. Vị trí lắp đầu đo rung và điểm lấy áp dầu được vẽ quy ước.']
   },
 
   P02:{
-    title:'Vận chuyển', faultAsset:'BC-101',
+    title:'P02 · Vận chuyển', revision:'Rev C', size:[1200,550], equipmentReadings:true,
     equipment:[
-      ['BC-101','belt',550,370,false,'Băng tải chính'],
-      ['MS-101','box',306,202,true,'Tách sắt treo',-35],
-      ['MD-101','box',494,202,true,'Dò kim loại',-35],
-      ['AT-101','box',687,202,true,'Phân tích online tùy chọn',-35]
+      ['BC-101','belt',595,325,'Băng tải chính',62,'BC-101',0,1.72]
     ],
     routes:[
-      ['material','M169 370H375',true],['material','M725 370H1028',true],
-      ['sense','M306 224V349H379M494 224V355M687 224V355',false,true],
-      ['sense','M425 319V355M592 319V355M516 385V437M350 468H390V382M692 385V437M897 298V370M543 112H494V180M741 111H687V180M744 319V338H710V355'],
-      ['electric','M494 180V109H462',true,true],['electric','M412 109H398V304H401V355',true,true],
-      ['electric','M992 444V491H1040',true,true]
+      ['material','M179 325H294',true],['material','M896 325H1021',true],
+      ['measure','M370 162V307M595 162V294M713 254.48H779.04M504 409V344'],
+      ['data','M802 344V392',true]
     ],
-    connectors:[['L1-12','P01',18,370,'L1-12 · Từ CR-101'],['L1-23','P03',1028,370,'L1-23 · Đến SK-101']],
-    labels:[[390,540,'Puly đuôi'],[713,416,'Puly đầu'],[899,315,'Máng chuyển liệu'],[1038,512,'Về P01']],
+    connectors:[['L1-12','P01',28,325,'L1-12 · Từ CR-101'],['L1-23','P03',1021,325,'L1-23 · Đến ST-101']],
+    labels:[[337,377,'Puly đuôi'],[859,377,'Puly đầu']],
     points:[
-      {code:'ST-1021',x:425,y:293,side:-1,label:'Tốc độ băng',tag:'BC-101.belt.speed_m_s'},
-      {code:'WIT-1022',x:592,y:293,side:-1,label:'Lưu lượng cân băng',tag:'BC-101.belt_scale.measured_flow_tph'},
-      {code:'ZS-1023',x:516,y:463,side:1,label:'Công tắc lệch băng',tag:'BC-101.misalignment_switch.condition'},
-      {code:'SSL-1024',x:324,y:468,label:'Zero-speed puly đuôi',hold:true},
-      {code:'IT-1025',x:744,y:293,side:1,label:'Dòng motor băng ước tính',tag:'BC-101.belt_drive.current_a',alarms:{H:'IAH'}},
-      {code:'HS-1026',x:692,y:463,label:'Công tắc giật dây',hold:true},
-      {code:'LSH-1027',x:897,y:272,label:'Mức cao máng chuyển',hold:true},
-      {code:'XS-1028',x:569,y:112,label:'Tiếp điểm dò kim loại',hold:true},
-      {code:'AT-1029',x:767,y:111,label:'Đầu đo phân tích online',hold:true}
+      {code:'ST-1021',x:370,y:136,side:1,label:'Tốc độ băng',tag:'BC-101.belt.speed_m_s'},
+      {code:'WIT-1022',x:595,y:136,side:1,label:'Lưu lượng cân băng',tag:'BC-101.belt_scale.measured_flow_tph'},
+      {code:'IT-1025',x:687,y:254.48,side:-1,label:'Dòng motor đầu dẫn động, ước tính',tag:'BC-101.belt_drive.current_a',alarms:{H:'IAH'}},
+      {code:'ZS-1023',x:504,y:435,label:'Công tắc lệch băng',tag:'BC-101.misalignment_switch.condition'}
     ],
     trips:[
-      {code:'I-1020',x:828,y:453,tag:'BC-101.trip_feedback',reasons:['belt_misalignment'],
-        description:'Lệch băng ≥15 s. Trip và tiếp điểm ZS cùng sinh từ fault nội bộ.'},
-      {code:'I-1028',x:437,y:109,description:'MD-101 phát hiện kim loại → dừng BC-101'},
-      {code:'I-1029',x:992,y:420,description:'BC-101 dừng → dừng CR-101 và AF-101'}
+      {code:'I-1020',x:802,y:416,tag:'BC-101.trip_feedback',reasons:['belt_misalignment'],
+        description:'Trip khi lỗi lệch băng kéo dài ≥15 s. ZS-1023 và trip cùng phản ánh lỗi nội bộ.'}
     ],
-    notes:['Trượt băng và tắc máng làm giảm lưu lượng. Tắc hoàn toàn hiển thị BLOCKED; không có trip zero-speed.',
-      'I-1020 và ZS-1023 dùng hai kênh phản hồi riêng. Cả hai xuất phát từ fault lệch băng nội bộ.']
+    notes:['Tín hiệu lệch băng và phản hồi trip là hai kênh riêng. Tắc máng và trượt băng ảnh hưởng đến dòng liệu.']
   },
 
   P03:{
-    title:'Lưu trữ và phối trộn sơ bộ', capacity:['ST-101',915,301], faultAsset:'ST-101',
+    title:'P03 · Lưu trữ nguyên liệu', revision:'Rev C', size:[1200,535], equipmentReadings:true, capacities:['ST-101'],
     equipment:[
-      ['SK-101','stacker',349,321,true,'Máy rải liệu chevron',53],
-      ['ST-101A','pile',597,257,true,'Đống A chỉ là cấu hình minh họa',57],
-      ['ST-101B','pile',597,425,true,'Đống B chỉ là cấu hình minh họa',57]
+      ['ST-101','pile',600,330,'Kho nguyên liệu dùng chung',101,'ST-101',0,2.25]
     ],
     routes:[
-      ['material','M169 321H313',true],['material','M406 310H477V287H519',true,true],
-      ['material','M477 310V455H519',true,true],['material','M675 287H754V362H1028',true,true],
-      ['material','M675 455H754V362',false,true],
-      ['sense','M274 281V321H313M392 256V282M277 423V348H313M631 169V221H597'],
-      ['electric','M657 143H749V149H802',true],['electric','M854 149H928',true],['electric','M980 149H1051',true],
-      ['electric','M322 500H242V337H313',true,true],['electric','M502 512H477V455',true,true]
+      ['material','M179 397H424',true],['material','M776 397H1021',true],
+      ['measure','M600 165V251'],['electric','M626 139H702',true],
+      ['data','M665 139V72H981V113',true],['data','M855 72V113',true]
     ],
-    connectors:[['L1-23','P02',18,321,'L1-23 · Từ BC-101'],['L1-34','P04',1028,362,'L1-34 · Đến RC-101']],
-    labels:[[731,235,'ST-101 · Một kho mô phỏng'],[915,326,'Mức và dung tích dùng chung cho A/B'],
-      [930,420,'Khóa nhận liệu · mức cao giả khi bật interlock'],[930,441,'hoặc lỗi truyền động stacker; đầy kho giới hạn nhập']],
+    connectors:[['L1-23','P02',28,397,'L1-23 · Từ BC-101'],['L1-34','P04',1021,397,'L1-34 · Đến RC-101']],
+    labels:[[374,381,'Điểm nhận liệu'],[856,382,'Điểm thu hồi']],
     points:[
-      {code:'ZT-1041',x:274,y:255,label:'Vị trí di chuyển stacker',hold:true},
-      {code:'ZT-1042',x:392,y:230,label:'Chiều cao cần stacker',hold:true},
-      {code:'ZS-1043',x:277,y:449,label:'Tiếp điểm cuối hành trình stacker',hold:true},
-      {code:'LT-1051',x:631,y:143,side:-1,label:'Mức liệu chung ST-101',tag:'ST-101.level_sensor.measured_level_fraction'},
-      {code:'LI-1051',x:828,y:149,dcs:true,label:'Mức liệu ST-101 trên DCS',tag:'ST-101.level_sensor.measured_level_fraction',alarms:{L:'LAL',LL:'LALL',H:'LAH',HH:'LAHH'}},
-      {code:'LSH-1052',x:954,y:149,dcs:true,label:'Tiếp điểm DCS mức cao ≥90%',tag:'ST-101.level_high_switch'},
-      {code:'LSL-1053',x:1077,y:149,dcs:true,label:'Tiếp điểm DCS mức thấp ≤10%',tag:'ST-101.level_low_switch'}
+      {code:'LT-1051',x:600,y:139,side:-1,label:'Mức kho',tag:'ST-101.level_sensor.measured_level_fraction'},
+      {code:'LI-1051',x:728,y:139,dcs:true,label:'Chỉ thị mức kho',tag:'ST-101.level_sensor.measured_level_fraction',alarms:{L:'LAL',LL:'LALL',H:'LAH',HH:'LAHH'}},
+      {code:'LSH-1052',x:855,y:139,dcs:true,label:'Tiếp điểm suy ra ≥90%',tag:'ST-101.level_high_switch'},
+      {code:'LSL-1053',x:981,y:139,dcs:true,label:'Tiếp điểm suy ra ≤10%',tag:'ST-101.level_low_switch'}
     ],
-    trips:[
-      {code:'I-1040',x:346,y:500,description:'Đảo chiều stacker ở cuối hành trình'},
-      {code:'I-1050',x:526,y:512,description:'Đống đầy → chuyển đống A/B'}
-    ],
-    notes:['ST-101 được mô phỏng là một kho. A/B minh họa hai đống cùng dùng số đo mức, alarm và dung tích của ST-101.',
-      'Chuyển đống A/B là logic HOLD. Solver khóa nhận liệu khi có mức cao giả với high_level_interlock bật hoặc lỗi truyền động stacker; kho đầy giới hạn lượng nhập.']
+    notes:['Solver khóa nhận liệu khi có lỗi mức cao giả và interlock được bật, hoặc lỗi truyền động rải liệu. Kho đầy giới hạn lượng nhập.']
   },
 
   P04:{
-    title:'Thu hồi và cất vào bin', size:[1200,690], capacity:['BN-101',1034,385], faultAsset:'RC-101',
+    title:'P04 · Thu hồi và cấp phễu', revision:'Rev C', size:[1200,590], equipmentReadings:true, capacities:['BN-101'],
     equipment:[
-      ['RC-101','reclaimer',277,329,false,'Máy rút liệu cầu cào'],
-      ['BC-102','belt',570,329,true,'Băng thu hồi minh họa'],
-      ['BN-101','bin',882,329,false,'Phễu trung gian'],
-      ['DC-103','filter',689,110,true,'Lọc bụi đỉnh phễu tùy chọn',-36]
+      ['RC-101','reclaimer',363,350,'Máy rút liệu cầu cào',66,'RC-101',0,1.52],
+      ['BN-101','bin',827,350,'Phễu trung gian',109,'BN-101',-45,1.45]
     ],
     routes:[
-      ['material','M169 329H214',true],['material','M340 329H395',true],['material','M745 329H820',true],
-      ['material','M882 383V428H1028',true],['gas','M895 276V110H739',true,true],
-      ['sense','M227 245V299M373 299V329M730 344V406M803 376V351H822'],
-      ['electric','M201 219H148V168',true],
-      ['electric','M803 376H776V135H824',true],['electric','M876 135H952',true],['electric','M1004 135H1074',true],
-      ['electric','M978 161V232H973',true,true],['electric','M921 232H277V299',true,true],
-      ['electric','M935 490H602V512H303V354',true,true],['electric','M479 484V463H277V354',true,true]
+      ['material','M179 365H267',true],['material','M459 365H737',true],['material','M827 428H1021',true],
+      ['measure','M335 158V303M524 158V365M827 158V273'],
+      ['electric','M853 132H882',true],
+      ['data','M867 132V68H1112V106',true],['data','M1008 68V106',true],
+      ['data','M432 383V428H490',true]
     ],
-    connectors:[['L1-34','P03',18,329,'L1-34 · Từ ST-101'],['outlet',null,1028,428,'Đến WF-201']],
-    labels:[[906,584,'Công tắc mức vật lý độc lập: chưa mô phỏng'],
-      [620,444,'BC-102 · băng thu hồi minh họa'],[664,551,'BN-101 hết dung tích nhận → RC-101 chờ xả']],
+    connectors:[['L1-34','P03',28,365,'L1-34 · Từ ST-101'],['outlet','Z01-L02-P01',1021,428,'Đến WF-201|Z01–L02']],
+    labels:[[386,284,'Cầu di chuyển · giàn cào'],[363,439,'Xích cào'],[622,345,'Dòng liệu từ đầu ra reclaimer']],
     points:[
-      {code:'IT-1061',x:227,y:219,side:1,label:'Dòng truyền động xích cào',tag:'RC-101.scraper_chain.current_a',alarms:{H:'IAH'}},
-      {code:'JI-1061',x:148,y:142,dcs:true,label:'Công suất điện ước tính xích cào',tag:'RC-101.scraper_chain.power_kw'},
-      {code:'WIT-1062',x:373,y:273,side:-1,label:'Nguồn: reclaimer.outlet_tph; cân thật nằm trên BC-102 (chưa mô phỏng)',tag:'RC-101.reclaim_belt_scale.flow_tph'},
-      {code:'SSL-1071',x:730,y:432,label:'Zero-speed BC-102',hold:true},
-      {code:'LT-1081',x:803,y:402,side:-1,label:'Mức liệu BN-101',tag:'BN-101.level_sensor.measured_level_fraction'},
-      {code:'LI-1081',x:850,y:135,dcs:true,label:'Mức liệu BN-101 trên DCS',tag:'BN-101.level_sensor.measured_level_fraction',alarms:{L:'LAL',LL:'LALL',H:'LAH',HH:'LAHH'}},
-      {code:'LSH-1084',x:978,y:135,dcs:true,label:'Tiếp điểm DCS mức cao ≥90%',tag:'BN-101.level_high_switch'},
-      {code:'LSL-1085',x:1100,y:135,dcs:true,label:'Tiếp điểm DCS mức thấp ≤10%',tag:'BN-101.level_low_switch'},
-      {code:'LIC-1086',x:947,y:232,dcs:true,label:'Điều khiển tốc độ RC-101 theo mức BN-101',hold:true}
+      {code:'IT-1061',x:335,y:132,side:-1,label:'Dòng motor xích cào',tag:'RC-101.scraper_chain.current_a',alarms:{H:'IAH'},
+        companionTag:'RC-101.scraper_chain.power_kw',companionCode:'JI-1061'},
+      {code:'WIT-1062',x:524,y:132,side:1,label:'Lưu lượng từ reclaimer.outlet_tph',tag:'RC-101.reclaim_belt_scale.flow_tph'},
+      {code:'LT-1081',x:827,y:132,side:-1,label:'Mức phễu',tag:'BN-101.level_sensor.measured_level_fraction'},
+      {code:'LI-1081',x:908,y:132,dcs:true,label:'Chỉ thị mức phễu',tag:'BN-101.level_sensor.measured_level_fraction',alarms:{L:'LAL',LL:'LALL',H:'LAH',HH:'LAHH'}},
+      {code:'LSH-1084',x:1008,y:132,dcs:true,label:'Tiếp điểm suy ra ≥90%',tag:'BN-101.level_high_switch'},
+      {code:'LSL-1085',x:1112,y:132,dcs:true,label:'Tiếp điểm suy ra ≤10%',tag:'BN-101.level_low_switch'}
     ],
     trips:[
-      {code:'I-1060',x:186,y:432,tag:'RC-101.trip_feedback',reasons:['reclaimer_overload','reclaimer_travel_stall'],
-        description:'Kẹt xích ≥30 s hoặc cầu kẹt ≥10 s. Trip theo fault nội bộ.'},
-      {code:'I-1070',x:479,y:508,description:'BC-102 dừng → dừng RC-101'},
-      {code:'I-1080',x:959,y:490,description:'BN-101 mức cao → dừng BC-102 và RC-101'}
+      {code:'I-1060',x:514,y:428,tag:'RC-101.trip_feedback',reasons:['reclaimer_overload','reclaimer_travel_stall'],
+        description:'Trip khi kẹt xích ≥30 s hoặc kẹt cầu ≥10 s.'}
     ],
-    readings:[
-      ['Vị trí cầu','RC-101.bridge_travel.position_m'],['Tốc độ cầu','RC-101.bridge_travel.travel_speed_m_min'],
-      ['Hướng cầu','RC-101.bridge_travel.direction'],['Tiếp điểm hành trình cầu','RC-101.bridge_travel.end_limit'],
-      ['Vị trí giàn cào','RC-101.harrow_encoder.position_m'],['Tốc độ giàn cào','RC-101.harrow_encoder.travel_speed_m_min'],
-      ['Hướng giàn cào','RC-101.harrow_travel.direction'],['Tiếp điểm hành trình giàn cào','RC-101.harrow_travel.end_limit']
-    ],
-    notes:['Công tắc mức vật lý độc lập: chưa mô phỏng. LSH-1084 và LSL-1085 là tiếp điểm DCS suy ra từ cùng số đo mức.']
+    notes:['Dữ liệu cầu và giàn cào nằm trong danh mục live. Khi BN-101 hết dung tích nhận, RC-101 chờ xả.']
   },
-  Overview:{
-    title:'Mục lục P01–P04', size:[1200,375],
-    equipment:[
-      ['P01','overview',165,155,false,'Tiếp nhận và đập',-11,'P01'],
-      ['P02','overview',455,155,false,'Vận chuyển',-11,'P02'],
-      ['P03','overview',745,155,false,'Lưu trữ và phối trộn sơ bộ',-11,'P03'],
-      ['P04','overview',1035,155,false,'Thu hồi và cất vào bin',-11,'P04']
+
+  'Z01-L02-P01':{
+    title:'P01 · Định lượng và phối liệu', size:[1200,520], equipmentReadings:true,
+    equipment:[['WF-201','weighFeeder',574,278,'Cân định lượng',46,'WF-201',0,1.35],
+      ['WF-201-M1','motor',777,356,'Motor cân định lượng',40,null,0,.68]],
+    routes:[['material','M179 278H508',true],['material','M640 278H1021',true],
+      ['shaft','M621 290V356H755'],['measure','M574 152V241M707 152V203H620V268M799 356H873']],
+    connectors:[['feed','P04',28,278,'Từ BN-101|Z01-L01-P04'],
+      ['product','Z01-L02-P02',1021,278,'Đến RM-201|Z01-L02-P02']],
+    points:[
+      {code:'WIT-2011',x:574,y:126,label:'Lưu lượng phối liệu',tag:'WF-201.outlet_tph'},
+      {code:'ST-2012',x:707,y:126,label:'Tốc độ băng định lượng',tag:'WF-201.feeder_drive.speed_m_s'},
+      {code:'II-2013',x:899,y:356,dcs:true,label:'Dòng motor cân định lượng',tag:'WF-201.feeder_drive.current_a'}
     ],
-    routes:[['material','M276 155H344',true],['material','M566 155H634',true],['material','M856 155H924',true]],
-    labels:[[165,173,'Tiếp nhận và đập'],[455,173,'Vận chuyển'],[745,173,'Lưu trữ và phối trộn sơ bộ'],
-      [1035,173,'Thu hồi và cất vào bin'],[600,265,'Chọn một khối để mở bản vẽ công nghệ tương ứng.']]
+    notes:['WF-201 biểu diễn cụm cân định lượng của mô phỏng. WIT-2011 hiển thị tổng lưu lượng phối liệu.']
   },
-  Legend:{title:'Ký hiệu P&ID Line 1', legend:true}
+  'Z01-L02-P02':{
+    title:'P02 · Nghiền và sấy đồng thời', size:[1200,600], equipmentReadings:true,
+    equipment:[['RM-201','rawMill',590,311,'Máy nghiền và sấy liệu',62,'RM-201',0,1.4],
+      ['RM-201-M1','motor',461,365,'Motor chính máy nghiền',38,null,0,.69]],
+    routes:[['material','M179 311H521',true],['material','M659 311H1021',true],
+      ['gas','M179 215H542V265',true],['gas','M658.6 286H690V215H1021',true],['heat','M179 121H590V253',true],
+      ['recycle','M179 459H716V349H655',true],['shaft','M483 365H547V346'],
+      ['data','M635 280V117H677',true],
+      ['measure','M390 284V311M879 161V215M797 397V343H657M600 441V366M376 365H439']],
+    connectors:[['feed','Z01-L02-P01',28,311,'Từ WF-201|Phối liệu'],
+      ['gas','Z01-L02-P04',28,215,'Từ FN-201|Khí công nghệ'],
+      ['heat',null,28,121,'Từ PH-301|Nhiệt thu hồi'],
+      ['recycle','Z01-L02-P03',28,459,'Từ SP-201|Hồi liệu thô'],
+      ['gas-out',null,1021,215,'Khí ra RM-201'],
+      ['product','Z01-L02-P03',1021,311,'Đến SP-201|Liệu sau nghiền']],
+    points:[
+      {code:'WIT-2022',x:390,y:258,label:'Lưu lượng cấp mới',tag:'RM-201.fresh_inlet_tph'},
+      {code:'PDI-2023',x:703,y:117,dcs:true,label:'Chỉ thị chênh áp máy nghiền, giá trị mô hình',tag:'RM-201.mill.differential_pressure_pa'},
+      {code:'TT-2021',x:879,y:135,side:1,label:'Nhiệt độ khí tại cửa ra RM-201',tag:'RM-201.gas_outlet_temperature_c'},
+      {code:'PT-2024',x:797,y:423,label:'Áp suất thủy lực',tag:'RM-201.hydraulic_unit.pressure_bar'},
+      {code:'VT-2025',x:600,y:467,label:'Rung máy nghiền',tag:'RM-201.mill_vibration_sensor.vibration_mm_s'},
+      {code:'II-2026',x:350,y:365,dcs:true,side:-1,label:'Dòng motor nghiền',tag:'RM-201.main_motor.current_a',
+        companionTag:'RM-201.main_motor.power_kw',companionCode:'JI-2026'}
+    ],
+    notes:['PDI-2023 nhận giá trị chênh áp do mô hình tính. Nét chấm thể hiện dữ liệu hiển thị, vị trí các đầu lấy áp chưa được đặc tả.']
+  },
+  'Z01-L02-P03':{
+    title:'P03 · Phân ly và hồi lưu', size:[1200,535], equipmentReadings:true,
+    equipment:[['SP-201','separator',584,269,'Máy phân ly rotor',82,'SP-201',0,1.45],
+      ['SP-201-M1','motor',584,96,'Motor rotor phân ly',-36,null,0,.68]],
+    routes:[['material','M179 269H522',true],['material','M646 269H1021',true],
+      ['recycle','M584 333V426H1021',true],['shaft','M584 118V212'],
+      ['measure','M453 96H562M606 96H731']],
+    connectors:[['feed','Z01-L02-P02',28,269,'Từ RM-201|Liệu sau nghiền'],
+      ['fine',null,1021,269,'Đến SL-301|Bột liệu mịn'],
+      ['coarse','Z01-L02-P02',1021,426,'Về RM-201|Hồi liệu thô']],
+    points:[
+      {code:'ST-2031',x:427,y:96,side:-1,label:'Tốc độ rotor phân ly',tag:'SP-201.separator_drive.speed_rpm'},
+      {code:'II-2032',x:757,y:96,dcs:true,label:'Dòng motor phân ly',tag:'SP-201.separator_drive.current_a'}
+    ],
+    notes:['Bột liệu mịn sang SL-301 tại Zone 2. Nhánh liệu thô quay lại máy nghiền RM-201.']
+  },
+  'Z01-L02-P04':{
+    title:'P04 · Cấp và điều tiết khí công nghệ', size:[1200,545], equipmentReadings:true,
+    equipment:[['FN-201','fan',540,279,'Quạt công nghệ',53,'FN-201',0,1.35],
+      ['FN-201-M1','motor',540,418,'Motor quạt',41,null,0,.69],
+      ['Damper FN-201','damper',690,279,'Damper FN-201 · vị trí quy ước',-23]],
+    routes:[['gas','M179 279H501',true],['gas','M579 279H673'],['gas','M707 279H1021',true],
+      ['shaft','M540 316V396'],
+      ['measure','M338 161V279M540 161V242M765 161V279M690 392V295M411 418H518']],
+    connectors:[['gas',null,28,279,'Khí vào|FN-201'],
+      ['mill','Z01-L02-P02',1021,279,'Đến RM-201|Khí công nghệ']],
+    points:[
+      {code:'PT-2042',x:338,y:135,label:'Áp suất cửa hút quạt',tag:'FN-201.inlet.gauge_pressure_pa'},
+      {code:'TT-2043',x:540,y:135,label:'Nhiệt độ ổ trục quạt',tag:'FN-201.fan_bearing.temperature_c'},
+      {code:'FIT-2041',x:765,y:135,label:'Lưu lượng khí quạt',tag:'FN-201.airflow_m3_s'},
+      {code:'ZI-2044',x:690,y:418,dcs:true,label:'Độ mở damper FN-201, vị trí lắp quy ước',tag:'FN-201.damper.opening_fraction'},
+      {code:'II-2045',x:385,y:418,dcs:true,side:-1,label:'Dòng motor quạt',tag:'FN-201.fan_drive.current_a',
+        companionTag:'FN-201.fan_drive.power_kw',companionCode:'JI-2045'}
+    ],
+    notes:['Vị trí damper trên tuyến khí là quy ước bản vẽ. Chỉ thị ZI-2044 lấy độ mở live của FN-201.']
+  },
+
+  Legend:{title:'Ký hiệu P&ID Zone 1', legend:true}
 };
 
 const pidShapes = {
-  overview:'<rect x="-111" y="-52" width="222" height="104" rx="8"/>',
-  feeder:'<rect x="-67" y="-21" width="134" height="42" rx="4"/><path d="M-52 10H52M-40 -10V10M-20 -10V10M0 -10V10M20 -10V10M40 -10V10"/>',
-  crusher:'<path d="M-78 -65H78L59 65H-59Z"/><circle r="30"/><path d="M-30 0H30M0 -30V30M-21 -21L21 21M21 -21L-21 21M-82 -4V8Q-72 25 -62 8V-4M62 -4V8Q72 25 82 8V-4"/>',
+  crusher:'<path d="M-82 -54H82L49 54H-49Z"/>'+
+    '<path d="M-49 -54V54M49 -54V54M-33 -36L33 36M33 -36L-33 36M0 -65V-54M0 54V65M65 0H75" fill="none"/>',
   motor:'<circle r="32"/><text y="6" class="pid-label">M</text>',
-  box:'<rect x="-55" y="-22" width="110" height="44" rx="4"/>',
-  filter:'<rect x="-50" y="-25" width="100" height="50"/><path d="M-25 -12V12M0 -12V12M25 -12V12"/>',
-  fan:'<circle r="23"/><path d="M-10 10L0 -13 10 10Z"/>',
-  valve:'<circle r="18"/><path d="M-13 0H13M0 -13V13"/>',
-  belt:'<rect x="-175" y="-15" width="350" height="30" rx="15"/><circle cx="-160" r="12"/><circle cx="160" r="12"/>',
-  stacker:'<path d="M-55 27H46M-36 27V-11L57 -39V-20L-20 10V27"/>',
-  pile:'<path d="M-78 30L0 -35 78 30Z M-82 34H82"/>',
-  reclaimer:'<path d="M-63 25V-30H63V25M-63 -15H63M-44 14L-15 -10M-4 14L25 -10M35 14L58 -7"/>',
-  bin:'<path d="M-62 -53H62V19L21 54H-21L-62 19Z"/>'
+  belt:'<rect x="-175" y="-11" width="350" height="22" rx="11"/>'+
+    '<circle cx="-161" r="7"/><circle cx="159" r="7"/><path d="M-29 -11V-18H29V-11" fill="none"/>'+
+    '<g><title>Motor đầu dẫn động băng tải</title><path d="M139 -41H159V-10" fill="none"/>'+
+    '<circle cx="123" cy="-41" r="16"/><text x="123" y="-35" class="pid-label">M</text></g>',
+  pile:'<path d="M-78 30L0 -35 78 30Z"/><path d="M-82 34H82" fill="none"/>',
+  reclaimer:'<path d="M-63 -15H63V-5H-63Z"/>'+
+    '<path d="M-57 -5V25M57 -5V25M-64 29H64M-30 -5L-44 13M-5 -5L-19 13M20 -5L6 13M45 13H63V9" fill="none"/>'+
+    '<rect x="-47" y="13" width="94" height="9" rx="4.5"/>',
+  bin:'<path d="M-62 -53H62V13L18 42V54H-18V42L-62 13Z"/>',
+  weighFeeder:'<path d="M-25 -27H16L8 -10H-17Z"/><rect x="-49" y="-10" width="98" height="20" rx="10"/>'+
+    '<circle cx="-37" r="6"/><circle cx="37" r="6"/><path d="M-14 10V17H14V10" fill="none"/>',
+  rawMill:'<path d="M-15 -41H15V-31L40 -18H49V23L30 39H-30L-49 23V-18H-40L-15 -31Z"/>'+
+    '<path d="M-33 13H33M-25 19H25M-24 -4L-9 11M24 -4L9 11" fill="none"/><circle cx="-26" cy="-7" r="9"/><circle cx="26" cy="-7" r="9"/>',
+  separator:'<path d="M-43 -31Q0 -48 43 -31V10L17 28V44H-17V28L-43 10Z"/>'+
+    '<path d="M-43 -22H43M0 -22V-13M-22 7H22M-14 -8V13M0 -10V13M14 -8V13" fill="none"/>',
+  fan:'<circle r="27"/><path d="M-29 0H-25M25 0H29M0 -17L16 9H-16Z" fill="none"/>',
+  damper:'<rect x="-17" y="-10" width="34" height="20"/><path d="M-13 7L13 -7M0 0V16" fill="none"/>'
 };
 
 const pidLineKeys = [
-  ['material','Dòng vật liệu'],['crusher-electric','Tín hiệu điện'],['crusher-gas','Khí bụi'],
-  ['crusher-oil','Dầu bôi trơn'],['','Đường process instrument'],['crusher-field','Thiết bị trường'],
-  ['crusher-dcs','DCS/PLC'],['crusher-trip','Liên động'],['crusher-hold','HOLD · chưa mô phỏng']
+  ['material','Dòng vật liệu'],['crusher-electric','Đường đo và tín hiệu'],['data','Dữ liệu suy ra / phản hồi'],
+  ['gas','Khí công nghệ'],['heat','Nhiệt thu hồi'],['recycle','Hồi liệu thô'],
+  ['crusher-field','Điểm đo hiện trường'],['crusher-dcs','Chỉ thị và trạng thái'],['crusher-trip','Phản hồi trip']
 ];
 
 let activeLinePid='', pidPlantMetadata, pidPlantLoading, pidSummaryInspectorOpen=false;
@@ -1655,76 +1665,90 @@ function pidLabel(x,y,label,extra='') {
 function pidSheetSvg(id,sheet) {
   const marker=(name,color)=>'<marker id="line-pid-'+name+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="'+color+'"/></marker>';
   const defs='<defs>'+marker('material','var(--material)')+marker('electric','var(--crusher-signal)')+
-    marker('oil','var(--crusher-oil)')+marker('gas','var(--pid-gas)')+'</defs>';
-  const routes=(sheet.routes || []).map(([kind,path,arrow,hold])=>
-    '<path class="pid-'+kind+(hold?' pid-hold-route':'')+'" d="'+path+'"'+
+    marker('gas','var(--gas)')+marker('heat','var(--heat)')+marker('recycle','var(--recycle)')+
+    marker('data','var(--crusher-signal)')+'</defs>';
+  const routes=(sheet.routes || []).map(([kind,path,arrow])=>
+    '<path class="pid-'+kind+'" d="'+path+'"'+
     (arrow?' marker-end="url(#line-pid-'+kind+')"':'')+'/>').join('');
-  const bands=(sheet.bands || []).map(([x,y,w,h,label])=>
-    '<rect class="pid-stage-band" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6"/>'+
-    pidLabel(x+w/2,y-14,label,'pid-small')).join('');
-  const equipment=(sheet.equipment || []).map(([code,kind,x,y,hold=false,description='',dy,target,dx=0,scale=1])=>
-    '<g transform="translate('+x+' '+y+')" data-pid-equipment="'+code+'" class="pid-equipment'+(hold?' pid-hold':'')+
-    (target?' pid-sheet-link':'')+'"'+(target?' data-pid-sheet="'+target+'" tabindex="0" role="link" aria-label="'+esc(code+' · '+description)+'"':'')+'>'+
-    '<title>'+esc([code,description,hold?'HOLD · chưa mô phỏng':''].filter(Boolean).join(' · '))+'</title>'+
+  const equipment=(sheet.equipment || []).map(([code,kind,x,y,description,dy,target,dx=0,scale=1])=>{
+    const opensAsset=target && !Object.hasOwn(linePidSheets,target);
+    return '<g transform="translate('+x+' '+y+')" data-pid-equipment="'+code+'" class="pid-equipment'+
+    (target?' pid-sheet-link':'')+'"'+(target?' '+(opensAsset?'data-pid-asset':'data-pid-sheet')+'="'+target+
+      '" tabindex="0" role="'+(opensAsset?'button':'link')+'" aria-label="'+esc(code+' · '+description)+'"':'')+'>'+
+    '<title>'+esc(code+' · '+description)+'</title>'+
     '<g class="pid-symbol" transform="scale('+scale+')">'+pidShapes[kind]+'</g>'+
-    pidLabel(dx,dy ?? (kind==='crusher'?-76:kind==='bin'?75:kind==='pile'?57:kind==='belt'?37:48),code)+
-    (hold?pidLabel(0,(dy ?? (kind==='belt'?37:48))+(sheet.summary?22:16),'HOLD','pid-small'):'')+'</g>').join('');
+    pidLabel(dx,dy,code)+'</g>';
+  }).join('');
   const connectors=(sheet.connectors || []).map(([key,target,x,y,label])=>
     '<g class="pid-connector'+(target?' pid-sheet-link':'')+'" transform="translate('+x+' '+y+')" data-pid-connector="'+key+'"'+
     (target?' data-pid-sheet="'+target+'" tabindex="0" role="link" aria-label="'+esc(label)+'"':'')+'>'+
     '<path class="pid-symbol" d="M0 -20H131L151 0 131 20H0Z"/>'+
-    label.split('|').map((line,i)=>pidLabel(69,label.includes('|')?-3+i*15:5,line,'pid-small')).join('')+'</g>').join('');
+    label.split('|').map((line,i)=>pidLabel(69,label.includes('|')?-5+i*18:5,line,'pid-small')).join('')+'</g>').join('');
   const trips=(sheet.trips || []).map(({code,x,y,tag,reasons,description})=>
-    '<g class="pid-trip-node'+(tag?'':' pid-hold')+'" transform="translate('+x+' '+y+')"'+
-    (tag?' data-pid-trip="'+tag+'" data-pid-solver="'+reasons.join(' ')+'"':'')+'>'+
-    '<title>'+esc(description)+(tag?' · '+tag:' · HOLD · chưa mô phỏng')+'</title>'+
-    (sheet.summary?'<path d="M0 -15L15 0 0 15 -15 0Z"/>':'<path d="M0 -24L24 0 0 24 -24 0Z"/>')+
-    pidLabel(0,5,'I')+pidLabel(0,sheet.summary?31:41,code,'pid-small')+
-    (tag?'<text y="'+(sheet.summary?48:57)+'" class="pid-small" data-pid-trip-value>—</text>':pidLabel(0,57,'HOLD','pid-small'))+'</g>').join('');
+    '<g class="pid-trip-node" transform="translate('+x+' '+y+')" data-pid-trip="'+tag+'" data-pid-solver="'+reasons.join(' ')+'">'+
+    '<title>'+esc(description+' · '+tag)+'</title><path d="M0 -24L24 0 0 24 -24 0Z"/>'+
+    pidLabel(0,5,'I')+pidLabel(0,41,code,'pid-small')+
+    '<text y="57" class="pid-small" data-pid-trip-value>—</text></g>').join('');
   const labels=(sheet.labels || []).map(([x,y,label])=>pidLabel(x,y,label,'pid-small')).join('');
-  const capacity=sheet.capacity?'<text x="'+sheet.capacity[1]+'" y="'+sheet.capacity[2]+
-    '" text-anchor="middle" class="pid-small" data-pid-capacity="'+sheet.capacity[0]+'">—</text>':'';
   const [width,height]=sheet.size || [1200,635];
   return '<svg id="diagram" class="line-pid'+(sheet.summary?' pid-summary':'')+'" viewBox="0 0 '+width+' '+height+'" role="group" aria-label="'+esc(sheet.title)+'">'+defs+
-    (sheet.legend?pidLegendDrawing():bands+routes+equipment+connectors+labels+capacity+trips+'<g data-pid-points></g>')+
+    (sheet.legend?pidLegendDrawing():routes+equipment+connectors+labels+trips+'<g data-pid-points></g>')+
     '<path class="pid-sense" d="M24 '+(height-51)+'H'+(width-24)+'"/>'+
-    pidLabel(width/2,height-23,'Cement Factory Simulator  ·  Z01–L01  ·  '+(sheet.summary?'Tổng hợp':id)+'  ·  '+(sheet.revision || pidRevision),'pid-small')+'</svg>';
+    pidLabel(width/2,height-23,'Cement Factory Simulator  ·  '+(sheet.summary?'Z01–L01 → Z01–L02':sheet.legend?'Chú giải Zone 1':id.startsWith('Z01-L02-')?id:'Z01–L01 · '+id+' · '+(sheet.revision || pidRevision)),'pid-small')+'</svg>';
 }
 
 function pidLegendDrawing() {
-  const equipment=[['feeder','Cấp liệu'],['crusher','Máy đập rotor'],['belt','Băng tải'],['stacker','Stacker'],
-    ['pile','Đống liệu'],['reclaimer','Cầu cào'],['bin','Phễu trung gian'],['filter','Lọc túi'],['motor','Motor']];
+  const equipment=[['crusher','Máy đập rotor'],['belt','Băng tải'],['pile','Đống liệu'],
+    ['reclaimer','Cầu cào'],['bin','Phễu trung gian'],['motor','Motor'],['weighFeeder','Cân định lượng'],
+    ['rawMill','Máy nghiền liệu'],['separator','Máy phân ly rotor'],['fan','Quạt công nghệ']];
   return '<g class="pid-equipment">'+equipment.map(([kind,label],i)=>
     '<g transform="translate('+(120+(i%5)*240)+' '+(110+Math.floor(i/5)*155)+')">'+
     '<g class="pid-symbol" transform="scale(.52)">'+pidShapes[kind]+'</g>'+pidLabel(0,58,label)+'</g>').join('')+'</g>'+
-    pidLabel(600,395,'ISA-5.1 · Đo lường và điều khiển    |    ISO 10628-2 · Ký hiệu thiết bị')+
-    pidLabel(600,435,'I dòng điện · J công suất · L mức · P áp suất · S tốc độ · T nhiệt độ · V rung · W cân/lưu lượng · X dò kim loại · Z vị trí','pid-small')+
-    pidLabel(600,465,'T truyền tín hiệu · I hiển thị · C điều khiển · S công tắc · A alarm · D chênh lệch · H cao · L thấp','pid-small')+
-    pidLabel(600,505,'Loop 4 chữ số theo thiết bị. Hậu tố A/B chỉ các phần tử trong cùng loop. HOLD dùng viền đứt.','pid-small')+
+    pidLabel(600,395,'ISA-5.1 · Đo lường và điều khiển    |    Thiết bị · Ký hiệu chức năng theo quy ước dự án')+
+    pidLabel(600,416,'Tham khảo ISO 10628-2, Autodesk Plant 3D, flowsheet Metso và cấu tạo cầu cào BEUMER FAM.','pid-small')+
+    pidLabel(600,448,'I dòng điện · J công suất · L mức · P áp suất · S tốc độ · T nhiệt độ · V rung · W cân/lưu lượng · Z vị trí','pid-small')+
+    pidLabel(600,476,'T truyền tín hiệu · I hiển thị · C điều khiển · S công tắc · A alarm · D chênh lệch · H cao · L thấp','pid-small')+
+    pidLabel(600,505,'Loop 4 chữ số theo thiết bị. Hậu tố A/B chỉ các phần tử trong cùng loop.','pid-small')+
     '<g transform="translate(270 550)" class="pid-point"><circle class="pid-symbol" r="18"/>'+pidLabel(85,5,'Thiết bị trường','pid-small')+'</g>'+
     '<g transform="translate(540 550)" class="pid-point"><rect class="pid-symbol" x="-18" y="-18" width="36" height="36"/><circle class="pid-symbol" r="18"/><path class="pid-dcs-crossbar" d="M-18 0H18"/>'+pidLabel(77,5,'DCS/PLC','pid-small')+'</g>'+
     '<g transform="translate(800 550)" class="pid-trip-node"><path d="M0 -18L18 0 0 18 -18 0Z"/>'+pidLabel(0,5,'I')+pidLabel(78,5,'Liên động','pid-small')+'</g>';
 }
 
-function renderPid(id='Summary') {
+const pidProcessSheets = {'Z01-L01-P01':'P01','Z01-L01-P02':'P02','Z01-L01-P03':'P03','Z01-L01-P04':'P04'};
+function pidOption(value,label) {
+  return '<option value="'+esc(value)+'">'+esc(label)+'</option>';
+}
+function renderPid(target='Zone1') {
+  const selection=Object.keys(pidProcessSheets).find(key=>pidProcessSheets[key]===target) ||
+    (target==='Zone1'?'Z01':target);
+  const zone=selection==='Legend'?'Z01':selection.slice(0,3);
+  const id=pidProcessSheets[selection] || (selection==='Z01'?'Zone1':selection);
   const sheet=linePidSheets[id];
-  const entering=!activeLinePid;
+  const entry=record.get(selection);
+  const zones=[...record.values()].filter(item=>item.type==='Zone');
+  const lines=[...record.values()].filter(item=>item.type==='Line' && item.parent===zone);
+  const processes=[...record.values()].filter(item=>item.type==='Process');
   activeLinePid=id;
   simulation.asset=null;
   camera=null;
-  const [width,height]=sheet.size || [1200,635];
-  currentDiagram={width,height};
+  const [width,height]=sheet?.size || [1200,635];
+  currentDiagram=sheet?{width,height}:null;
   $('crumbs').innerHTML=link(factory,factoryLabel)+'<span aria-hidden="true">›</span><span aria-current="page">P&amp;ID</span>';
-  $('canvas-heading').innerHTML='<div><span class="eyebrow">P&amp;ID · Z01-L01'+
-    (sheet.summary?'':' · '+id)+'</span><h2>'+esc(sheet.title)+'</h2></div>';
+  $('canvas-heading').innerHTML='<div><span class="eyebrow">P&amp;ID · '+esc(entry?.id || zone)+
+    '</span><h2>'+esc(sheet?.title || entry?.name || selection)+'</h2></div>';
   $('toolbar').hidden=false;
-  $('toolbar').innerHTML='<button data-action="zoom-out" aria-label="Thu nhỏ">−</button><button data-action="zoom-in" aria-label="Phóng to">+</button>'+
-    '<button data-action="reset">Đặt lại góc nhìn</button><select id="switch-pid-sheet" aria-label="Chọn bản vẽ P&amp;ID">'+
-    ['Summary','Overview','Legend','P01','P02','P03','P04'].map(key=>'<option value="'+key+'">'+
-      (key.startsWith('P')?key+' · ':'')+esc(linePidSheets[key].title)+'</option>').join('')+
+  $('toolbar').innerHTML=(sheet?'<button data-action="zoom-out" aria-label="Thu nhỏ">−</button>'+
+    '<button data-action="zoom-in" aria-label="Phóng to">+</button><button data-action="reset">Đặt lại góc nhìn</button>':'')+
+    '<select id="switch-pid-zone" aria-label="Chọn Zone">'+zones.map(item=>pidOption(item.id,item.id+' · '+item.name)).join('')+
+    '</select><select id="switch-pid-sheet" aria-label="Chọn Line hoặc Process">'+pidOption(zone,'Tổng quan '+zone)+
+    lines.map(line=>'<optgroup label="'+esc(line.id.slice(-3)+' · '+line.name)+'">'+
+      (zone==='Z01'?'':pidOption(line.id,line.id.slice(-3)+' · Tổng quan'))+
+      processes.filter(process=>process.parent===line.id).map(process=>
+        pidOption(process.id,line.id.slice(-3)+' '+process.id.slice(-3)+' · '+process.name)).join('')+
+      '</optgroup>').join('')+(zone==='Z01'?pidOption('Legend',linePidSheets.Legend.title):'')+
     '</select>'+
-    (sheet.summary?'<button type="button" id="pid-toggle-inspector" aria-controls="inspector"></button>':
-      '<button type="button" id="pid-back-summary">Về Line 1 · Rev B</button>')+
+    (sheet?.summary?'<button type="button" id="pid-toggle-inspector" aria-controls="inspector"></button>':
+      selection!==zone?'<button type="button" id="pid-back-summary">Về '+zone+'</button>':'')+
     link(factory,'Sơ đồ nhà máy');
   $('pid-toggle-inspector')?.addEventListener('click',()=>{
     pidSummaryInspectorOpen=!pidSummaryInspectorOpen;
@@ -1732,32 +1756,49 @@ function renderPid(id='Summary') {
     setCamera();
   });
   $('pid-back-summary')?.addEventListener('click',()=>{
-    renderPid('Summary');
+    renderPid(zone);
     $('switch-pid-sheet').focus({preventScroll:true});
   });
-  syncPidInspector(Boolean(sheet.summary));
-  $('switch-pid-sheet').value=id;
-  $('switch-pid-sheet').addEventListener('change',event=>renderPid(event.target.value));
+  syncPidInspector(Boolean(sheet?.summary));
+  for (const [control,value] of [['switch-pid-zone',zone],['switch-pid-sheet',selection]]) {
+    $(control).value=value;
+    $(control).addEventListener('change',event=>{
+      renderPid(event.target.value);
+      $(control).focus({preventScroll:true});
+    });
+  }
+  $('app').querySelectorAll('.nav-item[aria-current]').forEach(button=>button.removeAttribute('aria-current'));
+  $('open-pid').setAttribute('aria-current','true');
+  renderInspector(entry || record.get(zone));
+  if (!sheet) {
+    $('canvas-hint').hidden=true;
+    $('canvas').classList.remove('pid-view');
+    $('canvas').innerHTML='<p class="empty" role="status">Chưa có bản vẽ P&amp;ID cho '+esc(selection)+'.</p>';
+    $('legend').innerHTML='';
+    $('canvas-notes').innerHTML='';
+    renderOperationWindow();
+    return;
+  }
   $('canvas-hint').hidden=false;
   $('canvas').classList.add('pid-view');
   $('canvas').innerHTML=pidSheetSvg(id,sheet);
   $('legend').innerHTML=pidLineKeys.map(([key,label])=>'<span><i class="pid-key '+key+'"></i>'+esc(label)+'</span>').join('');
-  if (sheet.summary) $('legend').insertAdjacentHTML('beforeend',
+  if (sheet.equipmentReadings) $('legend').insertAdjacentHTML('beforeend',
     '<span><b class="pid-run-key running"></b>Chạy</span><span><b class="pid-run-key"></b>Dừng</span><span><b class="pid-run-key trip"></b>Trip</span>');
   $('canvas-notes').innerHTML='<section id="pid-content" class="pid-content">'+
-    (sheet.capacity?'<p data-pid-capacity="'+sheet.capacity[0]+'">—</p>':'')+
     (sheet.capacities?'<p>'+sheet.capacities.map(code=>'<span data-pid-capacity="'+code+'">—</span>').join(' · ')+'</p>':'')+
     (sheet.notes || []).map(note=>'<p class="muted">'+esc(note)+'</p>').join('')+
     (sheet.points?.length?'<div id="pid-point-detail" class="pid-point-detail" aria-live="polite"'+(sheet.summary?' hidden':'')+'>Chọn một bong bóng để xem tag và ngưỡng alarm.</div>':'')+
-    (sheet.readings?'<section><h3>Hành trình cầu và giàn cào RC-101</h3><dl class="pid-readings">'+
-      sheet.readings.map(([label,tag])=>'<div><dt title="'+tag+'">'+esc(label)+'</dt><dd data-line-pid-reading="'+tag+'">—</dd></div>').join('')+'</dl></section>':'')+
-    (sheet.faultAsset?'<div><button type="button" id="pid-fault-controls">Thông số và sự cố '+sheet.faultAsset+'</button></div>':'')+'</section>';
-  $('pid-fault-controls')?.addEventListener('click',()=>{
-    simulation.asset=sheet.faultAsset;
-    renderOperationWindow();
-  });
+    (sheet.equipmentReadings?'<div id="pid-live-register"></div>':'')+
+    '</section>';
   if (sheet.points) mountPidPoints($('diagram'),sheet.points);
   const go=event=>{
+    const asset=event.target.closest('[data-pid-asset]');
+    if (asset && !suppressClick) {
+      simulation.asset=asset.dataset.pidAsset;
+      renderOperationWindow();
+      return;
+    }
     const item=event.target.closest('[data-pid-sheet]');
     if (!item || suppressClick || !linePidSheets[item.dataset.pidSheet]) return;
     renderPid(item.dataset.pidSheet);
@@ -1765,40 +1806,36 @@ function renderPid(id='Summary') {
   };
   $('diagram').addEventListener('click',go);
   $('diagram').addEventListener('keydown',event=>{
-    if (event.target.closest('[data-pid-sheet]') && (event.key==='Enter' || event.key===' ')) {
+    if (event.target.closest('[data-pid-sheet],[data-pid-asset]') && (event.key==='Enter' || event.key===' ')) {
       event.preventDefault();
       go(event);
     }
   });
   setCamera();
-  if (entering) renderInspector(record.get('Z01-L01'));
   renderOperationWindow();
-  $('app').querySelectorAll('.nav-item[aria-current]').forEach(button=>button.removeAttribute('aria-current'));
-  $('open-pid').setAttribute('aria-current','true');
   updatePidDemo();
-  if (sheet.capacity || sheet.capacities) readPidPlant();
+  if (sheet.capacities) readPidPlant();
 }
 
 function mountPidPoints(drawing,pointsData) {
   const points=drawing.querySelector('[data-pid-points]');
   points.innerHTML=pointsData.map(point=>{
-    const {code,x,y,tag,label,hold,dcs,side,alarms}=point;
+    const {code,x,y,tag,label,dcs,side,alarms}=point;
     const [prefix,loop]=code.split('-');
-    const tooltip=label+' · '+(hold?'HOLD · chưa mô phỏng':tag);
+    const tooltip=label+' · '+tag;
     const readingX=(side || 0)*33;
     const anchor=side===1?'start':side===-1?'end':'middle';
-    return '<g class="pid-point'+(hold?' pid-hold':'')+'" transform="translate('+x+' '+y+')" data-pid-point="'+code+'"'+
-      (tag?' data-pid-tag="'+tag+'" tabindex="0" role="button" aria-label="'+esc(tooltip)+'"':'')+'>'+
+    return '<g class="pid-point" transform="translate('+x+' '+y+')" data-pid-point="'+code+'"'+
+      ' data-pid-tag="'+tag+'" tabindex="0" role="button" aria-label="'+esc(tooltip)+'">'+
       '<title>'+esc(tooltip)+'</title>'+
       (dcs?'<rect class="pid-symbol" x="-26" y="-26" width="52" height="52"/>':'')+
       '<circle class="pid-symbol" r="26"/>'+
       (dcs?'<path class="pid-dcs-crossbar" d="M-26 0H26"/>':'')+
-      '<text class="pid-instrument" y="'+(hold?-8:-5)+'">'+prefix+'</text>'+
-      '<text class="pid-instrument" y="'+(hold?5:15)+'">'+loop+'</text>'+
-      (hold?'<text class="pid-hold-text" y="18">HOLD</text>':
-        '<text class="pid-small" x="'+readingX+'" y="'+(side?-2:42)+'" text-anchor="'+anchor+'" data-pid-value>—</text>'+
+      '<text class="pid-instrument" y="-5">'+prefix+'</text>'+
+      '<text class="pid-instrument" y="15">'+loop+'</text>'+
+      '<text class="pid-small" x="'+readingX+'" y="'+(side?-2:42)+'" text-anchor="'+anchor+'" data-pid-value>—</text>'+
         (alarms?'<text class="pid-small pid-alarm-label" x="'+readingX+'" y="'+(side?13:57)+'" text-anchor="'+anchor+'">'+
-          Object.values(alarms).join(' / ')+'</text>':''))+'</g>';
+          Object.values(alarms).join(' / ')+'</text>':'')+'</g>';
   }).join('');
   const choose=event=>{
     const point=event.target.closest('[data-pid-tag]');
@@ -1911,7 +1948,7 @@ function updatePidEquipmentStates() {
   const frame=simulation.error?null:simulation.frame;
   const runLabels={running:'Chạy',stopped:'Dừng',trip:'Trip',unknown:'Chưa có dữ liệu chạy'};
   const states=new Map();
-  for (const node of $('diagram').querySelectorAll('[data-pid-equipment]:not(.pid-hold)')) {
+  for (const node of $('diagram').querySelectorAll('[data-pid-equipment]')) {
     const code=node.dataset.pidEquipment;
     const device=code==='CR-101-M1'?'CR-101':code;
     if (!states.has(device)) states.set(device,pidEquipmentStatus(device,simulation.tags,frame));

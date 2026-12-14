@@ -128,14 +128,9 @@ Phiên live nằm trong RAM và mất khi dừng container. `docker compose down
 
 Tham khảo quy trình sản xuất xi măng Portland trong [EPA AP-42, mục 11.6 (PDF)](https://www.epa.gov/system/files/documents/2025-02/c11s06_final_2-2025_0.pdf).
 
-## Revision bản vẽ P&ID
+## Bản vẽ P&ID Zone 1
 
-Trong Explorer, chọn **P&ID** để mở Line 1 · Rev B. Chọn một thiết bị để xem sheet chi tiết Rev A tương ứng. Danh sách bản vẽ có **Legend** và **Mục lục P01–P04**.
-
-| Bản vẽ | Revision | Ngày | Commit nội dung |
-| --- | --- | --- | --- |
-| Z01–L01, Legend và P01–P04 | Rev A | 2026-12-11 | `8d2b2c3` |
-| Z01–L01, sheet tổng | Rev B | 2026-12-11 | `1900e71` |
+Trong Explorer, chọn **P&ID** để mở sơ đồ live Zone 1, từ nguồn liệu qua Line 1 và Line 2 đến đầu nối SL-301. Chọn thiết bị Line 1 để mở sheet P01–P04 hoặc chọn thiết bị Line 2 để xem trực tiếp thông số và cảnh báo.
 
 ## Phạm vi mô hình
 
