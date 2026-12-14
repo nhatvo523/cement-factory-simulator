@@ -78,6 +78,37 @@ services:
       - "127.0.0.1:${OPCUA_PORT:-4840}:4840"
     restart: unless-stopped
 
+  s7comm:
+    build: &s7comm-build
+      context: .
+      dockerfile: docker/s7comm/Dockerfile
+    profiles: ["s7comm"]
+    environment:
+      S7COMM_EXPLORER_URL: http://demo:8000
+      S7COMM_BIND: 0.0.0.0
+      S7COMM_SESSION: ${S7COMM_SESSION:-}
+    depends_on:
+      demo:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${S7COMM_PORT:-1102}:1102"
+    restart: unless-stopped
+
+  s7comm-demo-02:
+    build: *s7comm-build
+    profiles: ["s7comm-demo-02"]
+    environment:
+      S7COMM_EXPLORER_URL: http://cement-factory-demo-02:8000
+      S7COMM_MAPPING: /app/s7comm_zone2.json
+      S7COMM_BIND: 0.0.0.0
+      S7COMM_SESSION: ${S7COMM_DEMO02_SESSION:-}
+    depends_on:
+      cement-factory-demo-02:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${S7COMM_DEMO02_PORT:-1103}:1102"
+    restart: unless-stopped
+
   grafana:
     image: grafana/grafana:latest
     profiles: ["telemetry"]

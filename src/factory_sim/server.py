@@ -198,24 +198,37 @@ class ExplorerHandler(BaseHTTPRequestHandler):
                 self.log_error("P&ID plant metadata unavailable: %s", error)
                 self.send_json(500, {"error": "P&ID plant metadata unavailable"})
         elif url.path == "/api/live-telemetry":
-            advance = parse_qs(url.query).get("advance") == ["1"]
+            query = parse_qs(url.query)
+            advance = query.get("advance") == ["1"]
+            requested_session = query.get("session", [None])[0]
             with self.live_lock:
-                session = next(reversed(self.live_sessions), None)
+                session = requested_session or next(reversed(self.live_sessions), None)
                 operation = self.live_sessions.get(session)
-                if advance and operation is None:
+                if advance and operation is None and requested_session is None:
                     session = uuid4().hex
                     operation = self.live_sessions[session] = LiveOperation()
             if operation is None:
-                self.send_json(404, {"error": "Open Explorer to start a live session"})
+                message = "Live session not found" if requested_session else "Open Explorer to start a live session"
+                self.send_json(404, {"error": message})
                 return
             if advance:
                 operation.read([], ground_truth=False)
             with operation.lock:
                 frame = operation.public_frame
-                lab = {device: channels.copy() for device, channels in operation.lab_reports.items()}
-            self.send_json(200, {"session": session, "session_started_ms": operation.started_ms, "lab": lab, **{
-                key: frame[key] for key in ("time_s", "measurements", "alarms") if key in frame
-            }})
+                visible = {tag["tag_id"] for tag in operation.tag_config["tags"] if tag.get("visible")}
+                channels = {
+                    **{key: frame[key] for key in ("measurements", "alarms") if key in frame},
+                    "lab": operation.lab_reports,
+                }
+                telemetry = {}
+                for channel, devices in channels.items():
+                    telemetry[channel] = {}
+                    for device, tags in devices.items():
+                        values = {tag_id: value for tag_id, value in tags.items() if tag_id in visible}
+                        if values:
+                            telemetry[channel][device] = values
+            self.send_json(200, {"session": session, "session_started_ms": operation.started_ms,
+                                 "time_s": frame["time_s"], **telemetry})
         elif url.path in ("/api/simulation", "/api/operation"):
             query = parse_qs(url.query, keep_blank_values=True)
             scenario = query.get("scenario", ["baseline"])[0]

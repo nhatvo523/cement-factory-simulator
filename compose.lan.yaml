@@ -11,3 +11,9 @@ services:
   opcua:
     ports:
       - "${CEMENT_FACTORY_LAN_IP}:${OPCUA_PORT:-4840}:4840"
+  s7comm:
+    ports:
+      - "${CEMENT_FACTORY_LAN_IP}:${S7COMM_PORT:-1102}:1102"
+  s7comm-demo-02:
+    ports:
+      - "${CEMENT_FACTORY_LAN_IP}:${S7COMM_DEMO02_PORT:-1103}:1102"

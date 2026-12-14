@@ -48,7 +48,8 @@ async def build_nodes(server, topics, catalog, prefix="factory", namespace_uri=N
     equipment = {}
     tags = defaultdict(list)
     for tag in catalog["tags"]:
-        tags[tag["device_id"]].append(tag)
+        if tag.get("visible"):
+            tags[tag["device_id"]].append(tag)
     for path, devices in topics.items():
         for device in devices:
             topic = f"{prefix}/{path}/{device}"
