@@ -17,3 +17,9 @@ services:
   s7comm-demo-02:
     ports:
       - "${CEMENT_FACTORY_LAN_IP}:${S7COMM_DEMO02_PORT:-1103}:1102"
+  mc-zone2:
+    ports:
+      - "${CEMENT_FACTORY_LAN_IP}:${MC_ZONE2_PORT:-1504}:5000"
+  slmp-zone4:
+    ports:
+      - "${CEMENT_FACTORY_LAN_IP}:${SLMP_ZONE4_PORT:-1505}:5000"

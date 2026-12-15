@@ -140,6 +140,38 @@ services:
       - "127.0.0.1:${MODBUS_TCP_DEMO02_PORT:-1503}:1502"
     restart: unless-stopped
 
+  mc-zone2:
+    build: &mitsubishi-build
+      context: .
+      dockerfile: docker/mitsubishi/Dockerfile
+    profiles: ["mc-zone2"]
+    environment:
+      MITSUBISHI_EXPLORER_URL: http://cement-factory-demo-02:8000
+      MITSUBISHI_MAPPING: /app/mc_zone2.json
+      MITSUBISHI_BIND: 0.0.0.0
+      MITSUBISHI_SESSION: ${MC_ZONE2_SESSION:-}
+    depends_on:
+      cement-factory-demo-02:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${MC_ZONE2_PORT:-1504}:5000"
+    restart: unless-stopped
+
+  slmp-zone4:
+    build: *mitsubishi-build
+    profiles: ["slmp-zone4"]
+    environment:
+      MITSUBISHI_EXPLORER_URL: http://cement-factory-demo-02:8000
+      MITSUBISHI_MAPPING: /app/slmp_zone4.json
+      MITSUBISHI_BIND: 0.0.0.0
+      MITSUBISHI_SESSION: ${SLMP_ZONE4_SESSION:-}
+    depends_on:
+      cement-factory-demo-02:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SLMP_ZONE4_PORT:-1505}:5000"
+    restart: unless-stopped
+
   grafana:
     image: grafana/grafana:latest
     profiles: ["telemetry"]
