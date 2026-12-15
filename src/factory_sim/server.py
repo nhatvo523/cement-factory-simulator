@@ -47,6 +47,8 @@ CONFIGS = ROOT / "configs"
 PAGES = {
     "/": ("UI/Explorer.html", "text/html; charset=utf-8"),
     "/UI/Explorer.html": ("UI/Explorer.html", "text/html; charset=utf-8"),
+    "/PidSymbols.js": ("UI/PidSymbols.js", "text/javascript; charset=utf-8"),
+    "/UI/PidSymbols.js": ("UI/PidSymbols.js", "text/javascript; charset=utf-8"),
     "/Specification.md": ("Specification.md", "text/plain; charset=utf-8"),
 }
 
