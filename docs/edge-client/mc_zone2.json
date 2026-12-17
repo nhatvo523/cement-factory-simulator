@@ -1,0 +1,1470 @@
+{
+  "layout_version": 1,
+  "protocol": "MC",
+  "source": "demo-02",
+  "zone": "Z02",
+  "default_host_port": 1504,
+  "transport": "tcp",
+  "frame": "3E",
+  "encoding": "binary",
+  "device_type": "D",
+  "word_order_32bit": "low_word_first",
+  "read_command": "0x0401",
+  "blocks": [
+    {
+      "db": 201,
+      "device": "SL-301",
+      "source": "demo-02",
+      "locations": [
+        {
+          "zone": "Z02",
+          "line": "L01"
+        }
+      ],
+      "process": "Z02/L01/P01",
+      "size": 44,
+      "start_register": 2000,
+      "word_count": 22,
+      "tags": [
+        {
+          "tag_id": "SL-301.level_sensor.measured_level_fraction",
+          "channel": "measurements",
+          "offset": 12,
+          "valid_bit": 0,
+          "type": "REAL",
+          "unit": "%",
+          "word_offset": 6,
+          "address": "D2006"
+        },
+        {
+          "tag_id": "SL-301.level_sensor.signal_quality",
+          "channel": "measurements",
+          "offset": 16,
+          "valid_bit": 1,
+          "type": "ENUM",
+          "unit": "",
+          "codes": {
+            "GOOD": 1,
+            "BAD": 2
+          },
+          "word_offset": 8,
+          "address": "D2008"
+        },
+        {
+          "tag_id": "SL-301.level_high_switch",
+          "channel": "measurements",
+          "offset": 20,
+          "valid_bit": 2,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 10,
+          "address": "D2010"
+        },
+        {
+          "tag_id": "SL-301.level_low_switch",
+          "channel": "measurements",
+          "offset": 24,
+          "valid_bit": 3,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 12,
+          "address": "D2012"
+        },
+        {
+          "tag_id": "SL-301.level_sensor.measured_level_fraction.alarm_L",
+          "channel": "alarms",
+          "offset": 28,
+          "valid_bit": 4,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 14,
+          "address": "D2014"
+        },
+        {
+          "tag_id": "SL-301.level_sensor.measured_level_fraction.alarm_LL",
+          "channel": "alarms",
+          "offset": 32,
+          "valid_bit": 5,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 16,
+          "address": "D2016"
+        },
+        {
+          "tag_id": "SL-301.level_sensor.measured_level_fraction.alarm_H",
+          "channel": "alarms",
+          "offset": 36,
+          "valid_bit": 6,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 18,
+          "address": "D2018"
+        },
+        {
+          "tag_id": "SL-301.level_sensor.measured_level_fraction.alarm_HH",
+          "channel": "alarms",
+          "offset": 40,
+          "valid_bit": 7,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 20,
+          "address": "D2020"
+        }
+      ]
+    },
+    {
+      "db": 202,
+      "device": "KF-301",
+      "source": "demo-02",
+      "locations": [
+        {
+          "zone": "Z02",
+          "line": "L01"
+        }
+      ],
+      "process": "Z02/L01/P01",
+      "size": 52,
+      "start_register": 2100,
+      "word_count": 26,
+      "tags": [
+        {
+          "tag_id": "KF-301.outlet_tph",
+          "channel": "measurements",
+          "offset": 12,
+          "valid_bit": 0,
+          "type": "REAL",
+          "unit": "t/h",
+          "word_offset": 6,
+          "address": "D2106"
+        },
+        {
+          "tag_id": "KF-301.feeder_drive.speed_m_s",
+          "channel": "measurements",
+          "offset": 16,
+          "valid_bit": 1,
+          "type": "REAL",
+          "unit": "m/s",
+          "word_offset": 8,
+          "address": "D2108"
+        },
+        {
+          "tag_id": "KF-301.load_cell.signal_quality",
+          "channel": "measurements",
+          "offset": 20,
+          "valid_bit": 2,
+          "type": "ENUM",
+          "unit": "",
+          "codes": {
+            "GOOD": 1,
+            "BAD": 2
+          },
+          "word_offset": 10,
+          "address": "D2110"
+        },
+        {
+          "tag_id": "KF-301.run_feedback",
+          "channel": "measurements",
+          "offset": 24,
+          "valid_bit": 3,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 12,
+          "address": "D2112"
+        },
+        {
+          "tag_id": "KF-301.trip_feedback",
+          "channel": "measurements",
+          "offset": 28,
+          "valid_bit": 4,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 14,
+          "address": "D2114"
+        },
+        {
+          "tag_id": "KF-301.feeder_drive.current_a",
+          "channel": "measurements",
+          "offset": 32,
+          "valid_bit": 5,
+          "type": "REAL",
+          "unit": "A",
+          "word_offset": 16,
+          "address": "D2116"
+        },
+        {
+          "tag_id": "KF-301.outlet_tph.alarm_L",
+          "channel": "alarms",
+          "offset": 36,
+          "valid_bit": 6,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 18,
+          "address": "D2118"
+        },
+        {
+          "tag_id": "KF-301.outlet_tph.alarm_H",
+          "channel": "alarms",
+          "offset": 40,
+          "valid_bit": 7,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 20,
+          "address": "D2120"
+        },
+        {
+          "tag_id": "KF-301.feeder_drive.current_a.alarm_H",
+          "channel": "alarms",
+          "offset": 44,
+          "valid_bit": 8,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 22,
+          "address": "D2122"
+        },
+        {
+          "tag_id": "KF-301.feeder_drive.current_a.alarm_HH",
+          "channel": "alarms",
+          "offset": 48,
+          "valid_bit": 9,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 24,
+          "address": "D2124"
+        }
+      ]
+    },
+    {
+      "db": 203,
+      "device": "PH-301",
+      "source": "demo-02",
+      "locations": [
+        {
+          "zone": "Z02",
+          "line": "L01"
+        }
+      ],
+      "process": "Z02/L01/P02",
+      "size": 60,
+      "start_register": 2200,
+      "word_count": 30,
+      "tags": [
+        {
+          "tag_id": "PH-301.cyclone.differential_pressure_pa",
+          "channel": "measurements",
+          "offset": 12,
+          "valid_bit": 0,
+          "type": "REAL",
+          "unit": "Pa",
+          "word_offset": 6,
+          "address": "D2206"
+        },
+        {
+          "tag_id": "PH-301.preheater_outlet.temperature_c",
+          "channel": "measurements",
+          "offset": 16,
+          "valid_bit": 1,
+          "type": "REAL",
+          "unit": "°C",
+          "word_offset": 8,
+          "address": "D2208"
+        },
+        {
+          "tag_id": "PH-301.run_feedback",
+          "channel": "measurements",
+          "offset": 20,
+          "valid_bit": 2,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 10,
+          "address": "D2210"
+        },
+        {
+          "tag_id": "PH-301.trip_feedback",
+          "channel": "measurements",
+          "offset": 24,
+          "valid_bit": 3,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 12,
+          "address": "D2212"
+        },
+        {
+          "tag_id": "PH-301.cyclone_1.gas_temperature_c",
+          "channel": "measurements",
+          "offset": 28,
+          "valid_bit": 4,
+          "type": "REAL",
+          "unit": "°C",
+          "word_offset": 14,
+          "address": "D2214"
+        },
+        {
+          "tag_id": "PH-301.cyclone_1.gauge_pressure_pa",
+          "channel": "measurements",
+          "offset": 32,
+          "valid_bit": 5,
+          "type": "REAL",
+          "unit": "Pa",
+          "word_offset": 16,
+          "address": "D2216"
+        },
+        {
+          "tag_id": "PH-301.cyclone_2.gas_temperature_c",
+          "channel": "measurements",
+          "offset": 36,
+          "valid_bit": 6,
+          "type": "REAL",
+          "unit": "°C",
+          "word_offset": 18,
+          "address": "D2218"
+        },
+        {
+          "tag_id": "PH-301.cyclone_2.gauge_pressure_pa",
+          "channel": "measurements",
+          "offset": 40,
+          "valid_bit": 7,
+          "type": "REAL",
+          "unit": "Pa",
+          "word_offset": 20,
+          "address": "D2220"
+        },
+        {
+          "tag_id": "PH-301.cyclone_3.gas_temperature_c",
+          "channel": "measurements",
+          "offset": 44,
+          "valid_bit": 8,
+          "type": "REAL",
+          "unit": "°C",
+          "word_offset": 22,
+          "address": "D2222"
+        },
+        {
+          "tag_id": "PH-301.cyclone_3.gauge_pressure_pa",
+          "channel": "measurements",
+          "offset": 48,
+          "valid_bit": 9,
+          "type": "REAL",
+          "unit": "Pa",
+          "word_offset": 24,
+          "address": "D2224"
+        },
+        {
+          "tag_id": "PH-301.cyclone_4.gas_temperature_c",
+          "channel": "measurements",
+          "offset": 52,
+          "valid_bit": 10,
+          "type": "REAL",
+          "unit": "°C",
+          "word_offset": 26,
+          "address": "D2226"
+        },
+        {
+          "tag_id": "PH-301.cyclone_4.gauge_pressure_pa",
+          "channel": "measurements",
+          "offset": 56,
+          "valid_bit": 11,
+          "type": "REAL",
+          "unit": "Pa",
+          "word_offset": 28,
+          "address": "D2228"
+        }
+      ]
+    },
+    {
+      "db": 204,
+      "device": "PH-301",
+      "source": "demo-02",
+      "locations": [
+        {
+          "zone": "Z02",
+          "line": "L01"
+        }
+      ],
+      "process": "Z02/L01/P02",
+      "size": 120,
+      "start_register": 2300,
+      "word_count": 60,
+      "tags": [
+        {
+          "tag_id": "PH-301.preheater_outlet.temperature_c.alarm_L",
+          "channel": "alarms",
+          "offset": 12,
+          "valid_bit": 0,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 6,
+          "address": "D2306"
+        },
+        {
+          "tag_id": "PH-301.preheater_outlet.temperature_c.alarm_H",
+          "channel": "alarms",
+          "offset": 16,
+          "valid_bit": 1,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 8,
+          "address": "D2308"
+        },
+        {
+          "tag_id": "PH-301.preheater_outlet.temperature_c.alarm_HH",
+          "channel": "alarms",
+          "offset": 20,
+          "valid_bit": 2,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 10,
+          "address": "D2310"
+        },
+        {
+          "tag_id": "PH-301.cyclone_1.gas_temperature_c.alarm_L",
+          "channel": "alarms",
+          "offset": 24,
+          "valid_bit": 3,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 12,
+          "address": "D2312"
+        },
+        {
+          "tag_id": "PH-301.cyclone_1.gas_temperature_c.alarm_H",
+          "channel": "alarms",
+          "offset": 28,
+          "valid_bit": 4,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 14,
+          "address": "D2314"
+        },
+        {
+          "tag_id": "PH-301.cyclone_1.gas_temperature_c.alarm_HH",
+          "channel": "alarms",
+          "offset": 32,
+          "valid_bit": 5,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 16,
+          "address": "D2316"
+        },
+        {
+          "tag_id": "PH-301.cyclone_1.gauge_pressure_pa.alarm_L",
+          "channel": "alarms",
+          "offset": 36,
+          "valid_bit": 6,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 18,
+          "address": "D2318"
+        },
+        {
+          "tag_id": "PH-301.cyclone_1.gauge_pressure_pa.alarm_H",
+          "channel": "alarms",
+          "offset": 40,
+          "valid_bit": 7,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 20,
+          "address": "D2320"
+        },
+        {
+          "tag_id": "PH-301.cyclone_1.gauge_pressure_pa.alarm_HH",
+          "channel": "alarms",
+          "offset": 44,
+          "valid_bit": 8,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 22,
+          "address": "D2322"
+        },
+        {
+          "tag_id": "PH-301.cyclone_2.gas_temperature_c.alarm_L",
+          "channel": "alarms",
+          "offset": 48,
+          "valid_bit": 9,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 24,
+          "address": "D2324"
+        },
+        {
+          "tag_id": "PH-301.cyclone_2.gas_temperature_c.alarm_H",
+          "channel": "alarms",
+          "offset": 52,
+          "valid_bit": 10,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 26,
+          "address": "D2326"
+        },
+        {
+          "tag_id": "PH-301.cyclone_2.gas_temperature_c.alarm_HH",
+          "channel": "alarms",
+          "offset": 56,
+          "valid_bit": 11,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 28,
+          "address": "D2328"
+        },
+        {
+          "tag_id": "PH-301.cyclone_2.gauge_pressure_pa.alarm_L",
+          "channel": "alarms",
+          "offset": 60,
+          "valid_bit": 12,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 30,
+          "address": "D2330"
+        },
+        {
+          "tag_id": "PH-301.cyclone_2.gauge_pressure_pa.alarm_H",
+          "channel": "alarms",
+          "offset": 64,
+          "valid_bit": 13,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 32,
+          "address": "D2332"
+        },
+        {
+          "tag_id": "PH-301.cyclone_2.gauge_pressure_pa.alarm_HH",
+          "channel": "alarms",
+          "offset": 68,
+          "valid_bit": 14,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 34,
+          "address": "D2334"
+        },
+        {
+          "tag_id": "PH-301.cyclone_3.gas_temperature_c.alarm_L",
+          "channel": "alarms",
+          "offset": 72,
+          "valid_bit": 15,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 36,
+          "address": "D2336"
+        },
+        {
+          "tag_id": "PH-301.cyclone_3.gas_temperature_c.alarm_H",
+          "channel": "alarms",
+          "offset": 76,
+          "valid_bit": 16,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 38,
+          "address": "D2338"
+        },
+        {
+          "tag_id": "PH-301.cyclone_3.gas_temperature_c.alarm_HH",
+          "channel": "alarms",
+          "offset": 80,
+          "valid_bit": 17,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 40,
+          "address": "D2340"
+        },
+        {
+          "tag_id": "PH-301.cyclone_3.gauge_pressure_pa.alarm_L",
+          "channel": "alarms",
+          "offset": 84,
+          "valid_bit": 18,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 42,
+          "address": "D2342"
+        },
+        {
+          "tag_id": "PH-301.cyclone_3.gauge_pressure_pa.alarm_H",
+          "channel": "alarms",
+          "offset": 88,
+          "valid_bit": 19,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 44,
+          "address": "D2344"
+        },
+        {
+          "tag_id": "PH-301.cyclone_3.gauge_pressure_pa.alarm_HH",
+          "channel": "alarms",
+          "offset": 92,
+          "valid_bit": 20,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 46,
+          "address": "D2346"
+        },
+        {
+          "tag_id": "PH-301.cyclone_4.gas_temperature_c.alarm_L",
+          "channel": "alarms",
+          "offset": 96,
+          "valid_bit": 21,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 48,
+          "address": "D2348"
+        },
+        {
+          "tag_id": "PH-301.cyclone_4.gas_temperature_c.alarm_H",
+          "channel": "alarms",
+          "offset": 100,
+          "valid_bit": 22,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 50,
+          "address": "D2350"
+        },
+        {
+          "tag_id": "PH-301.cyclone_4.gas_temperature_c.alarm_HH",
+          "channel": "alarms",
+          "offset": 104,
+          "valid_bit": 23,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 52,
+          "address": "D2352"
+        },
+        {
+          "tag_id": "PH-301.cyclone_4.gauge_pressure_pa.alarm_L",
+          "channel": "alarms",
+          "offset": 108,
+          "valid_bit": 24,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 54,
+          "address": "D2354"
+        },
+        {
+          "tag_id": "PH-301.cyclone_4.gauge_pressure_pa.alarm_H",
+          "channel": "alarms",
+          "offset": 112,
+          "valid_bit": 25,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 56,
+          "address": "D2356"
+        },
+        {
+          "tag_id": "PH-301.cyclone_4.gauge_pressure_pa.alarm_HH",
+          "channel": "alarms",
+          "offset": 116,
+          "valid_bit": 26,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 58,
+          "address": "D2358"
+        }
+      ]
+    },
+    {
+      "db": 205,
+      "device": "CF-301",
+      "source": "demo-02",
+      "locations": [
+        {
+          "zone": "Z02",
+          "line": "L01"
+        }
+      ],
+      "process": "Z02/L01/P02",
+      "size": 84,
+      "start_register": 2400,
+      "word_count": 42,
+      "tags": [
+        {
+          "tag_id": "CF-301.fan_drive.power_kw",
+          "channel": "measurements",
+          "offset": 12,
+          "valid_bit": 0,
+          "type": "REAL",
+          "unit": "kW",
+          "word_offset": 6,
+          "address": "D2406"
+        },
+        {
+          "tag_id": "CF-301.airflow_m3_s",
+          "channel": "measurements",
+          "offset": 16,
+          "valid_bit": 1,
+          "type": "REAL",
+          "unit": "m³/s",
+          "word_offset": 8,
+          "address": "D2408"
+        },
+        {
+          "tag_id": "CF-301.damper.opening_fraction",
+          "channel": "measurements",
+          "offset": 20,
+          "valid_bit": 2,
+          "type": "REAL",
+          "unit": "%",
+          "word_offset": 10,
+          "address": "D2410"
+        },
+        {
+          "tag_id": "CF-301.fan_bearing.temperature_c",
+          "channel": "measurements",
+          "offset": 24,
+          "valid_bit": 3,
+          "type": "REAL",
+          "unit": "°C",
+          "word_offset": 12,
+          "address": "D2412"
+        },
+        {
+          "tag_id": "CF-301.fan_drive.speed_rpm",
+          "channel": "measurements",
+          "offset": 28,
+          "valid_bit": 4,
+          "type": "REAL",
+          "unit": "rpm",
+          "word_offset": 14,
+          "address": "D2414"
+        },
+        {
+          "tag_id": "CF-301.run_feedback",
+          "channel": "measurements",
+          "offset": 32,
+          "valid_bit": 5,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 16,
+          "address": "D2416"
+        },
+        {
+          "tag_id": "CF-301.trip_feedback",
+          "channel": "measurements",
+          "offset": 36,
+          "valid_bit": 6,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 18,
+          "address": "D2418"
+        },
+        {
+          "tag_id": "CF-301.draft_gauge_pa",
+          "channel": "measurements",
+          "offset": 40,
+          "valid_bit": 7,
+          "type": "REAL",
+          "unit": "Pa",
+          "word_offset": 20,
+          "address": "D2420"
+        },
+        {
+          "tag_id": "CF-301.fan_drive.current_a",
+          "channel": "measurements",
+          "offset": 44,
+          "valid_bit": 8,
+          "type": "REAL",
+          "unit": "A",
+          "word_offset": 22,
+          "address": "D2422"
+        },
+        {
+          "tag_id": "CF-301.damper.open_limit",
+          "channel": "measurements",
+          "offset": 48,
+          "valid_bit": 9,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 24,
+          "address": "D2424"
+        },
+        {
+          "tag_id": "CF-301.damper.closed_limit",
+          "channel": "measurements",
+          "offset": 52,
+          "valid_bit": 10,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 26,
+          "address": "D2426"
+        },
+        {
+          "tag_id": "CF-301.fan_bearing.temperature_c.alarm_H",
+          "channel": "alarms",
+          "offset": 56,
+          "valid_bit": 11,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 28,
+          "address": "D2428"
+        },
+        {
+          "tag_id": "CF-301.fan_bearing.temperature_c.alarm_HH",
+          "channel": "alarms",
+          "offset": 60,
+          "valid_bit": 12,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 30,
+          "address": "D2430"
+        },
+        {
+          "tag_id": "CF-301.draft_gauge_pa.alarm_L",
+          "channel": "alarms",
+          "offset": 64,
+          "valid_bit": 13,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 32,
+          "address": "D2432"
+        },
+        {
+          "tag_id": "CF-301.draft_gauge_pa.alarm_H",
+          "channel": "alarms",
+          "offset": 68,
+          "valid_bit": 14,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 34,
+          "address": "D2434"
+        },
+        {
+          "tag_id": "CF-301.draft_gauge_pa.alarm_HH",
+          "channel": "alarms",
+          "offset": 72,
+          "valid_bit": 15,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 36,
+          "address": "D2436"
+        },
+        {
+          "tag_id": "CF-301.fan_drive.current_a.alarm_H",
+          "channel": "alarms",
+          "offset": 76,
+          "valid_bit": 16,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 38,
+          "address": "D2438"
+        },
+        {
+          "tag_id": "CF-301.fan_drive.current_a.alarm_HH",
+          "channel": "alarms",
+          "offset": 80,
+          "valid_bit": 17,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 40,
+          "address": "D2440"
+        }
+      ]
+    },
+    {
+      "db": 206,
+      "device": "PC-301",
+      "source": "demo-02",
+      "locations": [
+        {
+          "zone": "Z02",
+          "line": "L01"
+        }
+      ],
+      "process": "Z02/L01/P03",
+      "size": 92,
+      "start_register": 2500,
+      "word_count": 46,
+      "tags": [
+        {
+          "tag_id": "PC-301.calciner_outlet.gauge_pressure_pa",
+          "channel": "measurements",
+          "offset": 12,
+          "valid_bit": 0,
+          "type": "REAL",
+          "unit": "Pa",
+          "word_offset": 6,
+          "address": "D2506"
+        },
+        {
+          "tag_id": "PC-301.chamber.differential_pressure_pa",
+          "channel": "measurements",
+          "offset": 16,
+          "valid_bit": 1,
+          "type": "REAL",
+          "unit": "Pa",
+          "word_offset": 8,
+          "address": "D2508"
+        },
+        {
+          "tag_id": "PC-301.tertiary_air.flow_m3_s",
+          "channel": "measurements",
+          "offset": 20,
+          "valid_bit": 2,
+          "type": "REAL",
+          "unit": "m³/s",
+          "word_offset": 10,
+          "address": "D2510"
+        },
+        {
+          "tag_id": "PC-301.calciner_outlet.gauge_pressure_pa.alarm_H",
+          "channel": "alarms",
+          "offset": 24,
+          "valid_bit": 3,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 12,
+          "address": "D2512"
+        },
+        {
+          "tag_id": "PC-301.calciner_outlet.gauge_pressure_pa.alarm_HH",
+          "channel": "alarms",
+          "offset": 28,
+          "valid_bit": 4,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 14,
+          "address": "D2514"
+        },
+        {
+          "tag_id": "PC-301.chamber.differential_pressure_pa.alarm_H",
+          "channel": "alarms",
+          "offset": 32,
+          "valid_bit": 5,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 16,
+          "address": "D2516"
+        },
+        {
+          "tag_id": "PC-301.chamber.differential_pressure_pa.alarm_HH",
+          "channel": "alarms",
+          "offset": 36,
+          "valid_bit": 6,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 18,
+          "address": "D2518"
+        },
+        {
+          "tag_id": "PC-301.tertiary_air.flow_m3_s.alarm_L",
+          "channel": "alarms",
+          "offset": 40,
+          "valid_bit": 7,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 20,
+          "address": "D2520"
+        },
+        {
+          "tag_id": "PC-301.tertiary_air.flow_m3_s.alarm_LL",
+          "channel": "alarms",
+          "offset": 44,
+          "valid_bit": 8,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 22,
+          "address": "D2522"
+        },
+        {
+          "tag_id": "PC-301.calciner_burner.fuel_flow_tph",
+          "channel": "measurements",
+          "offset": 48,
+          "valid_bit": 9,
+          "type": "REAL",
+          "unit": "t/h",
+          "word_offset": 24,
+          "address": "D2524"
+        },
+        {
+          "tag_id": "PC-301.calciner_outlet.temperature_c",
+          "channel": "measurements",
+          "offset": 52,
+          "valid_bit": 10,
+          "type": "REAL",
+          "unit": "°C",
+          "word_offset": 26,
+          "address": "D2526"
+        },
+        {
+          "tag_id": "PC-301.run_feedback",
+          "channel": "measurements",
+          "offset": 56,
+          "valid_bit": 11,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 28,
+          "address": "D2528"
+        },
+        {
+          "tag_id": "PC-301.trip_feedback",
+          "channel": "measurements",
+          "offset": 60,
+          "valid_bit": 12,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 30,
+          "address": "D2530"
+        },
+        {
+          "tag_id": "PC-301.tertiary_air.temperature_c",
+          "channel": "measurements",
+          "offset": 64,
+          "valid_bit": 13,
+          "type": "REAL",
+          "unit": "°C",
+          "word_offset": 32,
+          "address": "D2532"
+        },
+        {
+          "tag_id": "PC-301.calciner_outlet.temperature_c.alarm_L",
+          "channel": "alarms",
+          "offset": 68,
+          "valid_bit": 14,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 34,
+          "address": "D2534"
+        },
+        {
+          "tag_id": "PC-301.calciner_outlet.temperature_c.alarm_H",
+          "channel": "alarms",
+          "offset": 72,
+          "valid_bit": 15,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 36,
+          "address": "D2536"
+        },
+        {
+          "tag_id": "PC-301.calciner_outlet.temperature_c.alarm_HH",
+          "channel": "alarms",
+          "offset": 76,
+          "valid_bit": 16,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 38,
+          "address": "D2538"
+        },
+        {
+          "tag_id": "PC-301.tertiary_air.temperature_c.alarm_L",
+          "channel": "alarms",
+          "offset": 80,
+          "valid_bit": 17,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 40,
+          "address": "D2540"
+        },
+        {
+          "tag_id": "PC-301.tertiary_air.temperature_c.alarm_H",
+          "channel": "alarms",
+          "offset": 84,
+          "valid_bit": 18,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 42,
+          "address": "D2542"
+        },
+        {
+          "tag_id": "PC-301.tertiary_air.temperature_c.alarm_HH",
+          "channel": "alarms",
+          "offset": 88,
+          "valid_bit": 19,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 44,
+          "address": "D2544"
+        }
+      ]
+    },
+    {
+      "db": 207,
+      "device": "KL-301",
+      "source": "demo-02",
+      "locations": [
+        {
+          "zone": "Z02",
+          "line": "L01"
+        }
+      ],
+      "process": "Z02/L01/P04",
+      "size": 60,
+      "start_register": 2600,
+      "word_count": 30,
+      "tags": [
+        {
+          "tag_id": "KL-301.kiln_drive.power_kw",
+          "channel": "measurements",
+          "offset": 12,
+          "valid_bit": 0,
+          "type": "REAL",
+          "unit": "kW",
+          "word_offset": 6,
+          "address": "D2606"
+        },
+        {
+          "tag_id": "KL-301.kiln_drive.speed_rpm",
+          "channel": "measurements",
+          "offset": 16,
+          "valid_bit": 1,
+          "type": "REAL",
+          "unit": "rpm",
+          "word_offset": 8,
+          "address": "D2608"
+        },
+        {
+          "tag_id": "KL-301.main_burner.fuel_flow_tph",
+          "channel": "measurements",
+          "offset": 20,
+          "valid_bit": 2,
+          "type": "REAL",
+          "unit": "t/h",
+          "word_offset": 10,
+          "address": "D2610"
+        },
+        {
+          "tag_id": "KL-301.run_feedback",
+          "channel": "measurements",
+          "offset": 24,
+          "valid_bit": 3,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 12,
+          "address": "D2612"
+        },
+        {
+          "tag_id": "KL-301.trip_feedback",
+          "channel": "measurements",
+          "offset": 28,
+          "valid_bit": 4,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 14,
+          "address": "D2614"
+        },
+        {
+          "tag_id": "KL-301.kiln_inlet.gas_temperature_c",
+          "channel": "measurements",
+          "offset": 32,
+          "valid_bit": 5,
+          "type": "REAL",
+          "unit": "°C",
+          "word_offset": 16,
+          "address": "D2616"
+        },
+        {
+          "tag_id": "KL-301.kiln_drive.current_a",
+          "channel": "measurements",
+          "offset": 36,
+          "valid_bit": 6,
+          "type": "REAL",
+          "unit": "A",
+          "word_offset": 18,
+          "address": "D2618"
+        },
+        {
+          "tag_id": "KL-301.kiln_inlet.gas_temperature_c.alarm_L",
+          "channel": "alarms",
+          "offset": 40,
+          "valid_bit": 7,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 20,
+          "address": "D2620"
+        },
+        {
+          "tag_id": "KL-301.kiln_inlet.gas_temperature_c.alarm_H",
+          "channel": "alarms",
+          "offset": 44,
+          "valid_bit": 8,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 22,
+          "address": "D2622"
+        },
+        {
+          "tag_id": "KL-301.kiln_inlet.gas_temperature_c.alarm_HH",
+          "channel": "alarms",
+          "offset": 48,
+          "valid_bit": 9,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 24,
+          "address": "D2624"
+        },
+        {
+          "tag_id": "KL-301.kiln_drive.current_a.alarm_H",
+          "channel": "alarms",
+          "offset": 52,
+          "valid_bit": 10,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 26,
+          "address": "D2626"
+        },
+        {
+          "tag_id": "KL-301.kiln_drive.current_a.alarm_HH",
+          "channel": "alarms",
+          "offset": 56,
+          "valid_bit": 11,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 28,
+          "address": "D2628"
+        }
+      ]
+    },
+    {
+      "db": 208,
+      "device": "CL-301",
+      "source": "demo-02",
+      "locations": [
+        {
+          "zone": "Z02",
+          "line": "L01"
+        }
+      ],
+      "process": "Z02/L01/P05",
+      "size": 68,
+      "start_register": 2700,
+      "word_count": 34,
+      "tags": [
+        {
+          "tag_id": "CL-301.cooler_fan.airflow_m3_s",
+          "channel": "measurements",
+          "offset": 12,
+          "valid_bit": 0,
+          "type": "REAL",
+          "unit": "m³/s",
+          "word_offset": 6,
+          "address": "D2706"
+        },
+        {
+          "tag_id": "CL-301.cooler_outlet.temperature_c",
+          "channel": "measurements",
+          "offset": 16,
+          "valid_bit": 1,
+          "type": "REAL",
+          "unit": "°C",
+          "word_offset": 8,
+          "address": "D2708"
+        },
+        {
+          "tag_id": "CL-301.grate_drive.speed_m_s",
+          "channel": "measurements",
+          "offset": 20,
+          "valid_bit": 2,
+          "type": "REAL",
+          "unit": "m/s",
+          "word_offset": 10,
+          "address": "D2710"
+        },
+        {
+          "tag_id": "CL-301.run_feedback",
+          "channel": "measurements",
+          "offset": 24,
+          "valid_bit": 3,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 12,
+          "address": "D2712"
+        },
+        {
+          "tag_id": "CL-301.trip_feedback",
+          "channel": "measurements",
+          "offset": 28,
+          "valid_bit": 4,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 14,
+          "address": "D2714"
+        },
+        {
+          "tag_id": "CL-301.grate.undergrate_pressure_pa",
+          "channel": "measurements",
+          "offset": 32,
+          "valid_bit": 5,
+          "type": "REAL",
+          "unit": "Pa",
+          "word_offset": 16,
+          "address": "D2716"
+        },
+        {
+          "tag_id": "CL-301.lab.free_lime_pct",
+          "channel": "lab",
+          "offset": 36,
+          "valid_bit": 6,
+          "type": "REAL",
+          "unit": "%",
+          "word_offset": 18,
+          "address": "D2718"
+        },
+        {
+          "tag_id": "CL-301.cooler_outlet.temperature_c.alarm_H",
+          "channel": "alarms",
+          "offset": 40,
+          "valid_bit": 7,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 20,
+          "address": "D2720"
+        },
+        {
+          "tag_id": "CL-301.cooler_outlet.temperature_c.alarm_HH",
+          "channel": "alarms",
+          "offset": 44,
+          "valid_bit": 8,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 22,
+          "address": "D2722"
+        },
+        {
+          "tag_id": "CL-301.grate_drive.speed_m_s.alarm_L",
+          "channel": "alarms",
+          "offset": 48,
+          "valid_bit": 9,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 24,
+          "address": "D2724"
+        },
+        {
+          "tag_id": "CL-301.grate_drive.speed_m_s.alarm_H",
+          "channel": "alarms",
+          "offset": 52,
+          "valid_bit": 10,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 26,
+          "address": "D2726"
+        },
+        {
+          "tag_id": "CL-301.grate.undergrate_pressure_pa.alarm_L",
+          "channel": "alarms",
+          "offset": 56,
+          "valid_bit": 11,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 28,
+          "address": "D2728"
+        },
+        {
+          "tag_id": "CL-301.grate.undergrate_pressure_pa.alarm_H",
+          "channel": "alarms",
+          "offset": 60,
+          "valid_bit": 12,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 30,
+          "address": "D2730"
+        },
+        {
+          "tag_id": "CL-301.grate.undergrate_pressure_pa.alarm_HH",
+          "channel": "alarms",
+          "offset": 64,
+          "valid_bit": 13,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 32,
+          "address": "D2732"
+        }
+      ]
+    },
+    {
+      "db": 209,
+      "device": "SL-302",
+      "source": "demo-02",
+      "locations": [
+        {
+          "zone": "Z02",
+          "line": "L01"
+        }
+      ],
+      "process": "Z02/L01/P06",
+      "size": 44,
+      "start_register": 2800,
+      "word_count": 22,
+      "tags": [
+        {
+          "tag_id": "SL-302.level_sensor.measured_level_fraction",
+          "channel": "measurements",
+          "offset": 12,
+          "valid_bit": 0,
+          "type": "REAL",
+          "unit": "%",
+          "word_offset": 6,
+          "address": "D2806"
+        },
+        {
+          "tag_id": "SL-302.level_sensor.signal_quality",
+          "channel": "measurements",
+          "offset": 16,
+          "valid_bit": 1,
+          "type": "ENUM",
+          "unit": "",
+          "codes": {
+            "GOOD": 1,
+            "BAD": 2
+          },
+          "word_offset": 8,
+          "address": "D2808"
+        },
+        {
+          "tag_id": "SL-302.level_high_switch",
+          "channel": "measurements",
+          "offset": 20,
+          "valid_bit": 2,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 10,
+          "address": "D2810"
+        },
+        {
+          "tag_id": "SL-302.level_low_switch",
+          "channel": "measurements",
+          "offset": 24,
+          "valid_bit": 3,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 12,
+          "address": "D2812"
+        },
+        {
+          "tag_id": "SL-302.level_sensor.measured_level_fraction.alarm_L",
+          "channel": "alarms",
+          "offset": 28,
+          "valid_bit": 4,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 14,
+          "address": "D2814"
+        },
+        {
+          "tag_id": "SL-302.level_sensor.measured_level_fraction.alarm_LL",
+          "channel": "alarms",
+          "offset": 32,
+          "valid_bit": 5,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 16,
+          "address": "D2816"
+        },
+        {
+          "tag_id": "SL-302.level_sensor.measured_level_fraction.alarm_H",
+          "channel": "alarms",
+          "offset": 36,
+          "valid_bit": 6,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 18,
+          "address": "D2818"
+        },
+        {
+          "tag_id": "SL-302.level_sensor.measured_level_fraction.alarm_HH",
+          "channel": "alarms",
+          "offset": 40,
+          "valid_bit": 7,
+          "type": "BOOL",
+          "unit": "",
+          "word_offset": 20,
+          "address": "D2820"
+        }
+      ]
+    }
+  ]
+}

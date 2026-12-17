@@ -1,0 +1,565 @@
+{
+  "layout_version": 1,
+  "protocol": "modbus_tcp",
+  "source": "demo-02",
+  "zone": "Z03",
+  "default_host_port": 1503,
+  "blocks": [
+    {
+      "db": 101,
+      "device": "WF-401A",
+      "source": "demo-02",
+      "locations": [
+        {
+          "zone": "Z03",
+          "line": "L01"
+        }
+      ],
+      "size": 40,
+      "tags": [
+        {
+          "tag_id": "WF-401A.feeder_drive.speed_m_s",
+          "channel": "measurements",
+          "offset": 12,
+          "valid_bit": 0,
+          "type": "REAL",
+          "unit": "m/s"
+        },
+        {
+          "tag_id": "WF-401A.load_cell.signal_quality",
+          "channel": "measurements",
+          "offset": 16,
+          "valid_bit": 1,
+          "type": "ENUM",
+          "unit": "",
+          "codes": {
+            "GOOD": 1,
+            "BAD": 2
+          }
+        },
+        {
+          "tag_id": "WF-401A.run_feedback",
+          "channel": "measurements",
+          "offset": 20,
+          "valid_bit": 2,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "WF-401A.trip_feedback",
+          "channel": "measurements",
+          "offset": 24,
+          "valid_bit": 3,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "WF-401A.feeder_drive.current_a",
+          "channel": "measurements",
+          "offset": 28,
+          "valid_bit": 4,
+          "type": "REAL",
+          "unit": "A"
+        },
+        {
+          "tag_id": "WF-401A.feeder_drive.current_a.alarm_H",
+          "channel": "alarms",
+          "offset": 32,
+          "valid_bit": 5,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "WF-401A.load_cell.signal_quality.alarm_BAD",
+          "channel": "alarms",
+          "offset": 36,
+          "valid_bit": 6,
+          "type": "BOOL",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "db": 102,
+      "device": "CM-401A",
+      "source": "demo-02",
+      "locations": [
+        {
+          "zone": "Z03",
+          "line": "L01"
+        }
+      ],
+      "size": 104,
+      "tags": [
+        {
+          "tag_id": "CM-401A.drive.current_a",
+          "channel": "measurements",
+          "offset": 12,
+          "valid_bit": 0,
+          "type": "REAL",
+          "unit": "A"
+        },
+        {
+          "tag_id": "CM-401A.bearing.vibration_mm_s",
+          "channel": "measurements",
+          "offset": 16,
+          "valid_bit": 1,
+          "type": "REAL",
+          "unit": "mm/s"
+        },
+        {
+          "tag_id": "CM-401A.run_feedback",
+          "channel": "measurements",
+          "offset": 20,
+          "valid_bit": 2,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.trip_feedback",
+          "channel": "measurements",
+          "offset": 24,
+          "valid_bit": 3,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.drive.current_a.alarm_H",
+          "channel": "alarms",
+          "offset": 28,
+          "valid_bit": 4,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.drive.power_kw",
+          "channel": "measurements",
+          "offset": 32,
+          "valid_bit": 5,
+          "type": "REAL",
+          "unit": "kW"
+        },
+        {
+          "tag_id": "CM-401A.drive.power_kw.alarm_H",
+          "channel": "alarms",
+          "offset": 36,
+          "valid_bit": 6,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.outlet.gas_temperature_c",
+          "channel": "measurements",
+          "offset": 40,
+          "valid_bit": 7,
+          "type": "REAL",
+          "unit": "°C"
+        },
+        {
+          "tag_id": "CM-401A.outlet.gas_temperature_c.alarm_L",
+          "channel": "alarms",
+          "offset": 44,
+          "valid_bit": 8,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.outlet.gas_temperature_c.alarm_H",
+          "channel": "alarms",
+          "offset": 48,
+          "valid_bit": 9,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.outlet.gas_temperature_c.alarm_HH",
+          "channel": "alarms",
+          "offset": 52,
+          "valid_bit": 10,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.bearing.vibration_mm_s.alarm_H",
+          "channel": "alarms",
+          "offset": 56,
+          "valid_bit": 11,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.bearing.vibration_mm_s.alarm_HH",
+          "channel": "alarms",
+          "offset": 60,
+          "valid_bit": 12,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.bearing.temperature_c",
+          "channel": "measurements",
+          "offset": 64,
+          "valid_bit": 13,
+          "type": "REAL",
+          "unit": "°C"
+        },
+        {
+          "tag_id": "CM-401A.bearing.temperature_c.alarm_H",
+          "channel": "alarms",
+          "offset": 68,
+          "valid_bit": 14,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.bearing.temperature_c.alarm_HH",
+          "channel": "alarms",
+          "offset": 72,
+          "valid_bit": 15,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.lubrication.pressure_bar",
+          "channel": "measurements",
+          "offset": 76,
+          "valid_bit": 16,
+          "type": "REAL",
+          "unit": "bar"
+        },
+        {
+          "tag_id": "CM-401A.lubrication.pressure_bar.alarm_L",
+          "channel": "alarms",
+          "offset": 80,
+          "valid_bit": 17,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.lubrication.pressure_bar.alarm_LL",
+          "channel": "alarms",
+          "offset": 84,
+          "valid_bit": 18,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.mill.differential_pressure_pa",
+          "channel": "measurements",
+          "offset": 88,
+          "valid_bit": 19,
+          "type": "REAL",
+          "unit": "Pa"
+        },
+        {
+          "tag_id": "CM-401A.mill.differential_pressure_pa.alarm_L",
+          "channel": "alarms",
+          "offset": 92,
+          "valid_bit": 20,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.mill.differential_pressure_pa.alarm_H",
+          "channel": "alarms",
+          "offset": 96,
+          "valid_bit": 21,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "CM-401A.mill.differential_pressure_pa.alarm_HH",
+          "channel": "alarms",
+          "offset": 100,
+          "valid_bit": 22,
+          "type": "BOOL",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "db": 103,
+      "device": "SP-401A",
+      "source": "demo-02",
+      "locations": [
+        {
+          "zone": "Z03",
+          "line": "L01"
+        }
+      ],
+      "size": 60,
+      "tags": [
+        {
+          "tag_id": "SP-401A.separator_drive.speed_rpm",
+          "channel": "measurements",
+          "offset": 12,
+          "valid_bit": 0,
+          "type": "REAL",
+          "unit": "rpm"
+        },
+        {
+          "tag_id": "SP-401A.run_feedback",
+          "channel": "measurements",
+          "offset": 16,
+          "valid_bit": 1,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "SP-401A.trip_feedback",
+          "channel": "measurements",
+          "offset": 20,
+          "valid_bit": 2,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "SP-401A.separator_drive.speed_rpm.alarm_L",
+          "channel": "alarms",
+          "offset": 24,
+          "valid_bit": 3,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "SP-401A.separator_drive.speed_rpm.alarm_H",
+          "channel": "alarms",
+          "offset": 28,
+          "valid_bit": 4,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "SP-401A.separator_drive.current_a",
+          "channel": "measurements",
+          "offset": 32,
+          "valid_bit": 5,
+          "type": "REAL",
+          "unit": "A"
+        },
+        {
+          "tag_id": "SP-401A.separator_drive.current_a.alarm_H",
+          "channel": "alarms",
+          "offset": 36,
+          "valid_bit": 6,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "SP-401A.separator.differential_pressure_pa",
+          "channel": "measurements",
+          "offset": 40,
+          "valid_bit": 7,
+          "type": "REAL",
+          "unit": "Pa"
+        },
+        {
+          "tag_id": "SP-401A.separator.differential_pressure_pa.alarm_L",
+          "channel": "alarms",
+          "offset": 44,
+          "valid_bit": 8,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "SP-401A.separator.differential_pressure_pa.alarm_H",
+          "channel": "alarms",
+          "offset": 48,
+          "valid_bit": 9,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "SP-401A.separator.differential_pressure_pa.alarm_HH",
+          "channel": "alarms",
+          "offset": 52,
+          "valid_bit": 10,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "SP-401A.lab.blaine_m2_kg",
+          "channel": "lab",
+          "offset": 56,
+          "valid_bit": 11,
+          "type": "REAL",
+          "unit": "m²/kg"
+        }
+      ]
+    },
+    {
+      "db": 104,
+      "device": "FN-401A",
+      "source": "demo-02",
+      "locations": [
+        {
+          "zone": "Z03",
+          "line": "L01"
+        }
+      ],
+      "size": 92,
+      "tags": [
+        {
+          "tag_id": "FN-401A.airflow_m3_s",
+          "channel": "measurements",
+          "offset": 12,
+          "valid_bit": 0,
+          "type": "REAL",
+          "unit": "m³/s"
+        },
+        {
+          "tag_id": "FN-401A.damper.opening_fraction",
+          "channel": "measurements",
+          "offset": 16,
+          "valid_bit": 1,
+          "type": "REAL",
+          "unit": "%"
+        },
+        {
+          "tag_id": "FN-401A.fan_bearing.temperature_c",
+          "channel": "measurements",
+          "offset": 20,
+          "valid_bit": 2,
+          "type": "REAL",
+          "unit": "°C"
+        },
+        {
+          "tag_id": "FN-401A.fan_drive.speed_rpm",
+          "channel": "measurements",
+          "offset": 24,
+          "valid_bit": 3,
+          "type": "REAL",
+          "unit": "rpm"
+        },
+        {
+          "tag_id": "FN-401A.run_feedback",
+          "channel": "measurements",
+          "offset": 28,
+          "valid_bit": 4,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "FN-401A.trip_feedback",
+          "channel": "measurements",
+          "offset": 32,
+          "valid_bit": 5,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "FN-401A.damper.open_limit",
+          "channel": "measurements",
+          "offset": 36,
+          "valid_bit": 6,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "FN-401A.damper.closed_limit",
+          "channel": "measurements",
+          "offset": 40,
+          "valid_bit": 7,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "FN-401A.fan_drive.current_a",
+          "channel": "measurements",
+          "offset": 44,
+          "valid_bit": 8,
+          "type": "REAL",
+          "unit": "A"
+        },
+        {
+          "tag_id": "FN-401A.fan_drive.current_a.alarm_H",
+          "channel": "alarms",
+          "offset": 48,
+          "valid_bit": 9,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "FN-401A.fan_drive.power_kw",
+          "channel": "measurements",
+          "offset": 52,
+          "valid_bit": 10,
+          "type": "REAL",
+          "unit": "kW"
+        },
+        {
+          "tag_id": "FN-401A.fan_drive.power_kw.alarm_H",
+          "channel": "alarms",
+          "offset": 56,
+          "valid_bit": 11,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "FN-401A.inlet.gauge_pressure_pa",
+          "channel": "measurements",
+          "offset": 60,
+          "valid_bit": 12,
+          "type": "REAL",
+          "unit": "Pa"
+        },
+        {
+          "tag_id": "FN-401A.inlet.gauge_pressure_pa.alarm_L",
+          "channel": "alarms",
+          "offset": 64,
+          "valid_bit": 13,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "FN-401A.inlet.gauge_pressure_pa.alarm_H",
+          "channel": "alarms",
+          "offset": 68,
+          "valid_bit": 14,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "FN-401A.fan_bearing.vibration_mm_s",
+          "channel": "measurements",
+          "offset": 72,
+          "valid_bit": 15,
+          "type": "REAL",
+          "unit": "mm/s"
+        },
+        {
+          "tag_id": "FN-401A.fan_bearing.vibration_mm_s.alarm_H",
+          "channel": "alarms",
+          "offset": 76,
+          "valid_bit": 16,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "FN-401A.fan_bearing.vibration_mm_s.alarm_HH",
+          "channel": "alarms",
+          "offset": 80,
+          "valid_bit": 17,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "FN-401A.fan_bearing.temperature_c.alarm_H",
+          "channel": "alarms",
+          "offset": 84,
+          "valid_bit": 18,
+          "type": "BOOL",
+          "unit": ""
+        },
+        {
+          "tag_id": "FN-401A.fan_bearing.temperature_c.alarm_HH",
+          "channel": "alarms",
+          "offset": 88,
+          "valid_bit": 19,
+          "type": "BOOL",
+          "unit": ""
+        }
+      ]
+    }
+  ]
+}
