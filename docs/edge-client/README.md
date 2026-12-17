@@ -9,6 +9,7 @@ Gửi nguyên thư mục này. Các link trỏ ra ngoài thư mục chỉ dùng 
 - [Kết nối PLC](PLC-Edge-Client.md) và bốn JSON mapping cho S7comm, Modbus TCP, MC và SLMP. Demo 01 Modbus dùng profile Demo 01 trong [s7comm.json](s7comm.json).
 - [Kết nối MQTT và OPC UA](MQTT-OPCUA-Edge-Client.md), [mapping topic thiết bị](equipment-topics.json) và [catalog telemetry](equipment_tags.json). Hai JSON là bản sao nguồn simulator tại thời điểm bàn giao. Dùng cùng phiên bản mapping với simulator đang chạy.
 - [Cấu trúc nhà máy và thiết kế TDengine đề xuất](Factory-TDengine-Design.md). Agent phía Edge quyết định phiên bản, thời hạn lưu, migration, thông tin kết nối nội bộ và tự tạo schema.
+- [Thiết kế dashboard Grafana](Dashboard-Design.md). Agent phía Edge triển khai dashboard theo datasource từng nhà máy và phạm vi telemetry thực tế.
 
 ## Máy nguồn simulator và địa chỉ LAN
 
