@@ -2,25 +2,26 @@
 
 Gửi nguyên thư mục `edge-client`. Phía simulator cấp địa chỉ và endpoint PLC. Agent phía Edge chọn driver, triển khai vòng đọc khối và giải mã theo mục 3. Bốn JSON mapping PLC là nguồn cho tên tag, kiểu, đơn vị, địa chỉ tương đối và bit hợp lệ. Xem [phân công và thông tin cần xác nhận](README.md).
 
-## 1. Endpoint và mapping
+## 1. Endpoint và mapping trên VPS
 
-| Giao thức | Phạm vi | Cổng trên host | Endpoint trong Compose | Mapping | Khối / tag |
-|---|---|---:|---|---|---:|
-| S7comm Classic | Demo 01 · Zone 1, Line 1–2 | 1102 | `s7comm:1102` | [s7comm.json](s7comm.json) / `profiles["demo-01"]` | 9 / 121 |
-| S7comm Classic | Demo 02 · Zone 2, Line 1 | 1103 | `s7comm-demo-02:1102` | [s7comm.json](s7comm.json) / `profiles["demo-02"]` | 9 / 129 |
-| Modbus TCP | Demo 01 · Zone 1, Line 1–2 | 1502 | `modbus-tcp:1502` | [s7comm.json](s7comm.json) / `profiles["demo-01"]` | 9 / 121 |
-| Modbus TCP | Demo 02 · Zone 3, Line 1 Cement Mill A | 1503 | `modbus-tcp-demo-02:1502` | [modbus_demo02_zone3_line1.json](modbus_demo02_zone3_line1.json) | 4 / 62 |
-| MC | Demo 02 · Zone 2 Kiln Line | 1504 | `mc-zone2:5000` | [mc_zone2.json](mc_zone2.json) | 9 / 129 |
-| SLMP | Demo 02 · Zone 4, gồm silo dùng chung SL-401 | 1505 | `slmp-zone4:5000` | [slmp_zone4.json](slmp_zone4.json) | 8 / 76 |
+Kết nối từ collector trên mạng Docker `factorix-demo-lan`. Dùng hostname và cổng trong bảng này khi cấu hình driver, kể cả nếu JSON mapping có trường cổng mặc định khác. Xem [bảng triển khai VPS](VPS-Factory-Endpoints.md).
 
-Dùng `127.0.0.1` khi Edge chạy trực tiếp trên máy Docker. Edge ở cùng mạng Compose dùng cột endpoint nội bộ. Edge chạy trên máy khác dùng IP và cổng được công bố trên máy Docker. Cấu hình mặc định bind loopback.
+| Giao thức | Nguồn và phạm vi | Endpoint Docker | Mapping | Khối / Tag |
+|---|---|---|---|---|
+| S7comm Classic | Factory 01 · Z01–L01/L02 | `factory-01:1102` | [s7comm.json](s7comm.json) / `profiles["demo-01"]` | 9 / 121 |
+| S7comm Classic | Factory 02 · Z02–L01 | `factory-02:1102` | [s7comm.json](s7comm.json) / `profiles["demo-02"]` | 9 / 129 |
+| Modbus TCP | Factory 01 · Z01–L01/L02 | `factory-01:1502` | [s7comm.json](s7comm.json) / `profiles["demo-01"]` | 9 / 121 |
+| Modbus TCP | Factory 02 · Z03–L01 | `factory-02:1502` | [modbus_demo02_zone3_line1.json](modbus_demo02_zone3_line1.json) | 4 / 62 |
+| MC | Factory 02 · Z02–L01 | `factory-02:5000` | [mc_zone2.json](mc_zone2.json) | 9 / 129 |
+| SLMP | Factory 02 · Z04 và SL-401 | `factory-02:5001` | [slmp_zone4.json](slmp_zone4.json) | 8 / 76 |
+
 
 ### Xác định nguồn của thiết bị
 
 Chọn đúng dòng trong bảng endpoint trước khi đọc JSON. Cùng một thiết bị có thể xuất hiện trên nhiều giao thức, ví dụ SL-301 qua S7comm Demo 02 và MC Demo 02. Dùng lệnh đọc và thứ tự byte của giao thức ở dòng đã chọn.
 
 - `block.source` là demo nguồn, theo dạng `demo-01` hoặc `demo-02`.
-- `block.locations[]` ghi rõ `zone` và `line` bằng mã simulator. SL-401 thuộc cả Z03 và Z04, với `line: null` ở cả hai vì đây là silo dùng chung. Trường `zone` cấp file của SLMP là phạm vi endpoint phục vụ.
+- `block.locations[]` ghi rõ `zone` và `line` bằng mã simulator. SL-401 chỉ thuộc Z04, với `line: null`. `block.hierarchy` chứa enterprise, site, factory, zone, line, machine và process; mỗi tag có `tag_name` để dựng đường dẫn telemetry chung. Trường `zone` cấp file của SLMP là phạm vi endpoint phục vụ.
 - `block.device` là mã thiết bị. `block.process`, khi có, là mã đường dẫn quy trình gốc. Một thiết bị có thể có nhiều khối, như PH-301. Luôn duyệt hết các khối của endpoint.
 - Dùng `block.tags[].tag_id` làm tên tag xuất ra. Địa chỉ đọc lấy từ số DB hoặc thanh ghi theo mục 2. Giữ endpoint và mã thiết bị trong dữ liệu xuất để truy về nguồn.
 
@@ -118,36 +119,16 @@ def decode_block(protocol, block, data):
 | MC Demo 02 | D2000, 22 word | `SL-301.level_sensor.measured_level_fraction`, D2006–D2007, REAL, bit 0, %. |
 | SLMP Demo 02 | D4000, 38 word | `SL-401.cell_A.measured_level_fraction`, D4010–D4011, REAL, bit 2, %. |
 
-Ví dụ byte header DB101 `01 00 00 00 00 00 07 19 00 7F FF FF` có freshness 1, `time_s = 1817`, mask bật đủ 23 bit. Với CLI đi kèm python-snap7, đọc thử nguyên DB bằng `s7 read 127.0.0.1 --port 1102 --db 101 --offset 0 --size 104`.
+Ví dụ byte header DB101 `01 00 00 00 00 00 07 19 00 7F FF FF` có freshness 1, `time_s = 1817`, mask bật đủ 23 bit. Với CLI đi kèm python-snap7, đọc thử nguyên DB bằng `s7 read factory-01 --port 1102 --db 101 --offset 0 --size 104`.
 
 Khi nghiệm thu, đối chiếu số khối và số tag theo bảng endpoint, kiểm tra `time_s` qua vài lượt đọc, thử mẫu có 0 hoặc false hợp lệ và thử ngắt nguồn live cho tới khi freshness về 0. Phân biệt trạng thái có phản hồi nhưng mẫu quá hạn với lỗi kết nối.
 
-## 5. Chạy simulator và kiểm tra với Node-RED
+## 5. Kiểm tra từ collector trên VPS
 
-Chạy các lệnh cần dùng từ thư mục gốc simulator.
+Đọc thử theo bảng endpoint. Với Edge 01, đọc S7 DB101 hoặc Modbus FC04 offset 0. Với Edge 02, đọc S7 DB201, Modbus FC04 offset 100, MC D2000 hoặc SLMP D4000. Cấu hình đúng số byte, thanh ghi hoặc word ở mục 4 và kiểm tra freshness cùng `time_s` qua nhiều lượt đọc. Nhà máy trên VPS có tiến trình phát MQTT duy trì nguồn dữ liệu live.
 
-```powershell
-docker compose --profile s7comm up -d --build s7comm
-docker compose --profile demo-02 --profile s7comm-demo-02 up -d --build s7comm-demo-02
-docker compose --profile modbus up -d --build modbus-tcp
-docker compose --profile demo-02 --profile modbus-demo-02 up -d --build modbus-tcp-demo-02
-docker compose --profile demo-02 --profile mc-zone2 --profile slmp-zone4 up -d --build mc-zone2 slmp-zone4
-```
+Nếu triển khai Node-RED, dùng hostname và cổng Docker trong bảng endpoint khi cấu hình từng driver. Các đường dẫn dưới đây là ví dụ cho giao diện và API do phía Edge triển khai trên Node-RED của họ.
 
-Các biến đổi cổng host theo thứ tự bảng là `S7COMM_PORT`, `S7COMM_DEMO02_PORT`, `MODBUS_TCP_PORT`, `MODBUS_TCP_DEMO02_PORT`, `MC_ZONE2_PORT`, `SLMP_ZONE4_PORT`. Để công bố các endpoint PLC cho Edge qua LAN, thêm `-f compose.yaml -f compose.lan.yaml` sau `docker compose`, đặt `CEMENT_FACTORY_LAN_IP` thành IPv4 của máy Docker và cho phép kết nối TCP tới các cổng cần dùng.
-
-Ví dụ chạy cả hai endpoint Modbus TCP qua LAN từ thư mục gốc simulator.
-
-```powershell
-$env:CEMENT_FACTORY_LAN_IP = '<IPv4 LAN của máy Docker>'
-docker compose -f compose.yaml -f compose.lan.yaml --profile demo-02 --profile modbus --profile modbus-demo-02 up -d --build modbus-tcp modbus-tcp-demo-02
-```
-
-Edge dùng IP LAN đó với cổng TCP 1502 cho Demo 01 và 1503 cho Demo 02, hoặc cổng host đã cấu hình. Từ máy Edge Windows, kiểm tra kết nối bằng `Test-NetConnection <IP_LAN> -Port 1502` và `Test-NetConnection <IP_LAN> -Port 1503`.
-
-Simulator cần một phiên live đang chạy để có dữ liệu mới. Có thể ghim phiên S7 bằng `S7COMM_SESSION` cho Demo 01 và `S7COMM_DEMO02_SESSION` cho Demo 02.
-
-Nếu Edge có sẵn dự án Node-RED theo giao diện tham chiếu dưới đây, dùng quy trình cấu hình của dự án đó. Các đường dẫn là ví dụ trên host `http://127.0.0.1:1880`. Agent Edge tự triển khai flow và API nếu cần.
 
 | Giao thức | Bảng giá trị | API JSON |
 |---|---|---|

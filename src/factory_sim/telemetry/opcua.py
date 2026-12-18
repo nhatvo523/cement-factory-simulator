@@ -42,36 +42,38 @@ async def write_sample(node, value, kind, timestamp=None, status=ua.StatusCodes.
     await node.write_value(ua.DataValue(ua.Variant(value, kind), ua.StatusCode(status), timestamp))
 
 
-async def build_nodes(server, topics, catalog, prefix="factory", namespace_uri=NAMESPACE):
+async def build_nodes(server, topics, catalog, prefix=None, namespace_uri=NAMESPACE, objects=None):
     namespace = await server.register_namespace(namespace_uri)
-    objects = {"": server.nodes.objects}
+    if objects is None:
+        objects = {"": server.nodes.objects}
+    if prefix is None:
+        prefix = "/".join((topics["enterprise"], topics["site"], topics["factories"]["demo-01"]))
     equipment = {}
     tags = defaultdict(list)
     for tag in catalog["tags"]:
         if tag.get("visible"):
             tags[tag["device_id"]].append(tag)
-    for path, devices in topics.items():
-        for device in devices:
-            topic = f"{prefix}/{path}/{device}"
-            parent = ""
-            for name in topic.split("/"):
-                branch = f"{parent}/{name}" if parent else name
-                if branch not in objects:
-                    objects[branch] = await objects[parent].add_object(
-                        ua.NodeId(branch, namespace), ua.QualifiedName(name, namespace)
-                    )
-                parent = branch
-            variables = {}
-            for tag in tags[device]:
-                tag_id = tag["tag_id"]
-                kind = variant_type(tag)
-                channel = {"alarm": "alarms", "lab": "lab"}.get(tag.get("channel"), "measurements")
-                node = await objects[topic].add_variable(
-                    ua.NodeId(tag_id, namespace), ua.QualifiedName(tag_id, namespace), DEFAULTS[kind], kind
+    for device, location in topics["machines"].items():
+        topic = "/".join((prefix, location["zone"], *([location["line"]] if location["line"] else []), device))
+        parent = ""
+        for name in topic.split("/"):
+            branch = f"{parent}/{name}" if parent else name
+            if branch not in objects:
+                objects[branch] = await objects[parent].add_object(
+                    ua.NodeId(branch, namespace), ua.QualifiedName(name, namespace)
                 )
-                await write_sample(node, None, kind)
-                variables[tag_id] = (channel, node, kind)
-            equipment[topic] = variables
+            parent = branch
+        variables = {}
+        for tag in tags[device]:
+            tag_id = tag["tag_id"]
+            kind = variant_type(tag)
+            channel = {"alarm": "alarms", "lab": "lab"}.get(tag.get("channel"), "measurements")
+            node = await objects[topic].add_variable(
+                ua.NodeId(tag_id, namespace), ua.QualifiedName(tag_id.removeprefix(device + "."), namespace), DEFAULTS[kind], kind
+            )
+            await write_sample(node, None, kind)
+            variables[tag_id.removeprefix(device + ".")] = (channel, node, kind)
+        equipment[topic] = variables
     return equipment
 
 
@@ -101,7 +103,7 @@ async def seed_values(equipment, explorer):
     timestamp = frame["session_started_ms"] + max(0, frame["time_s"] - 1) * 1000
     for topic, variables in equipment.items():
         device = topic.rsplit("/", 1)[1]
-        payload = {channel: frame.get(channel, {}).get(device, {})
+        payload = {channel: {tag.removeprefix(device + "."): value for tag, value in frame.get(channel, {}).get(device, {}).items()}
                    for channel in ("measurements", "alarms", "lab")}
         payload["captured_ms"] = timestamp
         await update_device(variables, payload, ua.StatusCodes.UncertainLastUsableValue)
@@ -113,19 +115,25 @@ async def main():
     logger.setLevel(logging.INFO)
     server = Server()
     await server.init()
-    server.set_endpoint("opc.tcp://0.0.0.0:4840/telemetry/")
+    server.set_endpoint(getenv("OPCUA_ENDPOINT", "opc.tcp://0.0.0.0:4840/telemetry/"))
     server.set_server_name("Cement Factory Simulator Telemetry")
     server.set_security_policy([ua.SecurityPolicyType.NoSecurity])
     server.set_identity_tokens([ua.AnonymousIdentityToken])
     topics = json.loads(Path("equipment-topics.json").read_text(encoding="utf-8"))
     catalog = json.loads(Path("equipment_tags.json").read_text(encoding="utf-8"))
-    equipment = await build_nodes(server, topics, catalog)
-    sources = [("http://demo:8000", equipment)]
-    filters = [("factory/+/+/+/+", 1)]
+    base = "/".join((topics["enterprise"], topics["site"]))
+    default_prefix = f"{base}/{topics['factories']['demo-01']}"
+    clone_prefix = f"{base}/{topics['factories']['demo-02']}"
+    prefix = getenv("TELEMETRY_TOPIC_PREFIX", default_prefix)
+    namespace = CLONE_NAMESPACE if prefix == clone_prefix else NAMESPACE
+    objects = {"": server.nodes.objects}
+    equipment = await build_nodes(server, topics, catalog, prefix, namespace, objects)
+    sources = [(getenv("TELEMETRY_EXPLORER_URL", "http://demo:8000"), equipment)]
+    filters = [(f"{prefix}/#", 1)]
     if clone_url := getenv("CLONE_EXPLORER_URL"):
-        clone_equipment = await build_nodes(server, topics, catalog, "factory-02", CLONE_NAMESPACE)
+        clone_equipment = await build_nodes(server, topics, catalog, clone_prefix, CLONE_NAMESPACE, objects)
         sources.append((clone_url, clone_equipment))
-        filters.append(("factory-02/+/+/+/+", 1))
+        filters.append((f"{clone_prefix}/#", 1))
         equipment = {**equipment, **clone_equipment}
 
     loop = asyncio.get_running_loop()
@@ -138,7 +146,7 @@ async def main():
 
     last_sample = {}
     async with server:
-        broker.connect_async("mosquitto", 1883)
+        broker.connect_async(getenv("MQTT_HOST", "mosquitto"), 1883)
         broker.loop_start()
         logger.info("OPC UA ready with %d equipment and %d tags",
                     len(equipment), sum(map(len, equipment.values())))

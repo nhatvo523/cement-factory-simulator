@@ -16,12 +16,14 @@ from urllib.request import Request, urlopen
 import paho.mqtt.client as mqtt
 
 
-FACTORY = "factory"
-CLONE_FACTORY = "factory-02"
-TOPIC_FILTER = f"{FACTORY}/+/+/+/+"
+LAYOUT = json.loads(Path(__file__).with_name("equipment-topics.json").read_text(encoding="utf-8"))
+MACHINES = LAYOUT["machines"]
+FACTORY = "/".join((LAYOUT["enterprise"], LAYOUT["site"], LAYOUT["factories"]["demo-01"]))
+CLONE_FACTORY = "/".join((LAYOUT["enterprise"], LAYOUT["site"], LAYOUT["factories"]["demo-02"]))
+TOPIC_FILTER = f"{FACTORY}/#"
 CHANNELS = ("measurements", "alarms", "lab")
-TOPIC_GROUPS = json.loads(Path(__file__).with_name("equipment-topics.json").read_text(encoding="utf-8"))
-TOPICS = {device: f"{FACTORY}/{path}/{device}" for path, devices in TOPIC_GROUPS.items() for device in devices}
+TOPICS = {device: "/".join((FACTORY, location["zone"], *([location["line"]] if location["line"] else []), device))
+          for device, location in MACHINES.items()}
 DEVICES = {topic: device for device, topic in TOPICS.items()}
 NETWORK_ERRORS = (OSError, HTTPException, RuntimeError)
 
@@ -31,8 +33,14 @@ def equipment_table(device):
 
 
 def alarm_table(device):
-    _, zone, line, _, _ = TOPICS[device].split("/")
+    zone, line, _ = archive_location(device)
     return f"cement.alarm_{zone.lower()}_{line.lower()}_{device.lower().replace('-', '_')}"
+
+
+def archive_location(device):
+    # Preserve the existing local Grafana archive table names and history.
+    location = MACHINES[device]
+    return location["zone"], location["line"] or "L00", location["process"] or "P01"
 
 
 def create_schema():
@@ -41,7 +49,7 @@ def create_schema():
         "(ts TIMESTAMP, tag_id VARCHAR(160) COMPOSITE KEY, active BOOL, sim_time_s INT, "
         "session_id VARCHAR(32)) TAGS (zone_id VARCHAR(8), line_id VARCHAR(8), "
         "process_id VARCHAR(16), device_id VARCHAR(24))")
-    for zone, line in sorted({tuple(path.split("/")[:2]) for path in TOPIC_GROUPS}):
+    for zone, line in sorted({archive_location(device)[:2] for device in MACHINES}):
         stable = f"cement.{zone.lower()}_{line.lower()}"
         sql(f"CREATE STABLE IF NOT EXISTS {stable} "
             "(ts TIMESTAMP, tag_id VARCHAR(160) COMPOSITE KEY, reading DOUBLE, "
@@ -53,7 +61,7 @@ def create_schema():
             if field not in fields:
                 sql(f"ALTER STABLE {stable} ADD COLUMN {field} {kind}")
     for device, topic in TOPICS.items():
-        _, zone, line, process, _ = topic.split("/")
+        zone, line, process = archive_location(device)
         sql(f"CREATE TABLE IF NOT EXISTS {equipment_table(device)} "
             f"USING cement.{zone.lower()}_{line.lower()} TAGS ('{device}','{process}')")
         sql(f"CREATE TABLE IF NOT EXISTS {alarm_table(device)} "
@@ -73,8 +81,9 @@ def sql(statement):
 
 def equipment_messages(frame, captured_ms, prefix=FACTORY):
     for device, topic in TOPICS.items():
-        signals = {channel: frame[channel][device] for channel in CHANNELS
-                   if device in frame.get(channel, {})}
+        signals = {channel: {tag.removeprefix(device + "."): value
+                             for tag, value in frame[channel][device].items()}
+                   for channel in CHANNELS if device in frame.get(channel, {})}
         if signals:
             yield prefix + topic[len(FACTORY):], {"session": frame["session"], "time_s": frame["time_s"],
                           "session_started_ms": frame["session_started_ms"],
@@ -89,8 +98,8 @@ def store(device, sample, alarm_states, lab_seen):
         raise ValueError("Invalid session identifier")
 
     def device_tags(channel):
-        return {tag: value for tag, value in sample.get(channel, {}).items()
-                if tag.startswith(f"{device}.") and fullmatch(r"[A-Za-z0-9_.-]{1,160}", tag)}
+        return {f"{device}.{tag}": value for tag, value in sample.get(channel, {}).items()
+                if fullmatch(r"[A-Za-z0-9_.-]{1,160}", tag)}
 
     rows = []
     measurements = device_tags("measurements")
@@ -195,6 +204,24 @@ def publish_snapshots(client, subscribed, explorer, prefix):
 
 
 def main():
+    if getenv("MQTT_PUBLISH_ONLY") == "1":
+        connected = Event()
+        client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+        client.on_connect = lambda _client, _data, _flags, reason, _props: (
+            connected.set() if not reason.is_failure else None
+        )
+        client.on_disconnect = lambda *_: connected.clear()
+        client.connect_async(getenv("MQTT_HOST", "mosquitto"), 1883)
+        client.loop_start()
+        try:
+            publish_snapshots(
+                client, connected, getenv("TELEMETRY_EXPLORER_URL", "http://demo:8000"),
+                getenv("TELEMETRY_TOPIC_PREFIX", FACTORY),
+            )
+        finally:
+            client.loop_stop()
+        return
+
     while True:
         try:
             create_schema()

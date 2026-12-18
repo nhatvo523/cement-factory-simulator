@@ -26,7 +26,7 @@
         "name": "line",
         "label": "Line",
         "type": "custom",
-        "query": "L01 · Đóng bao : l01, L02 · Xuất rời : l02, L00 · Silo dùng chung : l00",
+        "query": "L01 · Đóng bao : l01, L02 · Xuất rời : l02, SL-401 · Silo trực thuộc Z04 : l00",
         "current": {
           "text": "L01 · Đóng bao",
           "value": "l01",
@@ -44,7 +44,7 @@
             "selected": false
           },
           {
-            "text": "L00 · Silo dùng chung",
+            "text": "SL-401 · Silo trực thuộc Z04",
             "value": "l00",
             "selected": false
           }

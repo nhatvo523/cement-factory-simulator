@@ -1,29 +1,175 @@
 {
-  "Z01/L01/P01": ["CR-101"],
-  "Z01/L01/P02": ["BC-101"],
-  "Z01/L01/P03": ["ST-101"],
-  "Z01/L01/P04": ["RC-101","BN-101"],
-  "Z01/L02/P01": ["WF-201"],
-  "Z01/L02/P02": ["RM-201"],
-  "Z01/L02/P03": ["SP-201"],
-  "Z01/L02/P04": ["FN-201"],
-  "Z02/L01/P01": ["SL-301","KF-301"],
-  "Z02/L01/P02": ["PH-301","CF-301"],
-  "Z02/L01/P03": ["PC-301"],
-  "Z02/L01/P04": ["KL-301"],
-  "Z02/L01/P05": ["CL-301"],
-  "Z02/L01/P06": ["SL-302"],
-  "Z03/L01/P01": ["WF-401A"],
-  "Z03/L01/P02": ["CM-401A","FN-401A"],
-  "Z03/L01/P03": ["SP-401A"],
-  "Z03/L02/P01": ["WF-401B"],
-  "Z03/L02/P02": ["CM-401B","FN-401B"],
-  "Z03/L02/P03": ["SP-401B"],
-  "Z04/L01/P01": ["FD-501"],
-  "Z04/L01/P02": ["PK-501"],
-  "Z04/L01/P03": ["BC-501","LD-501"],
-  "Z04/L02/P01": ["FD-502"],
-  "Z04/L02/P02": ["SP-502"],
-  "Z04/L02/P03": ["WS-502"],
-  "Z04/L00/P01": ["SL-401"]
+  "enterprise": "FactorixCement",
+  "site": "HCM",
+  "factories": {
+    "demo-01": "CementFactory01",
+    "demo-02": "CementFactory02"
+  },
+  "machines": {
+    "CR-101": {
+      "zone": "Z01",
+      "line": "L01",
+      "process": "P01"
+    },
+    "BC-101": {
+      "zone": "Z01",
+      "line": "L01",
+      "process": "P02"
+    },
+    "ST-101": {
+      "zone": "Z01",
+      "line": "L01",
+      "process": "P03"
+    },
+    "RC-101": {
+      "zone": "Z01",
+      "line": "L01",
+      "process": "P04"
+    },
+    "BN-101": {
+      "zone": "Z01",
+      "line": "L01",
+      "process": "P04"
+    },
+    "WF-201": {
+      "zone": "Z01",
+      "line": "L02",
+      "process": "P01"
+    },
+    "RM-201": {
+      "zone": "Z01",
+      "line": "L02",
+      "process": "P02"
+    },
+    "SP-201": {
+      "zone": "Z01",
+      "line": "L02",
+      "process": "P03"
+    },
+    "FN-201": {
+      "zone": "Z01",
+      "line": "L02",
+      "process": "P04"
+    },
+    "SL-301": {
+      "zone": "Z02",
+      "line": "L01",
+      "process": "P01"
+    },
+    "KF-301": {
+      "zone": "Z02",
+      "line": "L01",
+      "process": "P01"
+    },
+    "PH-301": {
+      "zone": "Z02",
+      "line": "L01",
+      "process": "P02"
+    },
+    "CF-301": {
+      "zone": "Z02",
+      "line": "L01",
+      "process": "P02"
+    },
+    "PC-301": {
+      "zone": "Z02",
+      "line": "L01",
+      "process": "P03"
+    },
+    "KL-301": {
+      "zone": "Z02",
+      "line": "L01",
+      "process": "P04"
+    },
+    "CL-301": {
+      "zone": "Z02",
+      "line": "L01",
+      "process": "P05"
+    },
+    "SL-302": {
+      "zone": "Z02",
+      "line": "L01",
+      "process": "P06"
+    },
+    "WF-401A": {
+      "zone": "Z03",
+      "line": "L01",
+      "process": "P01"
+    },
+    "CM-401A": {
+      "zone": "Z03",
+      "line": "L01",
+      "process": "P02"
+    },
+    "FN-401A": {
+      "zone": "Z03",
+      "line": "L01",
+      "process": "P02"
+    },
+    "SP-401A": {
+      "zone": "Z03",
+      "line": "L01",
+      "process": "P03"
+    },
+    "WF-401B": {
+      "zone": "Z03",
+      "line": "L02",
+      "process": "P01"
+    },
+    "CM-401B": {
+      "zone": "Z03",
+      "line": "L02",
+      "process": "P02"
+    },
+    "FN-401B": {
+      "zone": "Z03",
+      "line": "L02",
+      "process": "P02"
+    },
+    "SP-401B": {
+      "zone": "Z03",
+      "line": "L02",
+      "process": "P03"
+    },
+    "FD-501": {
+      "zone": "Z04",
+      "line": "L01",
+      "process": "P01"
+    },
+    "PK-501": {
+      "zone": "Z04",
+      "line": "L01",
+      "process": "P02"
+    },
+    "BC-501": {
+      "zone": "Z04",
+      "line": "L01",
+      "process": "P03"
+    },
+    "LD-501": {
+      "zone": "Z04",
+      "line": "L01",
+      "process": "P03"
+    },
+    "FD-502": {
+      "zone": "Z04",
+      "line": "L02",
+      "process": "P01"
+    },
+    "SP-502": {
+      "zone": "Z04",
+      "line": "L02",
+      "process": "P02"
+    },
+    "WS-502": {
+      "zone": "Z04",
+      "line": "L02",
+      "process": "P03"
+    },
+    "SL-401": {
+      "zone": "Z04",
+      "line": null,
+      "process": null
+    }
+  }
 }

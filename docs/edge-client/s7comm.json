@@ -21,7 +21,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "kW"
+            "unit": "kW",
+            "tag_name": "main_motor.power_kw"
           },
           {
             "tag_id": "CR-101.main_motor.current_a",
@@ -29,7 +30,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "REAL",
-            "unit": "A"
+            "unit": "A",
+            "tag_name": "main_motor.current_a"
           },
           {
             "tag_id": "CR-101.main_motor.winding_temperature_c",
@@ -37,7 +39,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "main_motor.winding_temperature_c"
           },
           {
             "tag_id": "CR-101.drive_end_bearing.temperature_c",
@@ -45,7 +48,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "drive_end_bearing.temperature_c"
           },
           {
             "tag_id": "CR-101.non_drive_end_bearing.temperature_c",
@@ -53,7 +57,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "non_drive_end_bearing.temperature_c"
           },
           {
             "tag_id": "CR-101.rotor.speed_rpm",
@@ -61,7 +66,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "REAL",
-            "unit": "rpm"
+            "unit": "rpm",
+            "tag_name": "rotor.speed_rpm"
           },
           {
             "tag_id": "CR-101.lubrication.pressure_bar",
@@ -69,7 +75,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "REAL",
-            "unit": "bar"
+            "unit": "bar",
+            "tag_name": "lubrication.pressure_bar"
           },
           {
             "tag_id": "CR-101.vibration_sensor.vibration_mm_s",
@@ -77,7 +84,8 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "REAL",
-            "unit": "mm/s"
+            "unit": "mm/s",
+            "tag_name": "vibration_sensor.vibration_mm_s"
           },
           {
             "tag_id": "CR-101.vibration_sensor.signal_quality",
@@ -89,7 +97,8 @@
             "codes": {
               "GOOD": 1,
               "BAD": 2
-            }
+            },
+            "tag_name": "vibration_sensor.signal_quality"
           },
           {
             "tag_id": "CR-101.run_feedback",
@@ -97,7 +106,8 @@
             "offset": 48,
             "valid_bit": 9,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "run_feedback"
           },
           {
             "tag_id": "CR-101.trip_feedback",
@@ -105,7 +115,8 @@
             "offset": 52,
             "valid_bit": 10,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "trip_feedback"
           },
           {
             "tag_id": "CR-101.main_motor.winding_temperature_c.alarm_H",
@@ -113,7 +124,8 @@
             "offset": 56,
             "valid_bit": 11,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "main_motor.winding_temperature_c.alarm_H"
           },
           {
             "tag_id": "CR-101.main_motor.winding_temperature_c.alarm_HH",
@@ -121,7 +133,8 @@
             "offset": 60,
             "valid_bit": 12,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "main_motor.winding_temperature_c.alarm_HH"
           },
           {
             "tag_id": "CR-101.drive_end_bearing.temperature_c.alarm_H",
@@ -129,7 +142,8 @@
             "offset": 64,
             "valid_bit": 13,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "drive_end_bearing.temperature_c.alarm_H"
           },
           {
             "tag_id": "CR-101.drive_end_bearing.temperature_c.alarm_HH",
@@ -137,7 +151,8 @@
             "offset": 68,
             "valid_bit": 14,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "drive_end_bearing.temperature_c.alarm_HH"
           },
           {
             "tag_id": "CR-101.non_drive_end_bearing.temperature_c.alarm_H",
@@ -145,7 +160,8 @@
             "offset": 72,
             "valid_bit": 15,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "non_drive_end_bearing.temperature_c.alarm_H"
           },
           {
             "tag_id": "CR-101.non_drive_end_bearing.temperature_c.alarm_HH",
@@ -153,7 +169,8 @@
             "offset": 76,
             "valid_bit": 16,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "non_drive_end_bearing.temperature_c.alarm_HH"
           },
           {
             "tag_id": "CR-101.main_motor.current_a.alarm_H",
@@ -161,7 +178,8 @@
             "offset": 80,
             "valid_bit": 17,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "main_motor.current_a.alarm_H"
           },
           {
             "tag_id": "CR-101.vibration_sensor.vibration_mm_s.alarm_H",
@@ -169,7 +187,8 @@
             "offset": 84,
             "valid_bit": 18,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "vibration_sensor.vibration_mm_s.alarm_H"
           },
           {
             "tag_id": "CR-101.vibration_sensor.vibration_mm_s.alarm_HH",
@@ -177,7 +196,8 @@
             "offset": 88,
             "valid_bit": 19,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "vibration_sensor.vibration_mm_s.alarm_HH"
           },
           {
             "tag_id": "CR-101.lubrication.pressure_bar.alarm_L",
@@ -185,7 +205,8 @@
             "offset": 92,
             "valid_bit": 20,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "lubrication.pressure_bar.alarm_L"
           },
           {
             "tag_id": "CR-101.lubrication.pressure_bar.alarm_LL",
@@ -193,7 +214,8 @@
             "offset": 96,
             "valid_bit": 21,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "lubrication.pressure_bar.alarm_LL"
           },
           {
             "tag_id": "CR-101.vibration_sensor.signal_quality.alarm_BAD",
@@ -201,9 +223,19 @@
             "offset": 100,
             "valid_bit": 22,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "vibration_sensor.signal_quality.alarm_BAD"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory01",
+          "zone": "Z01",
+          "line": "L01",
+          "process": "P01",
+          "machine": "CR-101"
+        }
       },
       {
         "db": 102,
@@ -224,7 +256,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "m/s"
+            "unit": "m/s",
+            "tag_name": "belt.speed_m_s"
           },
           {
             "tag_id": "BC-101.belt_scale.measured_flow_tph",
@@ -232,7 +265,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "REAL",
-            "unit": "t/h"
+            "unit": "t/h",
+            "tag_name": "belt_scale.measured_flow_tph"
           },
           {
             "tag_id": "BC-101.belt_scale.signal_quality",
@@ -244,7 +278,8 @@
             "codes": {
               "GOOD": 1,
               "BAD": 2
-            }
+            },
+            "tag_name": "belt_scale.signal_quality"
           },
           {
             "tag_id": "BC-101.misalignment_switch.condition",
@@ -256,7 +291,8 @@
             "codes": {
               "NORMAL": 1,
               "ACTIVE": 2
-            }
+            },
+            "tag_name": "misalignment_switch.condition"
           },
           {
             "tag_id": "BC-101.run_feedback",
@@ -264,7 +300,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "run_feedback"
           },
           {
             "tag_id": "BC-101.trip_feedback",
@@ -272,7 +309,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "trip_feedback"
           },
           {
             "tag_id": "BC-101.belt_drive.current_a",
@@ -280,7 +318,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "REAL",
-            "unit": "A"
+            "unit": "A",
+            "tag_name": "belt_drive.current_a"
           },
           {
             "tag_id": "BC-101.belt_drive.current_a.alarm_H",
@@ -288,7 +327,8 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "belt_drive.current_a.alarm_H"
           },
           {
             "tag_id": "BC-101.belt_scale.signal_quality.alarm_BAD",
@@ -296,9 +336,19 @@
             "offset": 44,
             "valid_bit": 8,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "belt_scale.signal_quality.alarm_BAD"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory01",
+          "zone": "Z01",
+          "line": "L01",
+          "process": "P02",
+          "machine": "BC-101"
+        }
       },
       {
         "db": 103,
@@ -319,7 +369,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "%"
+            "unit": "%",
+            "tag_name": "level_sensor.measured_level_fraction"
           },
           {
             "tag_id": "ST-101.level_high_switch",
@@ -327,7 +378,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_high_switch"
           },
           {
             "tag_id": "ST-101.level_low_switch",
@@ -335,7 +387,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_low_switch"
           },
           {
             "tag_id": "ST-101.level_sensor.measured_level_fraction.alarm_L",
@@ -343,7 +396,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_L"
           },
           {
             "tag_id": "ST-101.level_sensor.measured_level_fraction.alarm_LL",
@@ -351,7 +405,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_LL"
           },
           {
             "tag_id": "ST-101.level_sensor.measured_level_fraction.alarm_H",
@@ -359,7 +414,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_H"
           },
           {
             "tag_id": "ST-101.level_sensor.measured_level_fraction.alarm_HH",
@@ -367,9 +423,19 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_HH"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory01",
+          "zone": "Z01",
+          "line": "L01",
+          "process": "P03",
+          "machine": "ST-101"
+        }
       },
       {
         "db": 104,
@@ -390,7 +456,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "kW"
+            "unit": "kW",
+            "tag_name": "scraper_chain.power_kw"
           },
           {
             "tag_id": "RC-101.scraper_chain.current_a",
@@ -398,7 +465,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "REAL",
-            "unit": "A"
+            "unit": "A",
+            "tag_name": "scraper_chain.current_a"
           },
           {
             "tag_id": "RC-101.scraper_chain.speed_m_s",
@@ -406,7 +474,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "REAL",
-            "unit": "m/s"
+            "unit": "m/s",
+            "tag_name": "scraper_chain.speed_m_s"
           },
           {
             "tag_id": "RC-101.bridge_travel.direction",
@@ -419,7 +488,8 @@
               "FORWARD": 1,
               "REVERSE": 2,
               "STATIONARY": 3
-            }
+            },
+            "tag_name": "bridge_travel.direction"
           },
           {
             "tag_id": "RC-101.bridge_travel.end_limit",
@@ -432,7 +502,8 @@
               "AT_START": 1,
               "AT_END": 2,
               "NORMAL": 3
-            }
+            },
+            "tag_name": "bridge_travel.end_limit"
           },
           {
             "tag_id": "RC-101.bridge_travel.position_m",
@@ -440,7 +511,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "REAL",
-            "unit": "m"
+            "unit": "m",
+            "tag_name": "bridge_travel.position_m"
           },
           {
             "tag_id": "RC-101.bridge_travel.travel_speed_m_min",
@@ -448,7 +520,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "REAL",
-            "unit": "m/min"
+            "unit": "m/min",
+            "tag_name": "bridge_travel.travel_speed_m_min"
           },
           {
             "tag_id": "RC-101.harrow_encoder.position_m",
@@ -456,7 +529,8 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "REAL",
-            "unit": "m"
+            "unit": "m",
+            "tag_name": "harrow_encoder.position_m"
           },
           {
             "tag_id": "RC-101.harrow_encoder.signal_quality",
@@ -468,7 +542,8 @@
             "codes": {
               "GOOD": 1,
               "BAD": 2
-            }
+            },
+            "tag_name": "harrow_encoder.signal_quality"
           },
           {
             "tag_id": "RC-101.harrow_encoder.travel_speed_m_min",
@@ -476,7 +551,8 @@
             "offset": 48,
             "valid_bit": 9,
             "type": "REAL",
-            "unit": "m/min"
+            "unit": "m/min",
+            "tag_name": "harrow_encoder.travel_speed_m_min"
           },
           {
             "tag_id": "RC-101.harrow_travel.direction",
@@ -489,7 +565,8 @@
               "FORWARD": 1,
               "REVERSE": 2,
               "STATIONARY": 3
-            }
+            },
+            "tag_name": "harrow_travel.direction"
           },
           {
             "tag_id": "RC-101.harrow_travel.end_limit",
@@ -502,7 +579,8 @@
               "AT_START": 1,
               "AT_END": 2,
               "NORMAL": 3
-            }
+            },
+            "tag_name": "harrow_travel.end_limit"
           },
           {
             "tag_id": "RC-101.run_feedback",
@@ -510,7 +588,8 @@
             "offset": 60,
             "valid_bit": 12,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "run_feedback"
           },
           {
             "tag_id": "RC-101.trip_feedback",
@@ -518,7 +597,8 @@
             "offset": 64,
             "valid_bit": 13,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "trip_feedback"
           },
           {
             "tag_id": "RC-101.reclaim_belt_scale.flow_tph",
@@ -526,7 +606,8 @@
             "offset": 68,
             "valid_bit": 14,
             "type": "REAL",
-            "unit": "t/h"
+            "unit": "t/h",
+            "tag_name": "reclaim_belt_scale.flow_tph"
           },
           {
             "tag_id": "RC-101.scraper_chain.current_a.alarm_H",
@@ -534,7 +615,8 @@
             "offset": 72,
             "valid_bit": 15,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "scraper_chain.current_a.alarm_H"
           },
           {
             "tag_id": "RC-101.harrow_encoder.signal_quality.alarm_BAD",
@@ -542,9 +624,19 @@
             "offset": 76,
             "valid_bit": 16,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "harrow_encoder.signal_quality.alarm_BAD"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory01",
+          "zone": "Z01",
+          "line": "L01",
+          "process": "P04",
+          "machine": "RC-101"
+        }
       },
       {
         "db": 105,
@@ -565,7 +657,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "%"
+            "unit": "%",
+            "tag_name": "level_sensor.measured_level_fraction"
           },
           {
             "tag_id": "BN-101.level_sensor.signal_quality",
@@ -577,7 +670,8 @@
             "codes": {
               "GOOD": 1,
               "BAD": 2
-            }
+            },
+            "tag_name": "level_sensor.signal_quality"
           },
           {
             "tag_id": "BN-101.level_high_switch",
@@ -585,7 +679,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_high_switch"
           },
           {
             "tag_id": "BN-101.level_low_switch",
@@ -593,7 +688,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_low_switch"
           },
           {
             "tag_id": "BN-101.level_sensor.measured_level_fraction.alarm_L",
@@ -601,7 +697,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_L"
           },
           {
             "tag_id": "BN-101.level_sensor.measured_level_fraction.alarm_LL",
@@ -609,7 +706,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_LL"
           },
           {
             "tag_id": "BN-101.level_sensor.measured_level_fraction.alarm_H",
@@ -617,7 +715,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_H"
           },
           {
             "tag_id": "BN-101.level_sensor.measured_level_fraction.alarm_HH",
@@ -625,7 +724,8 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_HH"
           },
           {
             "tag_id": "BN-101.level_sensor.signal_quality.alarm_BAD",
@@ -633,9 +733,19 @@
             "offset": 44,
             "valid_bit": 8,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.signal_quality.alarm_BAD"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory01",
+          "zone": "Z01",
+          "line": "L01",
+          "process": "P04",
+          "machine": "BN-101"
+        }
       },
       {
         "db": 106,
@@ -656,7 +766,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "t/h"
+            "unit": "t/h",
+            "tag_name": "outlet_tph"
           },
           {
             "tag_id": "WF-201.feeder_drive.speed_m_s",
@@ -664,7 +775,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "REAL",
-            "unit": "m/s"
+            "unit": "m/s",
+            "tag_name": "feeder_drive.speed_m_s"
           },
           {
             "tag_id": "WF-201.load_cell.signal_quality",
@@ -676,7 +788,8 @@
             "codes": {
               "GOOD": 1,
               "BAD": 2
-            }
+            },
+            "tag_name": "load_cell.signal_quality"
           },
           {
             "tag_id": "WF-201.run_feedback",
@@ -684,7 +797,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "run_feedback"
           },
           {
             "tag_id": "WF-201.trip_feedback",
@@ -692,7 +806,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "trip_feedback"
           },
           {
             "tag_id": "WF-201.feeder_drive.current_a",
@@ -700,7 +815,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "REAL",
-            "unit": "A"
+            "unit": "A",
+            "tag_name": "feeder_drive.current_a"
           },
           {
             "tag_id": "WF-201.feeder_drive.current_a.alarm_H",
@@ -708,7 +824,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "feeder_drive.current_a.alarm_H"
           },
           {
             "tag_id": "WF-201.load_cell.signal_quality.alarm_BAD",
@@ -716,9 +833,19 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "load_cell.signal_quality.alarm_BAD"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory01",
+          "zone": "Z01",
+          "line": "L02",
+          "process": "P01",
+          "machine": "WF-201"
+        }
       },
       {
         "db": 107,
@@ -739,7 +866,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "kW"
+            "unit": "kW",
+            "tag_name": "main_motor.power_kw"
           },
           {
             "tag_id": "RM-201.fresh_inlet_tph",
@@ -747,7 +875,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "REAL",
-            "unit": "t/h"
+            "unit": "t/h",
+            "tag_name": "fresh_inlet_tph"
           },
           {
             "tag_id": "RM-201.main_motor.current_a",
@@ -755,7 +884,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "REAL",
-            "unit": "A"
+            "unit": "A",
+            "tag_name": "main_motor.current_a"
           },
           {
             "tag_id": "RM-201.hydraulic_unit.pressure_bar",
@@ -763,7 +893,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "REAL",
-            "unit": "bar"
+            "unit": "bar",
+            "tag_name": "hydraulic_unit.pressure_bar"
           },
           {
             "tag_id": "RM-201.mill_vibration_sensor.vibration_mm_s",
@@ -771,7 +902,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "REAL",
-            "unit": "mm/s"
+            "unit": "mm/s",
+            "tag_name": "mill_vibration_sensor.vibration_mm_s"
           },
           {
             "tag_id": "RM-201.mill_vibration_sensor.signal_quality",
@@ -783,7 +915,8 @@
             "codes": {
               "GOOD": 1,
               "BAD": 2
-            }
+            },
+            "tag_name": "mill_vibration_sensor.signal_quality"
           },
           {
             "tag_id": "RM-201.run_feedback",
@@ -791,7 +924,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "run_feedback"
           },
           {
             "tag_id": "RM-201.trip_feedback",
@@ -799,7 +933,8 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "trip_feedback"
           },
           {
             "tag_id": "RM-201.gas_inlet_temperature_c",
@@ -807,7 +942,8 @@
             "offset": 44,
             "valid_bit": 8,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "gas_inlet_temperature_c"
           },
           {
             "tag_id": "RM-201.gas_outlet_temperature_c",
@@ -815,7 +951,8 @@
             "offset": 48,
             "valid_bit": 9,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "gas_outlet_temperature_c"
           },
           {
             "tag_id": "RM-201.gas_inlet_temperature_c.alarm_L",
@@ -823,7 +960,8 @@
             "offset": 52,
             "valid_bit": 10,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "gas_inlet_temperature_c.alarm_L"
           },
           {
             "tag_id": "RM-201.gas_inlet_temperature_c.alarm_H",
@@ -831,7 +969,8 @@
             "offset": 56,
             "valid_bit": 11,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "gas_inlet_temperature_c.alarm_H"
           },
           {
             "tag_id": "RM-201.gas_outlet_temperature_c.alarm_L",
@@ -839,7 +978,8 @@
             "offset": 60,
             "valid_bit": 12,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "gas_outlet_temperature_c.alarm_L"
           },
           {
             "tag_id": "RM-201.gas_outlet_temperature_c.alarm_H",
@@ -847,7 +987,8 @@
             "offset": 64,
             "valid_bit": 13,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "gas_outlet_temperature_c.alarm_H"
           },
           {
             "tag_id": "RM-201.mill.differential_pressure_pa",
@@ -855,7 +996,8 @@
             "offset": 68,
             "valid_bit": 14,
             "type": "REAL",
-            "unit": "Pa"
+            "unit": "Pa",
+            "tag_name": "mill.differential_pressure_pa"
           },
           {
             "tag_id": "RM-201.mill_bearing.temperature_c",
@@ -863,7 +1005,8 @@
             "offset": 72,
             "valid_bit": 15,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "mill_bearing.temperature_c"
           },
           {
             "tag_id": "RM-201.mill_bearing.temperature_c.alarm_H",
@@ -871,7 +1014,8 @@
             "offset": 76,
             "valid_bit": 16,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "mill_bearing.temperature_c.alarm_H"
           },
           {
             "tag_id": "RM-201.mill_bearing.temperature_c.alarm_HH",
@@ -879,7 +1023,8 @@
             "offset": 80,
             "valid_bit": 17,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "mill_bearing.temperature_c.alarm_HH"
           },
           {
             "tag_id": "RM-201.main_motor.current_a.alarm_H",
@@ -887,7 +1032,8 @@
             "offset": 84,
             "valid_bit": 18,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "main_motor.current_a.alarm_H"
           },
           {
             "tag_id": "RM-201.mill_vibration_sensor.vibration_mm_s.alarm_H",
@@ -895,7 +1041,8 @@
             "offset": 88,
             "valid_bit": 19,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "mill_vibration_sensor.vibration_mm_s.alarm_H"
           },
           {
             "tag_id": "RM-201.mill_vibration_sensor.vibration_mm_s.alarm_HH",
@@ -903,7 +1050,8 @@
             "offset": 92,
             "valid_bit": 20,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "mill_vibration_sensor.vibration_mm_s.alarm_HH"
           },
           {
             "tag_id": "RM-201.hydraulic_unit.pressure_bar.alarm_L",
@@ -911,7 +1059,8 @@
             "offset": 96,
             "valid_bit": 21,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "hydraulic_unit.pressure_bar.alarm_L"
           },
           {
             "tag_id": "RM-201.hydraulic_unit.pressure_bar.alarm_H",
@@ -919,7 +1068,8 @@
             "offset": 100,
             "valid_bit": 22,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "hydraulic_unit.pressure_bar.alarm_H"
           },
           {
             "tag_id": "RM-201.mill.differential_pressure_pa.alarm_L",
@@ -927,7 +1077,8 @@
             "offset": 104,
             "valid_bit": 23,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "mill.differential_pressure_pa.alarm_L"
           },
           {
             "tag_id": "RM-201.mill.differential_pressure_pa.alarm_H",
@@ -935,7 +1086,8 @@
             "offset": 108,
             "valid_bit": 24,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "mill.differential_pressure_pa.alarm_H"
           },
           {
             "tag_id": "RM-201.mill_vibration_sensor.signal_quality.alarm_BAD",
@@ -943,9 +1095,19 @@
             "offset": 112,
             "valid_bit": 25,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "mill_vibration_sensor.signal_quality.alarm_BAD"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory01",
+          "zone": "Z01",
+          "line": "L02",
+          "process": "P02",
+          "machine": "RM-201"
+        }
       },
       {
         "db": 108,
@@ -966,7 +1128,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "rpm"
+            "unit": "rpm",
+            "tag_name": "separator_drive.speed_rpm"
           },
           {
             "tag_id": "SP-201.run_feedback",
@@ -974,7 +1137,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "run_feedback"
           },
           {
             "tag_id": "SP-201.trip_feedback",
@@ -982,7 +1146,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "trip_feedback"
           },
           {
             "tag_id": "SP-201.separator_drive.current_a",
@@ -990,7 +1155,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "REAL",
-            "unit": "A"
+            "unit": "A",
+            "tag_name": "separator_drive.current_a"
           },
           {
             "tag_id": "SP-201.separator_drive.current_a.alarm_H",
@@ -998,9 +1164,19 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "separator_drive.current_a.alarm_H"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory01",
+          "zone": "Z01",
+          "line": "L02",
+          "process": "P03",
+          "machine": "SP-201"
+        }
       },
       {
         "db": 109,
@@ -1021,7 +1197,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "kW"
+            "unit": "kW",
+            "tag_name": "fan_drive.power_kw"
           },
           {
             "tag_id": "FN-201.airflow_m3_s",
@@ -1029,7 +1206,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "REAL",
-            "unit": "m³/s"
+            "unit": "m³/s",
+            "tag_name": "airflow_m3_s"
           },
           {
             "tag_id": "FN-201.damper.opening_fraction",
@@ -1037,7 +1215,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "REAL",
-            "unit": "%"
+            "unit": "%",
+            "tag_name": "damper.opening_fraction"
           },
           {
             "tag_id": "FN-201.fan_bearing.temperature_c",
@@ -1045,7 +1224,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "fan_bearing.temperature_c"
           },
           {
             "tag_id": "FN-201.fan_drive.speed_rpm",
@@ -1053,7 +1233,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "REAL",
-            "unit": "rpm"
+            "unit": "rpm",
+            "tag_name": "fan_drive.speed_rpm"
           },
           {
             "tag_id": "FN-201.run_feedback",
@@ -1061,7 +1242,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "run_feedback"
           },
           {
             "tag_id": "FN-201.trip_feedback",
@@ -1069,7 +1251,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "trip_feedback"
           },
           {
             "tag_id": "FN-201.damper.open_limit",
@@ -1077,7 +1260,8 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "damper.open_limit"
           },
           {
             "tag_id": "FN-201.damper.closed_limit",
@@ -1085,7 +1269,8 @@
             "offset": 44,
             "valid_bit": 8,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "damper.closed_limit"
           },
           {
             "tag_id": "FN-201.fan_drive.current_a",
@@ -1093,7 +1278,8 @@
             "offset": 48,
             "valid_bit": 9,
             "type": "REAL",
-            "unit": "A"
+            "unit": "A",
+            "tag_name": "fan_drive.current_a"
           },
           {
             "tag_id": "FN-201.inlet.gauge_pressure_pa",
@@ -1101,7 +1287,8 @@
             "offset": 52,
             "valid_bit": 10,
             "type": "REAL",
-            "unit": "Pa"
+            "unit": "Pa",
+            "tag_name": "inlet.gauge_pressure_pa"
           },
           {
             "tag_id": "FN-201.fan_bearing.vibration_mm_s",
@@ -1109,7 +1296,8 @@
             "offset": 56,
             "valid_bit": 11,
             "type": "REAL",
-            "unit": "mm/s"
+            "unit": "mm/s",
+            "tag_name": "fan_bearing.vibration_mm_s"
           },
           {
             "tag_id": "FN-201.fan_bearing.temperature_c.alarm_H",
@@ -1117,7 +1305,8 @@
             "offset": 60,
             "valid_bit": 12,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "fan_bearing.temperature_c.alarm_H"
           },
           {
             "tag_id": "FN-201.fan_bearing.temperature_c.alarm_HH",
@@ -1125,7 +1314,8 @@
             "offset": 64,
             "valid_bit": 13,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "fan_bearing.temperature_c.alarm_HH"
           },
           {
             "tag_id": "FN-201.fan_drive.current_a.alarm_H",
@@ -1133,7 +1323,8 @@
             "offset": 68,
             "valid_bit": 14,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "fan_drive.current_a.alarm_H"
           },
           {
             "tag_id": "FN-201.fan_bearing.vibration_mm_s.alarm_H",
@@ -1141,7 +1332,8 @@
             "offset": 72,
             "valid_bit": 15,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "fan_bearing.vibration_mm_s.alarm_H"
           },
           {
             "tag_id": "FN-201.fan_bearing.vibration_mm_s.alarm_HH",
@@ -1149,9 +1341,19 @@
             "offset": 76,
             "valid_bit": 16,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "fan_bearing.vibration_mm_s.alarm_HH"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory01",
+          "zone": "Z01",
+          "line": "L02",
+          "process": "P04",
+          "machine": "FN-201"
+        }
       }
     ],
     "demo-02": [
@@ -1174,7 +1376,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "%"
+            "unit": "%",
+            "tag_name": "level_sensor.measured_level_fraction"
           },
           {
             "tag_id": "SL-301.level_sensor.signal_quality",
@@ -1186,7 +1389,8 @@
             "codes": {
               "GOOD": 1,
               "BAD": 2
-            }
+            },
+            "tag_name": "level_sensor.signal_quality"
           },
           {
             "tag_id": "SL-301.level_high_switch",
@@ -1194,7 +1398,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_high_switch"
           },
           {
             "tag_id": "SL-301.level_low_switch",
@@ -1202,7 +1407,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_low_switch"
           },
           {
             "tag_id": "SL-301.level_sensor.measured_level_fraction.alarm_L",
@@ -1210,7 +1416,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_L"
           },
           {
             "tag_id": "SL-301.level_sensor.measured_level_fraction.alarm_LL",
@@ -1218,7 +1425,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_LL"
           },
           {
             "tag_id": "SL-301.level_sensor.measured_level_fraction.alarm_H",
@@ -1226,7 +1434,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_H"
           },
           {
             "tag_id": "SL-301.level_sensor.measured_level_fraction.alarm_HH",
@@ -1234,9 +1443,19 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_HH"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory02",
+          "zone": "Z02",
+          "line": "L01",
+          "process": "P01",
+          "machine": "SL-301"
+        }
       },
       {
         "db": 202,
@@ -1257,7 +1476,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "t/h"
+            "unit": "t/h",
+            "tag_name": "outlet_tph"
           },
           {
             "tag_id": "KF-301.feeder_drive.speed_m_s",
@@ -1265,7 +1485,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "REAL",
-            "unit": "m/s"
+            "unit": "m/s",
+            "tag_name": "feeder_drive.speed_m_s"
           },
           {
             "tag_id": "KF-301.load_cell.signal_quality",
@@ -1277,7 +1498,8 @@
             "codes": {
               "GOOD": 1,
               "BAD": 2
-            }
+            },
+            "tag_name": "load_cell.signal_quality"
           },
           {
             "tag_id": "KF-301.run_feedback",
@@ -1285,7 +1507,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "run_feedback"
           },
           {
             "tag_id": "KF-301.trip_feedback",
@@ -1293,7 +1516,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "trip_feedback"
           },
           {
             "tag_id": "KF-301.feeder_drive.current_a",
@@ -1301,7 +1525,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "REAL",
-            "unit": "A"
+            "unit": "A",
+            "tag_name": "feeder_drive.current_a"
           },
           {
             "tag_id": "KF-301.outlet_tph.alarm_L",
@@ -1309,7 +1534,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "outlet_tph.alarm_L"
           },
           {
             "tag_id": "KF-301.outlet_tph.alarm_H",
@@ -1317,7 +1543,8 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "outlet_tph.alarm_H"
           },
           {
             "tag_id": "KF-301.feeder_drive.current_a.alarm_H",
@@ -1325,7 +1552,8 @@
             "offset": 44,
             "valid_bit": 8,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "feeder_drive.current_a.alarm_H"
           },
           {
             "tag_id": "KF-301.feeder_drive.current_a.alarm_HH",
@@ -1333,9 +1561,19 @@
             "offset": 48,
             "valid_bit": 9,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "feeder_drive.current_a.alarm_HH"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory02",
+          "zone": "Z02",
+          "line": "L01",
+          "process": "P01",
+          "machine": "KF-301"
+        }
       },
       {
         "db": 203,
@@ -1356,7 +1594,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "Pa"
+            "unit": "Pa",
+            "tag_name": "cyclone.differential_pressure_pa"
           },
           {
             "tag_id": "PH-301.preheater_outlet.temperature_c",
@@ -1364,7 +1603,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "preheater_outlet.temperature_c"
           },
           {
             "tag_id": "PH-301.run_feedback",
@@ -1372,7 +1612,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "run_feedback"
           },
           {
             "tag_id": "PH-301.trip_feedback",
@@ -1380,7 +1621,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "trip_feedback"
           },
           {
             "tag_id": "PH-301.cyclone_1.gas_temperature_c",
@@ -1388,7 +1630,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "cyclone_1.gas_temperature_c"
           },
           {
             "tag_id": "PH-301.cyclone_1.gauge_pressure_pa",
@@ -1396,7 +1639,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "REAL",
-            "unit": "Pa"
+            "unit": "Pa",
+            "tag_name": "cyclone_1.gauge_pressure_pa"
           },
           {
             "tag_id": "PH-301.cyclone_2.gas_temperature_c",
@@ -1404,7 +1648,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "cyclone_2.gas_temperature_c"
           },
           {
             "tag_id": "PH-301.cyclone_2.gauge_pressure_pa",
@@ -1412,7 +1657,8 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "REAL",
-            "unit": "Pa"
+            "unit": "Pa",
+            "tag_name": "cyclone_2.gauge_pressure_pa"
           },
           {
             "tag_id": "PH-301.cyclone_3.gas_temperature_c",
@@ -1420,7 +1666,8 @@
             "offset": 44,
             "valid_bit": 8,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "cyclone_3.gas_temperature_c"
           },
           {
             "tag_id": "PH-301.cyclone_3.gauge_pressure_pa",
@@ -1428,7 +1675,8 @@
             "offset": 48,
             "valid_bit": 9,
             "type": "REAL",
-            "unit": "Pa"
+            "unit": "Pa",
+            "tag_name": "cyclone_3.gauge_pressure_pa"
           },
           {
             "tag_id": "PH-301.cyclone_4.gas_temperature_c",
@@ -1436,7 +1684,8 @@
             "offset": 52,
             "valid_bit": 10,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "cyclone_4.gas_temperature_c"
           },
           {
             "tag_id": "PH-301.cyclone_4.gauge_pressure_pa",
@@ -1444,9 +1693,19 @@
             "offset": 56,
             "valid_bit": 11,
             "type": "REAL",
-            "unit": "Pa"
+            "unit": "Pa",
+            "tag_name": "cyclone_4.gauge_pressure_pa"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory02",
+          "zone": "Z02",
+          "line": "L01",
+          "process": "P02",
+          "machine": "PH-301"
+        }
       },
       {
         "db": 204,
@@ -1467,7 +1726,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "preheater_outlet.temperature_c.alarm_L"
           },
           {
             "tag_id": "PH-301.preheater_outlet.temperature_c.alarm_H",
@@ -1475,7 +1735,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "preheater_outlet.temperature_c.alarm_H"
           },
           {
             "tag_id": "PH-301.preheater_outlet.temperature_c.alarm_HH",
@@ -1483,7 +1744,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "preheater_outlet.temperature_c.alarm_HH"
           },
           {
             "tag_id": "PH-301.cyclone_1.gas_temperature_c.alarm_L",
@@ -1491,7 +1753,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_1.gas_temperature_c.alarm_L"
           },
           {
             "tag_id": "PH-301.cyclone_1.gas_temperature_c.alarm_H",
@@ -1499,7 +1762,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_1.gas_temperature_c.alarm_H"
           },
           {
             "tag_id": "PH-301.cyclone_1.gas_temperature_c.alarm_HH",
@@ -1507,7 +1771,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_1.gas_temperature_c.alarm_HH"
           },
           {
             "tag_id": "PH-301.cyclone_1.gauge_pressure_pa.alarm_L",
@@ -1515,7 +1780,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_1.gauge_pressure_pa.alarm_L"
           },
           {
             "tag_id": "PH-301.cyclone_1.gauge_pressure_pa.alarm_H",
@@ -1523,7 +1789,8 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_1.gauge_pressure_pa.alarm_H"
           },
           {
             "tag_id": "PH-301.cyclone_1.gauge_pressure_pa.alarm_HH",
@@ -1531,7 +1798,8 @@
             "offset": 44,
             "valid_bit": 8,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_1.gauge_pressure_pa.alarm_HH"
           },
           {
             "tag_id": "PH-301.cyclone_2.gas_temperature_c.alarm_L",
@@ -1539,7 +1807,8 @@
             "offset": 48,
             "valid_bit": 9,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_2.gas_temperature_c.alarm_L"
           },
           {
             "tag_id": "PH-301.cyclone_2.gas_temperature_c.alarm_H",
@@ -1547,7 +1816,8 @@
             "offset": 52,
             "valid_bit": 10,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_2.gas_temperature_c.alarm_H"
           },
           {
             "tag_id": "PH-301.cyclone_2.gas_temperature_c.alarm_HH",
@@ -1555,7 +1825,8 @@
             "offset": 56,
             "valid_bit": 11,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_2.gas_temperature_c.alarm_HH"
           },
           {
             "tag_id": "PH-301.cyclone_2.gauge_pressure_pa.alarm_L",
@@ -1563,7 +1834,8 @@
             "offset": 60,
             "valid_bit": 12,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_2.gauge_pressure_pa.alarm_L"
           },
           {
             "tag_id": "PH-301.cyclone_2.gauge_pressure_pa.alarm_H",
@@ -1571,7 +1843,8 @@
             "offset": 64,
             "valid_bit": 13,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_2.gauge_pressure_pa.alarm_H"
           },
           {
             "tag_id": "PH-301.cyclone_2.gauge_pressure_pa.alarm_HH",
@@ -1579,7 +1852,8 @@
             "offset": 68,
             "valid_bit": 14,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_2.gauge_pressure_pa.alarm_HH"
           },
           {
             "tag_id": "PH-301.cyclone_3.gas_temperature_c.alarm_L",
@@ -1587,7 +1861,8 @@
             "offset": 72,
             "valid_bit": 15,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_3.gas_temperature_c.alarm_L"
           },
           {
             "tag_id": "PH-301.cyclone_3.gas_temperature_c.alarm_H",
@@ -1595,7 +1870,8 @@
             "offset": 76,
             "valid_bit": 16,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_3.gas_temperature_c.alarm_H"
           },
           {
             "tag_id": "PH-301.cyclone_3.gas_temperature_c.alarm_HH",
@@ -1603,7 +1879,8 @@
             "offset": 80,
             "valid_bit": 17,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_3.gas_temperature_c.alarm_HH"
           },
           {
             "tag_id": "PH-301.cyclone_3.gauge_pressure_pa.alarm_L",
@@ -1611,7 +1888,8 @@
             "offset": 84,
             "valid_bit": 18,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_3.gauge_pressure_pa.alarm_L"
           },
           {
             "tag_id": "PH-301.cyclone_3.gauge_pressure_pa.alarm_H",
@@ -1619,7 +1897,8 @@
             "offset": 88,
             "valid_bit": 19,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_3.gauge_pressure_pa.alarm_H"
           },
           {
             "tag_id": "PH-301.cyclone_3.gauge_pressure_pa.alarm_HH",
@@ -1627,7 +1906,8 @@
             "offset": 92,
             "valid_bit": 20,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_3.gauge_pressure_pa.alarm_HH"
           },
           {
             "tag_id": "PH-301.cyclone_4.gas_temperature_c.alarm_L",
@@ -1635,7 +1915,8 @@
             "offset": 96,
             "valid_bit": 21,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_4.gas_temperature_c.alarm_L"
           },
           {
             "tag_id": "PH-301.cyclone_4.gas_temperature_c.alarm_H",
@@ -1643,7 +1924,8 @@
             "offset": 100,
             "valid_bit": 22,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_4.gas_temperature_c.alarm_H"
           },
           {
             "tag_id": "PH-301.cyclone_4.gas_temperature_c.alarm_HH",
@@ -1651,7 +1933,8 @@
             "offset": 104,
             "valid_bit": 23,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_4.gas_temperature_c.alarm_HH"
           },
           {
             "tag_id": "PH-301.cyclone_4.gauge_pressure_pa.alarm_L",
@@ -1659,7 +1942,8 @@
             "offset": 108,
             "valid_bit": 24,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_4.gauge_pressure_pa.alarm_L"
           },
           {
             "tag_id": "PH-301.cyclone_4.gauge_pressure_pa.alarm_H",
@@ -1667,7 +1951,8 @@
             "offset": 112,
             "valid_bit": 25,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_4.gauge_pressure_pa.alarm_H"
           },
           {
             "tag_id": "PH-301.cyclone_4.gauge_pressure_pa.alarm_HH",
@@ -1675,9 +1960,19 @@
             "offset": 116,
             "valid_bit": 26,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cyclone_4.gauge_pressure_pa.alarm_HH"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory02",
+          "zone": "Z02",
+          "line": "L01",
+          "process": "P02",
+          "machine": "PH-301"
+        }
       },
       {
         "db": 205,
@@ -1698,7 +1993,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "kW"
+            "unit": "kW",
+            "tag_name": "fan_drive.power_kw"
           },
           {
             "tag_id": "CF-301.airflow_m3_s",
@@ -1706,7 +2002,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "REAL",
-            "unit": "m³/s"
+            "unit": "m³/s",
+            "tag_name": "airflow_m3_s"
           },
           {
             "tag_id": "CF-301.damper.opening_fraction",
@@ -1714,7 +2011,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "REAL",
-            "unit": "%"
+            "unit": "%",
+            "tag_name": "damper.opening_fraction"
           },
           {
             "tag_id": "CF-301.fan_bearing.temperature_c",
@@ -1722,7 +2020,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "fan_bearing.temperature_c"
           },
           {
             "tag_id": "CF-301.fan_drive.speed_rpm",
@@ -1730,7 +2029,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "REAL",
-            "unit": "rpm"
+            "unit": "rpm",
+            "tag_name": "fan_drive.speed_rpm"
           },
           {
             "tag_id": "CF-301.run_feedback",
@@ -1738,7 +2038,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "run_feedback"
           },
           {
             "tag_id": "CF-301.trip_feedback",
@@ -1746,7 +2047,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "trip_feedback"
           },
           {
             "tag_id": "CF-301.draft_gauge_pa",
@@ -1754,7 +2056,8 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "REAL",
-            "unit": "Pa"
+            "unit": "Pa",
+            "tag_name": "draft_gauge_pa"
           },
           {
             "tag_id": "CF-301.fan_drive.current_a",
@@ -1762,7 +2065,8 @@
             "offset": 44,
             "valid_bit": 8,
             "type": "REAL",
-            "unit": "A"
+            "unit": "A",
+            "tag_name": "fan_drive.current_a"
           },
           {
             "tag_id": "CF-301.damper.open_limit",
@@ -1770,7 +2074,8 @@
             "offset": 48,
             "valid_bit": 9,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "damper.open_limit"
           },
           {
             "tag_id": "CF-301.damper.closed_limit",
@@ -1778,7 +2083,8 @@
             "offset": 52,
             "valid_bit": 10,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "damper.closed_limit"
           },
           {
             "tag_id": "CF-301.fan_bearing.temperature_c.alarm_H",
@@ -1786,7 +2092,8 @@
             "offset": 56,
             "valid_bit": 11,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "fan_bearing.temperature_c.alarm_H"
           },
           {
             "tag_id": "CF-301.fan_bearing.temperature_c.alarm_HH",
@@ -1794,7 +2101,8 @@
             "offset": 60,
             "valid_bit": 12,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "fan_bearing.temperature_c.alarm_HH"
           },
           {
             "tag_id": "CF-301.draft_gauge_pa.alarm_L",
@@ -1802,7 +2110,8 @@
             "offset": 64,
             "valid_bit": 13,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "draft_gauge_pa.alarm_L"
           },
           {
             "tag_id": "CF-301.draft_gauge_pa.alarm_H",
@@ -1810,7 +2119,8 @@
             "offset": 68,
             "valid_bit": 14,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "draft_gauge_pa.alarm_H"
           },
           {
             "tag_id": "CF-301.draft_gauge_pa.alarm_HH",
@@ -1818,7 +2128,8 @@
             "offset": 72,
             "valid_bit": 15,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "draft_gauge_pa.alarm_HH"
           },
           {
             "tag_id": "CF-301.fan_drive.current_a.alarm_H",
@@ -1826,7 +2137,8 @@
             "offset": 76,
             "valid_bit": 16,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "fan_drive.current_a.alarm_H"
           },
           {
             "tag_id": "CF-301.fan_drive.current_a.alarm_HH",
@@ -1834,9 +2146,19 @@
             "offset": 80,
             "valid_bit": 17,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "fan_drive.current_a.alarm_HH"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory02",
+          "zone": "Z02",
+          "line": "L01",
+          "process": "P02",
+          "machine": "CF-301"
+        }
       },
       {
         "db": 206,
@@ -1857,7 +2179,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "Pa"
+            "unit": "Pa",
+            "tag_name": "calciner_outlet.gauge_pressure_pa"
           },
           {
             "tag_id": "PC-301.chamber.differential_pressure_pa",
@@ -1865,7 +2188,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "REAL",
-            "unit": "Pa"
+            "unit": "Pa",
+            "tag_name": "chamber.differential_pressure_pa"
           },
           {
             "tag_id": "PC-301.tertiary_air.flow_m3_s",
@@ -1873,7 +2197,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "REAL",
-            "unit": "m³/s"
+            "unit": "m³/s",
+            "tag_name": "tertiary_air.flow_m3_s"
           },
           {
             "tag_id": "PC-301.calciner_outlet.gauge_pressure_pa.alarm_H",
@@ -1881,7 +2206,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "calciner_outlet.gauge_pressure_pa.alarm_H"
           },
           {
             "tag_id": "PC-301.calciner_outlet.gauge_pressure_pa.alarm_HH",
@@ -1889,7 +2215,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "calciner_outlet.gauge_pressure_pa.alarm_HH"
           },
           {
             "tag_id": "PC-301.chamber.differential_pressure_pa.alarm_H",
@@ -1897,7 +2224,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "chamber.differential_pressure_pa.alarm_H"
           },
           {
             "tag_id": "PC-301.chamber.differential_pressure_pa.alarm_HH",
@@ -1905,7 +2233,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "chamber.differential_pressure_pa.alarm_HH"
           },
           {
             "tag_id": "PC-301.tertiary_air.flow_m3_s.alarm_L",
@@ -1913,7 +2242,8 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "tertiary_air.flow_m3_s.alarm_L"
           },
           {
             "tag_id": "PC-301.tertiary_air.flow_m3_s.alarm_LL",
@@ -1921,7 +2251,8 @@
             "offset": 44,
             "valid_bit": 8,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "tertiary_air.flow_m3_s.alarm_LL"
           },
           {
             "tag_id": "PC-301.calciner_burner.fuel_flow_tph",
@@ -1929,7 +2260,8 @@
             "offset": 48,
             "valid_bit": 9,
             "type": "REAL",
-            "unit": "t/h"
+            "unit": "t/h",
+            "tag_name": "calciner_burner.fuel_flow_tph"
           },
           {
             "tag_id": "PC-301.calciner_outlet.temperature_c",
@@ -1937,7 +2269,8 @@
             "offset": 52,
             "valid_bit": 10,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "calciner_outlet.temperature_c"
           },
           {
             "tag_id": "PC-301.run_feedback",
@@ -1945,7 +2278,8 @@
             "offset": 56,
             "valid_bit": 11,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "run_feedback"
           },
           {
             "tag_id": "PC-301.trip_feedback",
@@ -1953,7 +2287,8 @@
             "offset": 60,
             "valid_bit": 12,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "trip_feedback"
           },
           {
             "tag_id": "PC-301.tertiary_air.temperature_c",
@@ -1961,7 +2296,8 @@
             "offset": 64,
             "valid_bit": 13,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "tertiary_air.temperature_c"
           },
           {
             "tag_id": "PC-301.calciner_outlet.temperature_c.alarm_L",
@@ -1969,7 +2305,8 @@
             "offset": 68,
             "valid_bit": 14,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "calciner_outlet.temperature_c.alarm_L"
           },
           {
             "tag_id": "PC-301.calciner_outlet.temperature_c.alarm_H",
@@ -1977,7 +2314,8 @@
             "offset": 72,
             "valid_bit": 15,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "calciner_outlet.temperature_c.alarm_H"
           },
           {
             "tag_id": "PC-301.calciner_outlet.temperature_c.alarm_HH",
@@ -1985,7 +2323,8 @@
             "offset": 76,
             "valid_bit": 16,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "calciner_outlet.temperature_c.alarm_HH"
           },
           {
             "tag_id": "PC-301.tertiary_air.temperature_c.alarm_L",
@@ -1993,7 +2332,8 @@
             "offset": 80,
             "valid_bit": 17,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "tertiary_air.temperature_c.alarm_L"
           },
           {
             "tag_id": "PC-301.tertiary_air.temperature_c.alarm_H",
@@ -2001,7 +2341,8 @@
             "offset": 84,
             "valid_bit": 18,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "tertiary_air.temperature_c.alarm_H"
           },
           {
             "tag_id": "PC-301.tertiary_air.temperature_c.alarm_HH",
@@ -2009,9 +2350,19 @@
             "offset": 88,
             "valid_bit": 19,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "tertiary_air.temperature_c.alarm_HH"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory02",
+          "zone": "Z02",
+          "line": "L01",
+          "process": "P03",
+          "machine": "PC-301"
+        }
       },
       {
         "db": 207,
@@ -2032,7 +2383,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "kW"
+            "unit": "kW",
+            "tag_name": "kiln_drive.power_kw"
           },
           {
             "tag_id": "KL-301.kiln_drive.speed_rpm",
@@ -2040,7 +2392,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "REAL",
-            "unit": "rpm"
+            "unit": "rpm",
+            "tag_name": "kiln_drive.speed_rpm"
           },
           {
             "tag_id": "KL-301.main_burner.fuel_flow_tph",
@@ -2048,7 +2401,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "REAL",
-            "unit": "t/h"
+            "unit": "t/h",
+            "tag_name": "main_burner.fuel_flow_tph"
           },
           {
             "tag_id": "KL-301.run_feedback",
@@ -2056,7 +2410,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "run_feedback"
           },
           {
             "tag_id": "KL-301.trip_feedback",
@@ -2064,7 +2419,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "trip_feedback"
           },
           {
             "tag_id": "KL-301.kiln_inlet.gas_temperature_c",
@@ -2072,7 +2428,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "kiln_inlet.gas_temperature_c"
           },
           {
             "tag_id": "KL-301.kiln_drive.current_a",
@@ -2080,7 +2437,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "REAL",
-            "unit": "A"
+            "unit": "A",
+            "tag_name": "kiln_drive.current_a"
           },
           {
             "tag_id": "KL-301.kiln_inlet.gas_temperature_c.alarm_L",
@@ -2088,7 +2446,8 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "kiln_inlet.gas_temperature_c.alarm_L"
           },
           {
             "tag_id": "KL-301.kiln_inlet.gas_temperature_c.alarm_H",
@@ -2096,7 +2455,8 @@
             "offset": 44,
             "valid_bit": 8,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "kiln_inlet.gas_temperature_c.alarm_H"
           },
           {
             "tag_id": "KL-301.kiln_inlet.gas_temperature_c.alarm_HH",
@@ -2104,7 +2464,8 @@
             "offset": 48,
             "valid_bit": 9,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "kiln_inlet.gas_temperature_c.alarm_HH"
           },
           {
             "tag_id": "KL-301.kiln_drive.current_a.alarm_H",
@@ -2112,7 +2473,8 @@
             "offset": 52,
             "valid_bit": 10,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "kiln_drive.current_a.alarm_H"
           },
           {
             "tag_id": "KL-301.kiln_drive.current_a.alarm_HH",
@@ -2120,9 +2482,19 @@
             "offset": 56,
             "valid_bit": 11,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "kiln_drive.current_a.alarm_HH"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory02",
+          "zone": "Z02",
+          "line": "L01",
+          "process": "P04",
+          "machine": "KL-301"
+        }
       },
       {
         "db": 208,
@@ -2143,7 +2515,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "m³/s"
+            "unit": "m³/s",
+            "tag_name": "cooler_fan.airflow_m3_s"
           },
           {
             "tag_id": "CL-301.cooler_outlet.temperature_c",
@@ -2151,7 +2524,8 @@
             "offset": 16,
             "valid_bit": 1,
             "type": "REAL",
-            "unit": "°C"
+            "unit": "°C",
+            "tag_name": "cooler_outlet.temperature_c"
           },
           {
             "tag_id": "CL-301.grate_drive.speed_m_s",
@@ -2159,7 +2533,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "REAL",
-            "unit": "m/s"
+            "unit": "m/s",
+            "tag_name": "grate_drive.speed_m_s"
           },
           {
             "tag_id": "CL-301.run_feedback",
@@ -2167,7 +2542,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "run_feedback"
           },
           {
             "tag_id": "CL-301.trip_feedback",
@@ -2175,7 +2551,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "trip_feedback"
           },
           {
             "tag_id": "CL-301.grate.undergrate_pressure_pa",
@@ -2183,7 +2560,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "REAL",
-            "unit": "Pa"
+            "unit": "Pa",
+            "tag_name": "grate.undergrate_pressure_pa"
           },
           {
             "tag_id": "CL-301.lab.free_lime_pct",
@@ -2191,7 +2569,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "REAL",
-            "unit": "%"
+            "unit": "%",
+            "tag_name": "lab.free_lime_pct"
           },
           {
             "tag_id": "CL-301.cooler_outlet.temperature_c.alarm_H",
@@ -2199,7 +2578,8 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cooler_outlet.temperature_c.alarm_H"
           },
           {
             "tag_id": "CL-301.cooler_outlet.temperature_c.alarm_HH",
@@ -2207,7 +2587,8 @@
             "offset": 44,
             "valid_bit": 8,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "cooler_outlet.temperature_c.alarm_HH"
           },
           {
             "tag_id": "CL-301.grate_drive.speed_m_s.alarm_L",
@@ -2215,7 +2596,8 @@
             "offset": 48,
             "valid_bit": 9,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "grate_drive.speed_m_s.alarm_L"
           },
           {
             "tag_id": "CL-301.grate_drive.speed_m_s.alarm_H",
@@ -2223,7 +2605,8 @@
             "offset": 52,
             "valid_bit": 10,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "grate_drive.speed_m_s.alarm_H"
           },
           {
             "tag_id": "CL-301.grate.undergrate_pressure_pa.alarm_L",
@@ -2231,7 +2614,8 @@
             "offset": 56,
             "valid_bit": 11,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "grate.undergrate_pressure_pa.alarm_L"
           },
           {
             "tag_id": "CL-301.grate.undergrate_pressure_pa.alarm_H",
@@ -2239,7 +2623,8 @@
             "offset": 60,
             "valid_bit": 12,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "grate.undergrate_pressure_pa.alarm_H"
           },
           {
             "tag_id": "CL-301.grate.undergrate_pressure_pa.alarm_HH",
@@ -2247,9 +2632,19 @@
             "offset": 64,
             "valid_bit": 13,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "grate.undergrate_pressure_pa.alarm_HH"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory02",
+          "zone": "Z02",
+          "line": "L01",
+          "process": "P05",
+          "machine": "CL-301"
+        }
       },
       {
         "db": 209,
@@ -2270,7 +2665,8 @@
             "offset": 12,
             "valid_bit": 0,
             "type": "REAL",
-            "unit": "%"
+            "unit": "%",
+            "tag_name": "level_sensor.measured_level_fraction"
           },
           {
             "tag_id": "SL-302.level_sensor.signal_quality",
@@ -2282,7 +2678,8 @@
             "codes": {
               "GOOD": 1,
               "BAD": 2
-            }
+            },
+            "tag_name": "level_sensor.signal_quality"
           },
           {
             "tag_id": "SL-302.level_high_switch",
@@ -2290,7 +2687,8 @@
             "offset": 20,
             "valid_bit": 2,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_high_switch"
           },
           {
             "tag_id": "SL-302.level_low_switch",
@@ -2298,7 +2696,8 @@
             "offset": 24,
             "valid_bit": 3,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_low_switch"
           },
           {
             "tag_id": "SL-302.level_sensor.measured_level_fraction.alarm_L",
@@ -2306,7 +2705,8 @@
             "offset": 28,
             "valid_bit": 4,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_L"
           },
           {
             "tag_id": "SL-302.level_sensor.measured_level_fraction.alarm_LL",
@@ -2314,7 +2714,8 @@
             "offset": 32,
             "valid_bit": 5,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_LL"
           },
           {
             "tag_id": "SL-302.level_sensor.measured_level_fraction.alarm_H",
@@ -2322,7 +2723,8 @@
             "offset": 36,
             "valid_bit": 6,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_H"
           },
           {
             "tag_id": "SL-302.level_sensor.measured_level_fraction.alarm_HH",
@@ -2330,9 +2732,19 @@
             "offset": 40,
             "valid_bit": 7,
             "type": "BOOL",
-            "unit": ""
+            "unit": "",
+            "tag_name": "level_sensor.measured_level_fraction.alarm_HH"
           }
-        ]
+        ],
+        "hierarchy": {
+          "enterprise": "FactorixCement",
+          "site": "HCM",
+          "factory": "CementFactory02",
+          "zone": "Z02",
+          "line": "L01",
+          "process": "P06",
+          "machine": "SL-302"
+        }
       }
     ]
   }

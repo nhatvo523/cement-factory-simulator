@@ -151,9 +151,9 @@ docker compose --profile telemetry ps
 2. Mở Grafana tại http://localhost:3000/d/cement-factory-live. Đăng nhập lần đầu bằng `admin` / `admin` hoặc mật khẩu đã đặt qua `GRAFANA_ADMIN_PASSWORD`.
 3. Chèn lỗi **CF-301 trip** trong Explorer. Theo dõi dòng điện, trạng thái trip, nhiệt khí PH-301 và lưu lượng liệu mới vào RM-201 trên dashboard.
 
-Bridge lấy mẫu phiên Explorer hoạt động gần nhất, khoảng một giây một lần. Mỗi thiết bị có một bản tin JSON riêng, gửi với QoS 1 theo cấu trúc `factory/<zone>/<line>/<process>/<equipment>`. Ví dụ CF-301 dùng `factory/Z02/L01/P02/CF-301`. Các trường `measurements` và `alarms` trong payload chứa trực tiếp mã tag và giá trị của thiết bị đó. Đăng ký `factory/+/+/+/+` để nhận toàn nhà máy hoặc `factory/Z02/#` để nhận riêng Z02.
+Bridge phát snapshot từng Machine khoảng một giây, QoS 1. Topic `FactorixCement/HCM/CementFactory01/Z02/L01/CF-301` chứa các key tag tương đối với Machine trong measurements, alarms và lab. Subscribe `FactorixCement/HCM/CementFactory01/#` cho toàn nhà máy.
 
-Ánh xạ nằm trong [equipment-topics.json](docker/telemetry/equipment-topics.json). Thiết bị tham gia nhiều công đoạn có một topic theo công đoạn chính. Silo dùng chung SL-401 dùng `factory/Z04/L00/P01/SL-401`, với `L00` là mã dành riêng cho tài sản dùng chung trong MQTT.
+Mapping [equipment-topics.json](docker/telemetry/equipment-topics.json) xác định Enterprise/Site/Factory/Zone/Line/Machine. SL-401 thuộc trực tiếp Z04, topic `FactorixCement/HCM/CementFactory01/Z04/SL-401`. Process là metadata. Archive Grafana cục bộ vẫn dùng tên bảng lịch sử z04_l00 để đọc dữ liệu đã lưu.
 
 TDengine dùng một database `cement` cho cả nhà máy. Mỗi cặp zone và line có một supertable, ví dụ `cement.z02_l01`, và mỗi thiết bị có một bảng con, ví dụ `cement.cf_301`. Mỗi dòng là một tag tại thời điểm lấy mẫu, với khóa `ts + tag_id`. Dữ liệu mới giữ 30 ngày. Nếu đã dùng cấu trúc cũ, `cement.signals` và các database `cement_z01` đến `cement_z04` vẫn có thể được dùng để tra lịch sử.
 
@@ -187,10 +187,10 @@ docker compose --profile telemetry --profile demo-02 up -d --build cement-factor
 
 | Giao thức | Kết nối mặc định | Địa chỉ dữ liệu bản sao |
 | --- | --- | --- |
-| MQTT | `mqtt://127.0.0.1:1883` | Topic `factory-02/#`, ví dụ `factory-02/Z01/L01/P01/CR-101` |
-| OPC UA | `opc.tcp://127.0.0.1:4840/telemetry/` | `Objects → factory-02`, namespace URI `urn:cement-factory-sim:telemetry:factory-02` |
+| MQTT | `mqtt://127.0.0.1:1883` | Topic `FactorixCement/HCM/CementFactory02/#`, ví dụ `FactorixCement/HCM/CementFactory02/Z01/L01/CR-101` |
+| OPC UA | `opc.tcp://127.0.0.1:4840/telemetry/` | `Objects → FactorixCement → HCM → CementFactory02`, namespace URI `urn:cement-factory-sim:telemetry:factory-02` |
 
-Hai nhà máy dùng chung Mosquitto và OPC UA server, với topic và namespace riêng. Tra namespace index qua URI để đọc node theo mã tag, ví dụ `CR-101.main_motor.current_a`. Các cổng host chỉ mở trên loopback và có thể đổi qua `MQTT_PORT` và `OPCUA_PORT`. Bridge lưu lịch sử nhà máy gốc vào TDengine theo topic `factory/#`.
+Hai nhà máy dùng chung Mosquitto và OPC UA server, với topic và namespace riêng. Tra namespace index qua URI để đọc node theo mã tag, ví dụ `CR-101.main_motor.current_a`. Các cổng host chỉ mở trên loopback và có thể đổi qua `MQTT_PORT` và `OPCUA_PORT`. Bridge lưu lịch sử nhà máy gốc vào TDengine theo topic `FactorixCement/HCM/CementFactory01/#`.
 
 ## Truy cập từ máy khác trong LAN
 
@@ -211,7 +211,7 @@ docker compose --profile telemetry up -d --build opcua
 
 Trong UAExpert hoặc OPC UA client, kết nối tới `opc.tcp://localhost:4840/telemetry/` bằng **Anonymous**, **Security Policy None** và **Message Security Mode None**. Endpoint demo chỉ mở trên loopback. Client trong cùng mạng Compose dùng `opc.tcp://opcua:4840/telemetry/`. Đổi cổng trên máy bằng biến `OPCUA_PORT`.
 
-- Duyệt từ `Objects → factory → Zone → Line → Process → Equipment`. Ví dụ CR-101 ở `factory/Z01/L01/P01/CR-101`.
+- Duyệt từ `Objects → FactorixCement → HCM → CementFactory01 → Zone → Line (nếu có) → Machine → Tag`. Ví dụ CR-101 ở `FactorixCement/HCM/CementFactory01/Z01/L01/CR-101`.
 - Namespace URI là `urn:cement-factory-sim:telemetry`. Định danh chuỗi của node là mã tag, ví dụ `CR-101.main_motor.current_a` hoặc `CR-101.trip_feedback`. Client dò namespace index qua URI khi kết nối.
 - Có thể đọc hoặc đăng ký thay đổi giá trị của tag vận hành, bit cảnh báo/trip và kết quả lab mới nhất. Các biến chỉ đọc. Lịch sử tiếp tục được tra trong TDengine và Grafana.
 - Gateway nhận MQTT khoảng mỗi giây từ bridge. Khi khởi động, gateway đọc ảnh chụp gần nhất nếu đã có phiên live. Sau 10 giây thiếu mẫu MQTT mới, gateway giữ giá trị và dấu thời gian cuối với trạng thái `UncertainLastUsableValue`. Mẫu MQTT mới đưa trạng thái về `Good`. Các tag thực sự chưa có giá trị, ví dụ kết quả lab chưa trả, báo `BadWaitingForInitialData`.

@@ -23,7 +23,7 @@
 | Z03 Cement Grinding | L02 Cement Mill B | 4 | Xi măng bột |
 | Z04 Packing & Dispatch | L01 Bag Packing | 4 | Xi măng bao |
 | Z04 Packing & Dispatch | L02 Bulk Loading | 3 | Xi măng rời |
-| Shared asset Z03/Z04 | SL-401 Cement Silo | 1 | Tồn kho xi măng theo grade |
+| Z04 (Zone-owned) | SL-401 Cement Silo | 1 | Tồn kho xi măng theo grade |
 | **Tổng** | **7 Line** | **33** | |
 
 ### Luồng sản xuất
@@ -513,7 +513,7 @@ Quy mô: 4 Zone, 7 Line, 32 thiết bị/cụm trong các Line + 1 cụm silo xi
 | Cement Grinding          | Cement Mill B             | 4      | Cement powder             |
 | Packing & Dispatch       | Bag Packing               | 4      | Bagged cement             |
 | Packing & Dispatch       | Bulk Loading              | 3      | Bulk cement               |
-| Z03/Z04                  | SL-401 Shared Cement Silo | 1      | Cement inventory by grade |
+| Z04 (Zone-owned)         | SL-401 Shared Cement Silo | 1      | Cement inventory by grade |
 
 ### 2. Process Graph và ranh giới liên kết
 

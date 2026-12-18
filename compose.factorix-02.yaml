@@ -1,0 +1,108 @@
+name: factorix-demo-factory-02
+
+x-sidecar: &sidecar
+  network_mode: service:factory-02
+  restart: unless-stopped
+  depends_on:
+    factory-02:
+      condition: service_healthy
+  cpus: 0.08
+  mem_limit: 80m
+  logging: &logs
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+
+services:
+  factory-02:
+    build: .
+    hostname: factory-02
+    environment:
+      CEMENT_FACTORY_PLANT: configs/plants/bulk_material_line_x120.json
+    ports:
+      - "127.0.0.1:8086:8000"
+    networks:
+      - demo-lan
+    tmpfs:
+      - /app/runs:size=32m,uid=10001,gid=10001,mode=0700
+    cpus: 0.4
+    mem_limit: 288m
+    restart: unless-stopped
+    logging: *logs
+
+  mosquitto:
+    <<: *sidecar
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./docker/telemetry/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  telemetry:
+    <<: *sidecar
+    build:
+      context: .
+      dockerfile: docker/telemetry/Dockerfile
+    environment:
+      MQTT_PUBLISH_ONLY: "1"
+      MQTT_HOST: 127.0.0.1
+      TELEMETRY_EXPLORER_URL: http://127.0.0.1:8000
+      TELEMETRY_TOPIC_PREFIX: FactorixCement/HCM/CementFactory02
+
+  opcua:
+    <<: *sidecar
+    mem_limit: 160m
+    build:
+      context: .
+      dockerfile: docker/opcua/Dockerfile
+    environment:
+      MQTT_HOST: 127.0.0.1
+      OPCUA_ENDPOINT: opc.tcp://factory-02:4840/telemetry/
+      TELEMETRY_EXPLORER_URL: http://127.0.0.1:8000
+      TELEMETRY_TOPIC_PREFIX: FactorixCement/HCM/CementFactory02
+
+  s7comm:
+    <<: *sidecar
+    build:
+      context: .
+      dockerfile: docker/s7comm/Dockerfile
+    environment:
+      S7COMM_EXPLORER_URL: http://127.0.0.1:8000
+      S7COMM_MAPPING: /app/s7comm_zone2.json
+      S7COMM_BIND: 0.0.0.0
+
+  modbus-tcp:
+    <<: *sidecar
+    build:
+      context: .
+      dockerfile: docker/modbus/Dockerfile
+    environment:
+      MODBUS_TCP_EXPLORER_URL: http://127.0.0.1:8000
+      MODBUS_TCP_MAPPING: configs/operating_profiles/modbus_demo02_zone3_line1.json
+      MODBUS_TCP_BIND: 0.0.0.0
+
+  mc-zone2:
+    <<: *sidecar
+    build:
+      context: .
+      dockerfile: docker/mitsubishi/Dockerfile
+    environment:
+      MITSUBISHI_EXPLORER_URL: http://127.0.0.1:8000
+      MITSUBISHI_MAPPING: /app/mc_zone2.json
+      MITSUBISHI_BIND: 0.0.0.0
+      MITSUBISHI_PORT: "5000"
+
+  slmp-zone4:
+    <<: *sidecar
+    build:
+      context: .
+      dockerfile: docker/mitsubishi/Dockerfile
+    environment:
+      MITSUBISHI_EXPLORER_URL: http://127.0.0.1:8000
+      MITSUBISHI_MAPPING: /app/slmp_zone4.json
+      MITSUBISHI_BIND: 0.0.0.0
+      MITSUBISHI_PORT: "5001"
+
+networks:
+  demo-lan:
+    name: factorix-demo-lan
+    external: true

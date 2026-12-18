@@ -34,7 +34,8 @@
           "type": "REAL",
           "unit": "%",
           "word_offset": 6,
-          "address": "D2006"
+          "address": "D2006",
+          "tag_name": "level_sensor.measured_level_fraction"
         },
         {
           "tag_id": "SL-301.level_sensor.signal_quality",
@@ -48,7 +49,8 @@
             "BAD": 2
           },
           "word_offset": 8,
-          "address": "D2008"
+          "address": "D2008",
+          "tag_name": "level_sensor.signal_quality"
         },
         {
           "tag_id": "SL-301.level_high_switch",
@@ -58,7 +60,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 10,
-          "address": "D2010"
+          "address": "D2010",
+          "tag_name": "level_high_switch"
         },
         {
           "tag_id": "SL-301.level_low_switch",
@@ -68,7 +71,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 12,
-          "address": "D2012"
+          "address": "D2012",
+          "tag_name": "level_low_switch"
         },
         {
           "tag_id": "SL-301.level_sensor.measured_level_fraction.alarm_L",
@@ -78,7 +82,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 14,
-          "address": "D2014"
+          "address": "D2014",
+          "tag_name": "level_sensor.measured_level_fraction.alarm_L"
         },
         {
           "tag_id": "SL-301.level_sensor.measured_level_fraction.alarm_LL",
@@ -88,7 +93,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 16,
-          "address": "D2016"
+          "address": "D2016",
+          "tag_name": "level_sensor.measured_level_fraction.alarm_LL"
         },
         {
           "tag_id": "SL-301.level_sensor.measured_level_fraction.alarm_H",
@@ -98,7 +104,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 18,
-          "address": "D2018"
+          "address": "D2018",
+          "tag_name": "level_sensor.measured_level_fraction.alarm_H"
         },
         {
           "tag_id": "SL-301.level_sensor.measured_level_fraction.alarm_HH",
@@ -108,9 +115,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 20,
-          "address": "D2020"
+          "address": "D2020",
+          "tag_name": "level_sensor.measured_level_fraction.alarm_HH"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z02",
+        "line": "L01",
+        "process": "P01",
+        "machine": "SL-301"
+      }
     },
     {
       "db": 202,
@@ -135,7 +152,8 @@
           "type": "REAL",
           "unit": "t/h",
           "word_offset": 6,
-          "address": "D2106"
+          "address": "D2106",
+          "tag_name": "outlet_tph"
         },
         {
           "tag_id": "KF-301.feeder_drive.speed_m_s",
@@ -145,7 +163,8 @@
           "type": "REAL",
           "unit": "m/s",
           "word_offset": 8,
-          "address": "D2108"
+          "address": "D2108",
+          "tag_name": "feeder_drive.speed_m_s"
         },
         {
           "tag_id": "KF-301.load_cell.signal_quality",
@@ -159,7 +178,8 @@
             "BAD": 2
           },
           "word_offset": 10,
-          "address": "D2110"
+          "address": "D2110",
+          "tag_name": "load_cell.signal_quality"
         },
         {
           "tag_id": "KF-301.run_feedback",
@@ -169,7 +189,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 12,
-          "address": "D2112"
+          "address": "D2112",
+          "tag_name": "run_feedback"
         },
         {
           "tag_id": "KF-301.trip_feedback",
@@ -179,7 +200,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 14,
-          "address": "D2114"
+          "address": "D2114",
+          "tag_name": "trip_feedback"
         },
         {
           "tag_id": "KF-301.feeder_drive.current_a",
@@ -189,7 +211,8 @@
           "type": "REAL",
           "unit": "A",
           "word_offset": 16,
-          "address": "D2116"
+          "address": "D2116",
+          "tag_name": "feeder_drive.current_a"
         },
         {
           "tag_id": "KF-301.outlet_tph.alarm_L",
@@ -199,7 +222,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 18,
-          "address": "D2118"
+          "address": "D2118",
+          "tag_name": "outlet_tph.alarm_L"
         },
         {
           "tag_id": "KF-301.outlet_tph.alarm_H",
@@ -209,7 +233,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 20,
-          "address": "D2120"
+          "address": "D2120",
+          "tag_name": "outlet_tph.alarm_H"
         },
         {
           "tag_id": "KF-301.feeder_drive.current_a.alarm_H",
@@ -219,7 +244,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 22,
-          "address": "D2122"
+          "address": "D2122",
+          "tag_name": "feeder_drive.current_a.alarm_H"
         },
         {
           "tag_id": "KF-301.feeder_drive.current_a.alarm_HH",
@@ -229,9 +255,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 24,
-          "address": "D2124"
+          "address": "D2124",
+          "tag_name": "feeder_drive.current_a.alarm_HH"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z02",
+        "line": "L01",
+        "process": "P01",
+        "machine": "KF-301"
+      }
     },
     {
       "db": 203,
@@ -256,7 +292,8 @@
           "type": "REAL",
           "unit": "Pa",
           "word_offset": 6,
-          "address": "D2206"
+          "address": "D2206",
+          "tag_name": "cyclone.differential_pressure_pa"
         },
         {
           "tag_id": "PH-301.preheater_outlet.temperature_c",
@@ -266,7 +303,8 @@
           "type": "REAL",
           "unit": "°C",
           "word_offset": 8,
-          "address": "D2208"
+          "address": "D2208",
+          "tag_name": "preheater_outlet.temperature_c"
         },
         {
           "tag_id": "PH-301.run_feedback",
@@ -276,7 +314,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 10,
-          "address": "D2210"
+          "address": "D2210",
+          "tag_name": "run_feedback"
         },
         {
           "tag_id": "PH-301.trip_feedback",
@@ -286,7 +325,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 12,
-          "address": "D2212"
+          "address": "D2212",
+          "tag_name": "trip_feedback"
         },
         {
           "tag_id": "PH-301.cyclone_1.gas_temperature_c",
@@ -296,7 +336,8 @@
           "type": "REAL",
           "unit": "°C",
           "word_offset": 14,
-          "address": "D2214"
+          "address": "D2214",
+          "tag_name": "cyclone_1.gas_temperature_c"
         },
         {
           "tag_id": "PH-301.cyclone_1.gauge_pressure_pa",
@@ -306,7 +347,8 @@
           "type": "REAL",
           "unit": "Pa",
           "word_offset": 16,
-          "address": "D2216"
+          "address": "D2216",
+          "tag_name": "cyclone_1.gauge_pressure_pa"
         },
         {
           "tag_id": "PH-301.cyclone_2.gas_temperature_c",
@@ -316,7 +358,8 @@
           "type": "REAL",
           "unit": "°C",
           "word_offset": 18,
-          "address": "D2218"
+          "address": "D2218",
+          "tag_name": "cyclone_2.gas_temperature_c"
         },
         {
           "tag_id": "PH-301.cyclone_2.gauge_pressure_pa",
@@ -326,7 +369,8 @@
           "type": "REAL",
           "unit": "Pa",
           "word_offset": 20,
-          "address": "D2220"
+          "address": "D2220",
+          "tag_name": "cyclone_2.gauge_pressure_pa"
         },
         {
           "tag_id": "PH-301.cyclone_3.gas_temperature_c",
@@ -336,7 +380,8 @@
           "type": "REAL",
           "unit": "°C",
           "word_offset": 22,
-          "address": "D2222"
+          "address": "D2222",
+          "tag_name": "cyclone_3.gas_temperature_c"
         },
         {
           "tag_id": "PH-301.cyclone_3.gauge_pressure_pa",
@@ -346,7 +391,8 @@
           "type": "REAL",
           "unit": "Pa",
           "word_offset": 24,
-          "address": "D2224"
+          "address": "D2224",
+          "tag_name": "cyclone_3.gauge_pressure_pa"
         },
         {
           "tag_id": "PH-301.cyclone_4.gas_temperature_c",
@@ -356,7 +402,8 @@
           "type": "REAL",
           "unit": "°C",
           "word_offset": 26,
-          "address": "D2226"
+          "address": "D2226",
+          "tag_name": "cyclone_4.gas_temperature_c"
         },
         {
           "tag_id": "PH-301.cyclone_4.gauge_pressure_pa",
@@ -366,9 +413,19 @@
           "type": "REAL",
           "unit": "Pa",
           "word_offset": 28,
-          "address": "D2228"
+          "address": "D2228",
+          "tag_name": "cyclone_4.gauge_pressure_pa"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z02",
+        "line": "L01",
+        "process": "P02",
+        "machine": "PH-301"
+      }
     },
     {
       "db": 204,
@@ -393,7 +450,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 6,
-          "address": "D2306"
+          "address": "D2306",
+          "tag_name": "preheater_outlet.temperature_c.alarm_L"
         },
         {
           "tag_id": "PH-301.preheater_outlet.temperature_c.alarm_H",
@@ -403,7 +461,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 8,
-          "address": "D2308"
+          "address": "D2308",
+          "tag_name": "preheater_outlet.temperature_c.alarm_H"
         },
         {
           "tag_id": "PH-301.preheater_outlet.temperature_c.alarm_HH",
@@ -413,7 +472,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 10,
-          "address": "D2310"
+          "address": "D2310",
+          "tag_name": "preheater_outlet.temperature_c.alarm_HH"
         },
         {
           "tag_id": "PH-301.cyclone_1.gas_temperature_c.alarm_L",
@@ -423,7 +483,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 12,
-          "address": "D2312"
+          "address": "D2312",
+          "tag_name": "cyclone_1.gas_temperature_c.alarm_L"
         },
         {
           "tag_id": "PH-301.cyclone_1.gas_temperature_c.alarm_H",
@@ -433,7 +494,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 14,
-          "address": "D2314"
+          "address": "D2314",
+          "tag_name": "cyclone_1.gas_temperature_c.alarm_H"
         },
         {
           "tag_id": "PH-301.cyclone_1.gas_temperature_c.alarm_HH",
@@ -443,7 +505,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 16,
-          "address": "D2316"
+          "address": "D2316",
+          "tag_name": "cyclone_1.gas_temperature_c.alarm_HH"
         },
         {
           "tag_id": "PH-301.cyclone_1.gauge_pressure_pa.alarm_L",
@@ -453,7 +516,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 18,
-          "address": "D2318"
+          "address": "D2318",
+          "tag_name": "cyclone_1.gauge_pressure_pa.alarm_L"
         },
         {
           "tag_id": "PH-301.cyclone_1.gauge_pressure_pa.alarm_H",
@@ -463,7 +527,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 20,
-          "address": "D2320"
+          "address": "D2320",
+          "tag_name": "cyclone_1.gauge_pressure_pa.alarm_H"
         },
         {
           "tag_id": "PH-301.cyclone_1.gauge_pressure_pa.alarm_HH",
@@ -473,7 +538,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 22,
-          "address": "D2322"
+          "address": "D2322",
+          "tag_name": "cyclone_1.gauge_pressure_pa.alarm_HH"
         },
         {
           "tag_id": "PH-301.cyclone_2.gas_temperature_c.alarm_L",
@@ -483,7 +549,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 24,
-          "address": "D2324"
+          "address": "D2324",
+          "tag_name": "cyclone_2.gas_temperature_c.alarm_L"
         },
         {
           "tag_id": "PH-301.cyclone_2.gas_temperature_c.alarm_H",
@@ -493,7 +560,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 26,
-          "address": "D2326"
+          "address": "D2326",
+          "tag_name": "cyclone_2.gas_temperature_c.alarm_H"
         },
         {
           "tag_id": "PH-301.cyclone_2.gas_temperature_c.alarm_HH",
@@ -503,7 +571,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 28,
-          "address": "D2328"
+          "address": "D2328",
+          "tag_name": "cyclone_2.gas_temperature_c.alarm_HH"
         },
         {
           "tag_id": "PH-301.cyclone_2.gauge_pressure_pa.alarm_L",
@@ -513,7 +582,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 30,
-          "address": "D2330"
+          "address": "D2330",
+          "tag_name": "cyclone_2.gauge_pressure_pa.alarm_L"
         },
         {
           "tag_id": "PH-301.cyclone_2.gauge_pressure_pa.alarm_H",
@@ -523,7 +593,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 32,
-          "address": "D2332"
+          "address": "D2332",
+          "tag_name": "cyclone_2.gauge_pressure_pa.alarm_H"
         },
         {
           "tag_id": "PH-301.cyclone_2.gauge_pressure_pa.alarm_HH",
@@ -533,7 +604,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 34,
-          "address": "D2334"
+          "address": "D2334",
+          "tag_name": "cyclone_2.gauge_pressure_pa.alarm_HH"
         },
         {
           "tag_id": "PH-301.cyclone_3.gas_temperature_c.alarm_L",
@@ -543,7 +615,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 36,
-          "address": "D2336"
+          "address": "D2336",
+          "tag_name": "cyclone_3.gas_temperature_c.alarm_L"
         },
         {
           "tag_id": "PH-301.cyclone_3.gas_temperature_c.alarm_H",
@@ -553,7 +626,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 38,
-          "address": "D2338"
+          "address": "D2338",
+          "tag_name": "cyclone_3.gas_temperature_c.alarm_H"
         },
         {
           "tag_id": "PH-301.cyclone_3.gas_temperature_c.alarm_HH",
@@ -563,7 +637,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 40,
-          "address": "D2340"
+          "address": "D2340",
+          "tag_name": "cyclone_3.gas_temperature_c.alarm_HH"
         },
         {
           "tag_id": "PH-301.cyclone_3.gauge_pressure_pa.alarm_L",
@@ -573,7 +648,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 42,
-          "address": "D2342"
+          "address": "D2342",
+          "tag_name": "cyclone_3.gauge_pressure_pa.alarm_L"
         },
         {
           "tag_id": "PH-301.cyclone_3.gauge_pressure_pa.alarm_H",
@@ -583,7 +659,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 44,
-          "address": "D2344"
+          "address": "D2344",
+          "tag_name": "cyclone_3.gauge_pressure_pa.alarm_H"
         },
         {
           "tag_id": "PH-301.cyclone_3.gauge_pressure_pa.alarm_HH",
@@ -593,7 +670,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 46,
-          "address": "D2346"
+          "address": "D2346",
+          "tag_name": "cyclone_3.gauge_pressure_pa.alarm_HH"
         },
         {
           "tag_id": "PH-301.cyclone_4.gas_temperature_c.alarm_L",
@@ -603,7 +681,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 48,
-          "address": "D2348"
+          "address": "D2348",
+          "tag_name": "cyclone_4.gas_temperature_c.alarm_L"
         },
         {
           "tag_id": "PH-301.cyclone_4.gas_temperature_c.alarm_H",
@@ -613,7 +692,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 50,
-          "address": "D2350"
+          "address": "D2350",
+          "tag_name": "cyclone_4.gas_temperature_c.alarm_H"
         },
         {
           "tag_id": "PH-301.cyclone_4.gas_temperature_c.alarm_HH",
@@ -623,7 +703,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 52,
-          "address": "D2352"
+          "address": "D2352",
+          "tag_name": "cyclone_4.gas_temperature_c.alarm_HH"
         },
         {
           "tag_id": "PH-301.cyclone_4.gauge_pressure_pa.alarm_L",
@@ -633,7 +714,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 54,
-          "address": "D2354"
+          "address": "D2354",
+          "tag_name": "cyclone_4.gauge_pressure_pa.alarm_L"
         },
         {
           "tag_id": "PH-301.cyclone_4.gauge_pressure_pa.alarm_H",
@@ -643,7 +725,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 56,
-          "address": "D2356"
+          "address": "D2356",
+          "tag_name": "cyclone_4.gauge_pressure_pa.alarm_H"
         },
         {
           "tag_id": "PH-301.cyclone_4.gauge_pressure_pa.alarm_HH",
@@ -653,9 +736,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 58,
-          "address": "D2358"
+          "address": "D2358",
+          "tag_name": "cyclone_4.gauge_pressure_pa.alarm_HH"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z02",
+        "line": "L01",
+        "process": "P02",
+        "machine": "PH-301"
+      }
     },
     {
       "db": 205,
@@ -680,7 +773,8 @@
           "type": "REAL",
           "unit": "kW",
           "word_offset": 6,
-          "address": "D2406"
+          "address": "D2406",
+          "tag_name": "fan_drive.power_kw"
         },
         {
           "tag_id": "CF-301.airflow_m3_s",
@@ -690,7 +784,8 @@
           "type": "REAL",
           "unit": "m³/s",
           "word_offset": 8,
-          "address": "D2408"
+          "address": "D2408",
+          "tag_name": "airflow_m3_s"
         },
         {
           "tag_id": "CF-301.damper.opening_fraction",
@@ -700,7 +795,8 @@
           "type": "REAL",
           "unit": "%",
           "word_offset": 10,
-          "address": "D2410"
+          "address": "D2410",
+          "tag_name": "damper.opening_fraction"
         },
         {
           "tag_id": "CF-301.fan_bearing.temperature_c",
@@ -710,7 +806,8 @@
           "type": "REAL",
           "unit": "°C",
           "word_offset": 12,
-          "address": "D2412"
+          "address": "D2412",
+          "tag_name": "fan_bearing.temperature_c"
         },
         {
           "tag_id": "CF-301.fan_drive.speed_rpm",
@@ -720,7 +817,8 @@
           "type": "REAL",
           "unit": "rpm",
           "word_offset": 14,
-          "address": "D2414"
+          "address": "D2414",
+          "tag_name": "fan_drive.speed_rpm"
         },
         {
           "tag_id": "CF-301.run_feedback",
@@ -730,7 +828,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 16,
-          "address": "D2416"
+          "address": "D2416",
+          "tag_name": "run_feedback"
         },
         {
           "tag_id": "CF-301.trip_feedback",
@@ -740,7 +839,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 18,
-          "address": "D2418"
+          "address": "D2418",
+          "tag_name": "trip_feedback"
         },
         {
           "tag_id": "CF-301.draft_gauge_pa",
@@ -750,7 +850,8 @@
           "type": "REAL",
           "unit": "Pa",
           "word_offset": 20,
-          "address": "D2420"
+          "address": "D2420",
+          "tag_name": "draft_gauge_pa"
         },
         {
           "tag_id": "CF-301.fan_drive.current_a",
@@ -760,7 +861,8 @@
           "type": "REAL",
           "unit": "A",
           "word_offset": 22,
-          "address": "D2422"
+          "address": "D2422",
+          "tag_name": "fan_drive.current_a"
         },
         {
           "tag_id": "CF-301.damper.open_limit",
@@ -770,7 +872,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 24,
-          "address": "D2424"
+          "address": "D2424",
+          "tag_name": "damper.open_limit"
         },
         {
           "tag_id": "CF-301.damper.closed_limit",
@@ -780,7 +883,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 26,
-          "address": "D2426"
+          "address": "D2426",
+          "tag_name": "damper.closed_limit"
         },
         {
           "tag_id": "CF-301.fan_bearing.temperature_c.alarm_H",
@@ -790,7 +894,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 28,
-          "address": "D2428"
+          "address": "D2428",
+          "tag_name": "fan_bearing.temperature_c.alarm_H"
         },
         {
           "tag_id": "CF-301.fan_bearing.temperature_c.alarm_HH",
@@ -800,7 +905,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 30,
-          "address": "D2430"
+          "address": "D2430",
+          "tag_name": "fan_bearing.temperature_c.alarm_HH"
         },
         {
           "tag_id": "CF-301.draft_gauge_pa.alarm_L",
@@ -810,7 +916,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 32,
-          "address": "D2432"
+          "address": "D2432",
+          "tag_name": "draft_gauge_pa.alarm_L"
         },
         {
           "tag_id": "CF-301.draft_gauge_pa.alarm_H",
@@ -820,7 +927,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 34,
-          "address": "D2434"
+          "address": "D2434",
+          "tag_name": "draft_gauge_pa.alarm_H"
         },
         {
           "tag_id": "CF-301.draft_gauge_pa.alarm_HH",
@@ -830,7 +938,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 36,
-          "address": "D2436"
+          "address": "D2436",
+          "tag_name": "draft_gauge_pa.alarm_HH"
         },
         {
           "tag_id": "CF-301.fan_drive.current_a.alarm_H",
@@ -840,7 +949,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 38,
-          "address": "D2438"
+          "address": "D2438",
+          "tag_name": "fan_drive.current_a.alarm_H"
         },
         {
           "tag_id": "CF-301.fan_drive.current_a.alarm_HH",
@@ -850,9 +960,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 40,
-          "address": "D2440"
+          "address": "D2440",
+          "tag_name": "fan_drive.current_a.alarm_HH"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z02",
+        "line": "L01",
+        "process": "P02",
+        "machine": "CF-301"
+      }
     },
     {
       "db": 206,
@@ -877,7 +997,8 @@
           "type": "REAL",
           "unit": "Pa",
           "word_offset": 6,
-          "address": "D2506"
+          "address": "D2506",
+          "tag_name": "calciner_outlet.gauge_pressure_pa"
         },
         {
           "tag_id": "PC-301.chamber.differential_pressure_pa",
@@ -887,7 +1008,8 @@
           "type": "REAL",
           "unit": "Pa",
           "word_offset": 8,
-          "address": "D2508"
+          "address": "D2508",
+          "tag_name": "chamber.differential_pressure_pa"
         },
         {
           "tag_id": "PC-301.tertiary_air.flow_m3_s",
@@ -897,7 +1019,8 @@
           "type": "REAL",
           "unit": "m³/s",
           "word_offset": 10,
-          "address": "D2510"
+          "address": "D2510",
+          "tag_name": "tertiary_air.flow_m3_s"
         },
         {
           "tag_id": "PC-301.calciner_outlet.gauge_pressure_pa.alarm_H",
@@ -907,7 +1030,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 12,
-          "address": "D2512"
+          "address": "D2512",
+          "tag_name": "calciner_outlet.gauge_pressure_pa.alarm_H"
         },
         {
           "tag_id": "PC-301.calciner_outlet.gauge_pressure_pa.alarm_HH",
@@ -917,7 +1041,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 14,
-          "address": "D2514"
+          "address": "D2514",
+          "tag_name": "calciner_outlet.gauge_pressure_pa.alarm_HH"
         },
         {
           "tag_id": "PC-301.chamber.differential_pressure_pa.alarm_H",
@@ -927,7 +1052,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 16,
-          "address": "D2516"
+          "address": "D2516",
+          "tag_name": "chamber.differential_pressure_pa.alarm_H"
         },
         {
           "tag_id": "PC-301.chamber.differential_pressure_pa.alarm_HH",
@@ -937,7 +1063,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 18,
-          "address": "D2518"
+          "address": "D2518",
+          "tag_name": "chamber.differential_pressure_pa.alarm_HH"
         },
         {
           "tag_id": "PC-301.tertiary_air.flow_m3_s.alarm_L",
@@ -947,7 +1074,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 20,
-          "address": "D2520"
+          "address": "D2520",
+          "tag_name": "tertiary_air.flow_m3_s.alarm_L"
         },
         {
           "tag_id": "PC-301.tertiary_air.flow_m3_s.alarm_LL",
@@ -957,7 +1085,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 22,
-          "address": "D2522"
+          "address": "D2522",
+          "tag_name": "tertiary_air.flow_m3_s.alarm_LL"
         },
         {
           "tag_id": "PC-301.calciner_burner.fuel_flow_tph",
@@ -967,7 +1096,8 @@
           "type": "REAL",
           "unit": "t/h",
           "word_offset": 24,
-          "address": "D2524"
+          "address": "D2524",
+          "tag_name": "calciner_burner.fuel_flow_tph"
         },
         {
           "tag_id": "PC-301.calciner_outlet.temperature_c",
@@ -977,7 +1107,8 @@
           "type": "REAL",
           "unit": "°C",
           "word_offset": 26,
-          "address": "D2526"
+          "address": "D2526",
+          "tag_name": "calciner_outlet.temperature_c"
         },
         {
           "tag_id": "PC-301.run_feedback",
@@ -987,7 +1118,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 28,
-          "address": "D2528"
+          "address": "D2528",
+          "tag_name": "run_feedback"
         },
         {
           "tag_id": "PC-301.trip_feedback",
@@ -997,7 +1129,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 30,
-          "address": "D2530"
+          "address": "D2530",
+          "tag_name": "trip_feedback"
         },
         {
           "tag_id": "PC-301.tertiary_air.temperature_c",
@@ -1007,7 +1140,8 @@
           "type": "REAL",
           "unit": "°C",
           "word_offset": 32,
-          "address": "D2532"
+          "address": "D2532",
+          "tag_name": "tertiary_air.temperature_c"
         },
         {
           "tag_id": "PC-301.calciner_outlet.temperature_c.alarm_L",
@@ -1017,7 +1151,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 34,
-          "address": "D2534"
+          "address": "D2534",
+          "tag_name": "calciner_outlet.temperature_c.alarm_L"
         },
         {
           "tag_id": "PC-301.calciner_outlet.temperature_c.alarm_H",
@@ -1027,7 +1162,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 36,
-          "address": "D2536"
+          "address": "D2536",
+          "tag_name": "calciner_outlet.temperature_c.alarm_H"
         },
         {
           "tag_id": "PC-301.calciner_outlet.temperature_c.alarm_HH",
@@ -1037,7 +1173,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 38,
-          "address": "D2538"
+          "address": "D2538",
+          "tag_name": "calciner_outlet.temperature_c.alarm_HH"
         },
         {
           "tag_id": "PC-301.tertiary_air.temperature_c.alarm_L",
@@ -1047,7 +1184,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 40,
-          "address": "D2540"
+          "address": "D2540",
+          "tag_name": "tertiary_air.temperature_c.alarm_L"
         },
         {
           "tag_id": "PC-301.tertiary_air.temperature_c.alarm_H",
@@ -1057,7 +1195,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 42,
-          "address": "D2542"
+          "address": "D2542",
+          "tag_name": "tertiary_air.temperature_c.alarm_H"
         },
         {
           "tag_id": "PC-301.tertiary_air.temperature_c.alarm_HH",
@@ -1067,9 +1206,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 44,
-          "address": "D2544"
+          "address": "D2544",
+          "tag_name": "tertiary_air.temperature_c.alarm_HH"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z02",
+        "line": "L01",
+        "process": "P03",
+        "machine": "PC-301"
+      }
     },
     {
       "db": 207,
@@ -1094,7 +1243,8 @@
           "type": "REAL",
           "unit": "kW",
           "word_offset": 6,
-          "address": "D2606"
+          "address": "D2606",
+          "tag_name": "kiln_drive.power_kw"
         },
         {
           "tag_id": "KL-301.kiln_drive.speed_rpm",
@@ -1104,7 +1254,8 @@
           "type": "REAL",
           "unit": "rpm",
           "word_offset": 8,
-          "address": "D2608"
+          "address": "D2608",
+          "tag_name": "kiln_drive.speed_rpm"
         },
         {
           "tag_id": "KL-301.main_burner.fuel_flow_tph",
@@ -1114,7 +1265,8 @@
           "type": "REAL",
           "unit": "t/h",
           "word_offset": 10,
-          "address": "D2610"
+          "address": "D2610",
+          "tag_name": "main_burner.fuel_flow_tph"
         },
         {
           "tag_id": "KL-301.run_feedback",
@@ -1124,7 +1276,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 12,
-          "address": "D2612"
+          "address": "D2612",
+          "tag_name": "run_feedback"
         },
         {
           "tag_id": "KL-301.trip_feedback",
@@ -1134,7 +1287,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 14,
-          "address": "D2614"
+          "address": "D2614",
+          "tag_name": "trip_feedback"
         },
         {
           "tag_id": "KL-301.kiln_inlet.gas_temperature_c",
@@ -1144,7 +1298,8 @@
           "type": "REAL",
           "unit": "°C",
           "word_offset": 16,
-          "address": "D2616"
+          "address": "D2616",
+          "tag_name": "kiln_inlet.gas_temperature_c"
         },
         {
           "tag_id": "KL-301.kiln_drive.current_a",
@@ -1154,7 +1309,8 @@
           "type": "REAL",
           "unit": "A",
           "word_offset": 18,
-          "address": "D2618"
+          "address": "D2618",
+          "tag_name": "kiln_drive.current_a"
         },
         {
           "tag_id": "KL-301.kiln_inlet.gas_temperature_c.alarm_L",
@@ -1164,7 +1320,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 20,
-          "address": "D2620"
+          "address": "D2620",
+          "tag_name": "kiln_inlet.gas_temperature_c.alarm_L"
         },
         {
           "tag_id": "KL-301.kiln_inlet.gas_temperature_c.alarm_H",
@@ -1174,7 +1331,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 22,
-          "address": "D2622"
+          "address": "D2622",
+          "tag_name": "kiln_inlet.gas_temperature_c.alarm_H"
         },
         {
           "tag_id": "KL-301.kiln_inlet.gas_temperature_c.alarm_HH",
@@ -1184,7 +1342,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 24,
-          "address": "D2624"
+          "address": "D2624",
+          "tag_name": "kiln_inlet.gas_temperature_c.alarm_HH"
         },
         {
           "tag_id": "KL-301.kiln_drive.current_a.alarm_H",
@@ -1194,7 +1353,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 26,
-          "address": "D2626"
+          "address": "D2626",
+          "tag_name": "kiln_drive.current_a.alarm_H"
         },
         {
           "tag_id": "KL-301.kiln_drive.current_a.alarm_HH",
@@ -1204,9 +1364,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 28,
-          "address": "D2628"
+          "address": "D2628",
+          "tag_name": "kiln_drive.current_a.alarm_HH"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z02",
+        "line": "L01",
+        "process": "P04",
+        "machine": "KL-301"
+      }
     },
     {
       "db": 208,
@@ -1231,7 +1401,8 @@
           "type": "REAL",
           "unit": "m³/s",
           "word_offset": 6,
-          "address": "D2706"
+          "address": "D2706",
+          "tag_name": "cooler_fan.airflow_m3_s"
         },
         {
           "tag_id": "CL-301.cooler_outlet.temperature_c",
@@ -1241,7 +1412,8 @@
           "type": "REAL",
           "unit": "°C",
           "word_offset": 8,
-          "address": "D2708"
+          "address": "D2708",
+          "tag_name": "cooler_outlet.temperature_c"
         },
         {
           "tag_id": "CL-301.grate_drive.speed_m_s",
@@ -1251,7 +1423,8 @@
           "type": "REAL",
           "unit": "m/s",
           "word_offset": 10,
-          "address": "D2710"
+          "address": "D2710",
+          "tag_name": "grate_drive.speed_m_s"
         },
         {
           "tag_id": "CL-301.run_feedback",
@@ -1261,7 +1434,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 12,
-          "address": "D2712"
+          "address": "D2712",
+          "tag_name": "run_feedback"
         },
         {
           "tag_id": "CL-301.trip_feedback",
@@ -1271,7 +1445,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 14,
-          "address": "D2714"
+          "address": "D2714",
+          "tag_name": "trip_feedback"
         },
         {
           "tag_id": "CL-301.grate.undergrate_pressure_pa",
@@ -1281,7 +1456,8 @@
           "type": "REAL",
           "unit": "Pa",
           "word_offset": 16,
-          "address": "D2716"
+          "address": "D2716",
+          "tag_name": "grate.undergrate_pressure_pa"
         },
         {
           "tag_id": "CL-301.lab.free_lime_pct",
@@ -1291,7 +1467,8 @@
           "type": "REAL",
           "unit": "%",
           "word_offset": 18,
-          "address": "D2718"
+          "address": "D2718",
+          "tag_name": "lab.free_lime_pct"
         },
         {
           "tag_id": "CL-301.cooler_outlet.temperature_c.alarm_H",
@@ -1301,7 +1478,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 20,
-          "address": "D2720"
+          "address": "D2720",
+          "tag_name": "cooler_outlet.temperature_c.alarm_H"
         },
         {
           "tag_id": "CL-301.cooler_outlet.temperature_c.alarm_HH",
@@ -1311,7 +1489,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 22,
-          "address": "D2722"
+          "address": "D2722",
+          "tag_name": "cooler_outlet.temperature_c.alarm_HH"
         },
         {
           "tag_id": "CL-301.grate_drive.speed_m_s.alarm_L",
@@ -1321,7 +1500,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 24,
-          "address": "D2724"
+          "address": "D2724",
+          "tag_name": "grate_drive.speed_m_s.alarm_L"
         },
         {
           "tag_id": "CL-301.grate_drive.speed_m_s.alarm_H",
@@ -1331,7 +1511,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 26,
-          "address": "D2726"
+          "address": "D2726",
+          "tag_name": "grate_drive.speed_m_s.alarm_H"
         },
         {
           "tag_id": "CL-301.grate.undergrate_pressure_pa.alarm_L",
@@ -1341,7 +1522,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 28,
-          "address": "D2728"
+          "address": "D2728",
+          "tag_name": "grate.undergrate_pressure_pa.alarm_L"
         },
         {
           "tag_id": "CL-301.grate.undergrate_pressure_pa.alarm_H",
@@ -1351,7 +1533,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 30,
-          "address": "D2730"
+          "address": "D2730",
+          "tag_name": "grate.undergrate_pressure_pa.alarm_H"
         },
         {
           "tag_id": "CL-301.grate.undergrate_pressure_pa.alarm_HH",
@@ -1361,9 +1544,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 32,
-          "address": "D2732"
+          "address": "D2732",
+          "tag_name": "grate.undergrate_pressure_pa.alarm_HH"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z02",
+        "line": "L01",
+        "process": "P05",
+        "machine": "CL-301"
+      }
     },
     {
       "db": 209,
@@ -1388,7 +1581,8 @@
           "type": "REAL",
           "unit": "%",
           "word_offset": 6,
-          "address": "D2806"
+          "address": "D2806",
+          "tag_name": "level_sensor.measured_level_fraction"
         },
         {
           "tag_id": "SL-302.level_sensor.signal_quality",
@@ -1402,7 +1596,8 @@
             "BAD": 2
           },
           "word_offset": 8,
-          "address": "D2808"
+          "address": "D2808",
+          "tag_name": "level_sensor.signal_quality"
         },
         {
           "tag_id": "SL-302.level_high_switch",
@@ -1412,7 +1607,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 10,
-          "address": "D2810"
+          "address": "D2810",
+          "tag_name": "level_high_switch"
         },
         {
           "tag_id": "SL-302.level_low_switch",
@@ -1422,7 +1618,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 12,
-          "address": "D2812"
+          "address": "D2812",
+          "tag_name": "level_low_switch"
         },
         {
           "tag_id": "SL-302.level_sensor.measured_level_fraction.alarm_L",
@@ -1432,7 +1629,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 14,
-          "address": "D2814"
+          "address": "D2814",
+          "tag_name": "level_sensor.measured_level_fraction.alarm_L"
         },
         {
           "tag_id": "SL-302.level_sensor.measured_level_fraction.alarm_LL",
@@ -1442,7 +1640,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 16,
-          "address": "D2816"
+          "address": "D2816",
+          "tag_name": "level_sensor.measured_level_fraction.alarm_LL"
         },
         {
           "tag_id": "SL-302.level_sensor.measured_level_fraction.alarm_H",
@@ -1452,7 +1651,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 18,
-          "address": "D2818"
+          "address": "D2818",
+          "tag_name": "level_sensor.measured_level_fraction.alarm_H"
         },
         {
           "tag_id": "SL-302.level_sensor.measured_level_fraction.alarm_HH",
@@ -1462,9 +1662,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 20,
-          "address": "D2820"
+          "address": "D2820",
+          "tag_name": "level_sensor.measured_level_fraction.alarm_HH"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z02",
+        "line": "L01",
+        "process": "P06",
+        "machine": "SL-302"
+      }
     }
   ]
 }

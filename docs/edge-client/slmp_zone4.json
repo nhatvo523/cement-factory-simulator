@@ -17,15 +17,11 @@
       "source": "demo-02",
       "locations": [
         {
-          "zone": "Z03",
-          "line": null
-        },
-        {
           "zone": "Z04",
           "line": null
         }
       ],
-      "process": "Z03/Z04",
+      "process": null,
       "size": 76,
       "start_register": 4000,
       "word_count": 38,
@@ -38,7 +34,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 6,
-          "address": "D4006"
+          "address": "D4006",
+          "tag_name": "level_sensor.signal_quality.alarm_BAD"
         },
         {
           "tag_id": "SL-401.level_sensor.signal_quality",
@@ -52,7 +49,8 @@
             "BAD": 2
           },
           "word_offset": 8,
-          "address": "D4008"
+          "address": "D4008",
+          "tag_name": "level_sensor.signal_quality"
         },
         {
           "tag_id": "SL-401.cell_A.measured_level_fraction",
@@ -62,7 +60,8 @@
           "type": "REAL",
           "unit": "%",
           "word_offset": 10,
-          "address": "D4010"
+          "address": "D4010",
+          "tag_name": "cell_A.measured_level_fraction"
         },
         {
           "tag_id": "SL-401.cell_B.measured_level_fraction",
@@ -72,7 +71,8 @@
           "type": "REAL",
           "unit": "%",
           "word_offset": 12,
-          "address": "D4012"
+          "address": "D4012",
+          "tag_name": "cell_B.measured_level_fraction"
         },
         {
           "tag_id": "SL-401.cell_A.level_high_switch",
@@ -82,7 +82,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 14,
-          "address": "D4014"
+          "address": "D4014",
+          "tag_name": "cell_A.level_high_switch"
         },
         {
           "tag_id": "SL-401.cell_A.level_low_switch",
@@ -92,7 +93,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 16,
-          "address": "D4016"
+          "address": "D4016",
+          "tag_name": "cell_A.level_low_switch"
         },
         {
           "tag_id": "SL-401.cell_A.measured_level_fraction.alarm_L",
@@ -102,7 +104,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 18,
-          "address": "D4018"
+          "address": "D4018",
+          "tag_name": "cell_A.measured_level_fraction.alarm_L"
         },
         {
           "tag_id": "SL-401.cell_A.measured_level_fraction.alarm_LL",
@@ -112,7 +115,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 20,
-          "address": "D4020"
+          "address": "D4020",
+          "tag_name": "cell_A.measured_level_fraction.alarm_LL"
         },
         {
           "tag_id": "SL-401.cell_A.measured_level_fraction.alarm_H",
@@ -122,7 +126,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 22,
-          "address": "D4022"
+          "address": "D4022",
+          "tag_name": "cell_A.measured_level_fraction.alarm_H"
         },
         {
           "tag_id": "SL-401.cell_A.measured_level_fraction.alarm_HH",
@@ -132,7 +137,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 24,
-          "address": "D4024"
+          "address": "D4024",
+          "tag_name": "cell_A.measured_level_fraction.alarm_HH"
         },
         {
           "tag_id": "SL-401.cell_B.level_high_switch",
@@ -142,7 +148,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 26,
-          "address": "D4026"
+          "address": "D4026",
+          "tag_name": "cell_B.level_high_switch"
         },
         {
           "tag_id": "SL-401.cell_B.level_low_switch",
@@ -152,7 +159,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 28,
-          "address": "D4028"
+          "address": "D4028",
+          "tag_name": "cell_B.level_low_switch"
         },
         {
           "tag_id": "SL-401.cell_B.measured_level_fraction.alarm_L",
@@ -162,7 +170,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 30,
-          "address": "D4030"
+          "address": "D4030",
+          "tag_name": "cell_B.measured_level_fraction.alarm_L"
         },
         {
           "tag_id": "SL-401.cell_B.measured_level_fraction.alarm_LL",
@@ -172,7 +181,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 32,
-          "address": "D4032"
+          "address": "D4032",
+          "tag_name": "cell_B.measured_level_fraction.alarm_LL"
         },
         {
           "tag_id": "SL-401.cell_B.measured_level_fraction.alarm_H",
@@ -182,7 +192,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 34,
-          "address": "D4034"
+          "address": "D4034",
+          "tag_name": "cell_B.measured_level_fraction.alarm_H"
         },
         {
           "tag_id": "SL-401.cell_B.measured_level_fraction.alarm_HH",
@@ -192,9 +203,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 36,
-          "address": "D4036"
+          "address": "D4036",
+          "tag_name": "cell_B.measured_level_fraction.alarm_HH"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z04",
+        "line": null,
+        "process": null,
+        "machine": "SL-401"
+      }
     },
     {
       "db": 402,
@@ -219,7 +240,8 @@
           "type": "REAL",
           "unit": "A",
           "word_offset": 6,
-          "address": "D4106"
+          "address": "D4106",
+          "tag_name": "feeder_drive.current_a"
         },
         {
           "tag_id": "FD-501.feeder_drive.current_a.alarm_H",
@@ -229,7 +251,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 8,
-          "address": "D4108"
+          "address": "D4108",
+          "tag_name": "feeder_drive.current_a.alarm_H"
         },
         {
           "tag_id": "FD-501.load_cell.signal_quality.alarm_BAD",
@@ -239,7 +262,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 10,
-          "address": "D4110"
+          "address": "D4110",
+          "tag_name": "load_cell.signal_quality.alarm_BAD"
         },
         {
           "tag_id": "FD-501.outlet_tph",
@@ -249,7 +273,8 @@
           "type": "REAL",
           "unit": "t/h",
           "word_offset": 12,
-          "address": "D4112"
+          "address": "D4112",
+          "tag_name": "outlet_tph"
         },
         {
           "tag_id": "FD-501.feeder_drive.speed_m_s",
@@ -259,7 +284,8 @@
           "type": "REAL",
           "unit": "m/s",
           "word_offset": 14,
-          "address": "D4114"
+          "address": "D4114",
+          "tag_name": "feeder_drive.speed_m_s"
         },
         {
           "tag_id": "FD-501.load_cell.signal_quality",
@@ -273,7 +299,8 @@
             "BAD": 2
           },
           "word_offset": 16,
-          "address": "D4116"
+          "address": "D4116",
+          "tag_name": "load_cell.signal_quality"
         },
         {
           "tag_id": "FD-501.run_feedback",
@@ -283,7 +310,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 18,
-          "address": "D4118"
+          "address": "D4118",
+          "tag_name": "run_feedback"
         },
         {
           "tag_id": "FD-501.trip_feedback",
@@ -293,9 +321,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 20,
-          "address": "D4120"
+          "address": "D4120",
+          "tag_name": "trip_feedback"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z04",
+        "line": "L01",
+        "process": "P01",
+        "machine": "FD-501"
+      }
     },
     {
       "db": 403,
@@ -320,7 +358,8 @@
           "type": "REAL",
           "unit": "A",
           "word_offset": 6,
-          "address": "D4206"
+          "address": "D4206",
+          "tag_name": "rotor_drive.current_a"
         },
         {
           "tag_id": "PK-501.rotor_drive.current_a.alarm_H",
@@ -330,7 +369,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 8,
-          "address": "D4208"
+          "address": "D4208",
+          "tag_name": "rotor_drive.current_a.alarm_H"
         },
         {
           "tag_id": "PK-501.rotor.speed_rpm",
@@ -340,7 +380,8 @@
           "type": "REAL",
           "unit": "rpm",
           "word_offset": 10,
-          "address": "D4210"
+          "address": "D4210",
+          "tag_name": "rotor.speed_rpm"
         },
         {
           "tag_id": "PK-501.checkweigher.bag_weight_kg",
@@ -350,7 +391,8 @@
           "type": "REAL",
           "unit": "kg",
           "word_offset": 12,
-          "address": "D4212"
+          "address": "D4212",
+          "tag_name": "checkweigher.bag_weight_kg"
         },
         {
           "tag_id": "PK-501.checkweigher.bag_weight_kg.alarm_L",
@@ -360,7 +402,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 14,
-          "address": "D4214"
+          "address": "D4214",
+          "tag_name": "checkweigher.bag_weight_kg.alarm_L"
         },
         {
           "tag_id": "PK-501.checkweigher.bag_weight_kg.alarm_H",
@@ -370,7 +413,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 16,
-          "address": "D4216"
+          "address": "D4216",
+          "tag_name": "checkweigher.bag_weight_kg.alarm_H"
         },
         {
           "tag_id": "PK-501.fault_feedback",
@@ -380,7 +424,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 18,
-          "address": "D4218"
+          "address": "D4218",
+          "tag_name": "fault_feedback"
         },
         {
           "tag_id": "PK-501.run_feedback",
@@ -390,7 +435,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 20,
-          "address": "D4220"
+          "address": "D4220",
+          "tag_name": "run_feedback"
         },
         {
           "tag_id": "PK-501.trip_feedback",
@@ -400,7 +446,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 22,
-          "address": "D4222"
+          "address": "D4222",
+          "tag_name": "trip_feedback"
         },
         {
           "tag_id": "PK-501.bags_count",
@@ -410,7 +457,8 @@
           "type": "REAL",
           "unit": "bao",
           "word_offset": 24,
-          "address": "D4224"
+          "address": "D4224",
+          "tag_name": "bags_count"
         },
         {
           "tag_id": "PK-501.bags_per_min",
@@ -420,9 +468,19 @@
           "type": "REAL",
           "unit": "bao/phút",
           "word_offset": 26,
-          "address": "D4226"
+          "address": "D4226",
+          "tag_name": "bags_per_min"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z04",
+        "line": "L01",
+        "process": "P02",
+        "machine": "PK-501"
+      }
     },
     {
       "db": 404,
@@ -447,7 +505,8 @@
           "type": "REAL",
           "unit": "A",
           "word_offset": 6,
-          "address": "D4306"
+          "address": "D4306",
+          "tag_name": "drive.current_a"
         },
         {
           "tag_id": "BC-501.drive.current_a.alarm_H",
@@ -457,7 +516,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 8,
-          "address": "D4308"
+          "address": "D4308",
+          "tag_name": "drive.current_a.alarm_H"
         },
         {
           "tag_id": "BC-501.drive_pulley.speed_m_s",
@@ -467,7 +527,8 @@
           "type": "REAL",
           "unit": "m/s",
           "word_offset": 10,
-          "address": "D4310"
+          "address": "D4310",
+          "tag_name": "drive_pulley.speed_m_s"
         },
         {
           "tag_id": "BC-501.belt.speed_m_s.alarm_L",
@@ -477,7 +538,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 12,
-          "address": "D4312"
+          "address": "D4312",
+          "tag_name": "belt.speed_m_s.alarm_L"
         },
         {
           "tag_id": "BC-501.discharge.bags_count",
@@ -487,7 +549,8 @@
           "type": "REAL",
           "unit": "bao",
           "word_offset": 14,
-          "address": "D4314"
+          "address": "D4314",
+          "tag_name": "discharge.bags_count"
         },
         {
           "tag_id": "BC-501.bearing.temperature_c",
@@ -497,7 +560,8 @@
           "type": "REAL",
           "unit": "°C",
           "word_offset": 16,
-          "address": "D4316"
+          "address": "D4316",
+          "tag_name": "bearing.temperature_c"
         },
         {
           "tag_id": "BC-501.bearing.temperature_c.alarm_H",
@@ -507,7 +571,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 18,
-          "address": "D4318"
+          "address": "D4318",
+          "tag_name": "bearing.temperature_c.alarm_H"
         },
         {
           "tag_id": "BC-501.bearing.temperature_c.alarm_HH",
@@ -517,7 +582,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 20,
-          "address": "D4320"
+          "address": "D4320",
+          "tag_name": "bearing.temperature_c.alarm_HH"
         },
         {
           "tag_id": "BC-501.bearing.vibration_mm_s",
@@ -527,7 +593,8 @@
           "type": "REAL",
           "unit": "mm/s",
           "word_offset": 22,
-          "address": "D4322"
+          "address": "D4322",
+          "tag_name": "bearing.vibration_mm_s"
         },
         {
           "tag_id": "BC-501.bearing.vibration_mm_s.alarm_H",
@@ -537,7 +604,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 24,
-          "address": "D4324"
+          "address": "D4324",
+          "tag_name": "bearing.vibration_mm_s.alarm_H"
         },
         {
           "tag_id": "BC-501.bearing.vibration_mm_s.alarm_HH",
@@ -547,7 +615,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 26,
-          "address": "D4326"
+          "address": "D4326",
+          "tag_name": "bearing.vibration_mm_s.alarm_HH"
         },
         {
           "tag_id": "BC-501.belt.speed_m_s",
@@ -557,7 +626,8 @@
           "type": "REAL",
           "unit": "m/s",
           "word_offset": 28,
-          "address": "D4328"
+          "address": "D4328",
+          "tag_name": "belt.speed_m_s"
         },
         {
           "tag_id": "BC-501.run_feedback",
@@ -567,7 +637,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 30,
-          "address": "D4330"
+          "address": "D4330",
+          "tag_name": "run_feedback"
         },
         {
           "tag_id": "BC-501.trip_feedback",
@@ -577,9 +648,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 32,
-          "address": "D4332"
+          "address": "D4332",
+          "tag_name": "trip_feedback"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z04",
+        "line": "L01",
+        "process": "P03",
+        "machine": "BC-501"
+      }
     },
     {
       "db": 405,
@@ -604,7 +685,8 @@
           "type": "REAL",
           "unit": "bao",
           "word_offset": 6,
-          "address": "D4406"
+          "address": "D4406",
+          "tag_name": "discharge.loaded_bags_count"
         },
         {
           "tag_id": "LD-501.bearing.temperature_c",
@@ -614,7 +696,8 @@
           "type": "REAL",
           "unit": "°C",
           "word_offset": 8,
-          "address": "D4408"
+          "address": "D4408",
+          "tag_name": "bearing.temperature_c"
         },
         {
           "tag_id": "LD-501.bearing.temperature_c.alarm_H",
@@ -624,7 +707,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 10,
-          "address": "D4410"
+          "address": "D4410",
+          "tag_name": "bearing.temperature_c.alarm_H"
         },
         {
           "tag_id": "LD-501.bearing.temperature_c.alarm_HH",
@@ -634,7 +718,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 12,
-          "address": "D4412"
+          "address": "D4412",
+          "tag_name": "bearing.temperature_c.alarm_HH"
         },
         {
           "tag_id": "LD-501.drive.current_a.alarm_H",
@@ -644,7 +729,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 14,
-          "address": "D4414"
+          "address": "D4414",
+          "tag_name": "drive.current_a.alarm_H"
         },
         {
           "tag_id": "LD-501.bearing.vibration_mm_s.alarm_H",
@@ -654,7 +740,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 16,
-          "address": "D4416"
+          "address": "D4416",
+          "tag_name": "bearing.vibration_mm_s.alarm_H"
         },
         {
           "tag_id": "LD-501.bearing.vibration_mm_s.alarm_HH",
@@ -664,7 +751,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 18,
-          "address": "D4418"
+          "address": "D4418",
+          "tag_name": "bearing.vibration_mm_s.alarm_HH"
         },
         {
           "tag_id": "LD-501.drive.current_a",
@@ -674,7 +762,8 @@
           "type": "REAL",
           "unit": "A",
           "word_offset": 20,
-          "address": "D4420"
+          "address": "D4420",
+          "tag_name": "drive.current_a"
         },
         {
           "tag_id": "LD-501.bearing.vibration_mm_s",
@@ -684,7 +773,8 @@
           "type": "REAL",
           "unit": "mm/s",
           "word_offset": 22,
-          "address": "D4422"
+          "address": "D4422",
+          "tag_name": "bearing.vibration_mm_s"
         },
         {
           "tag_id": "LD-501.run_feedback",
@@ -694,7 +784,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 24,
-          "address": "D4424"
+          "address": "D4424",
+          "tag_name": "run_feedback"
         },
         {
           "tag_id": "LD-501.trip_feedback",
@@ -704,9 +795,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 26,
-          "address": "D4426"
+          "address": "D4426",
+          "tag_name": "trip_feedback"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z04",
+        "line": "L01",
+        "process": "P03",
+        "machine": "LD-501"
+      }
     },
     {
       "db": 406,
@@ -731,7 +832,8 @@
           "type": "REAL",
           "unit": "A",
           "word_offset": 6,
-          "address": "D4506"
+          "address": "D4506",
+          "tag_name": "feeder_drive.current_a"
         },
         {
           "tag_id": "FD-502.feeder_drive.current_a.alarm_H",
@@ -741,7 +843,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 8,
-          "address": "D4508"
+          "address": "D4508",
+          "tag_name": "feeder_drive.current_a.alarm_H"
         },
         {
           "tag_id": "FD-502.load_cell.signal_quality.alarm_BAD",
@@ -751,7 +854,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 10,
-          "address": "D4510"
+          "address": "D4510",
+          "tag_name": "load_cell.signal_quality.alarm_BAD"
         },
         {
           "tag_id": "FD-502.outlet_tph",
@@ -761,7 +865,8 @@
           "type": "REAL",
           "unit": "t/h",
           "word_offset": 12,
-          "address": "D4512"
+          "address": "D4512",
+          "tag_name": "outlet_tph"
         },
         {
           "tag_id": "FD-502.feeder_drive.speed_m_s",
@@ -771,7 +876,8 @@
           "type": "REAL",
           "unit": "m/s",
           "word_offset": 14,
-          "address": "D4514"
+          "address": "D4514",
+          "tag_name": "feeder_drive.speed_m_s"
         },
         {
           "tag_id": "FD-502.load_cell.signal_quality",
@@ -785,7 +891,8 @@
             "BAD": 2
           },
           "word_offset": 16,
-          "address": "D4516"
+          "address": "D4516",
+          "tag_name": "load_cell.signal_quality"
         },
         {
           "tag_id": "FD-502.run_feedback",
@@ -795,7 +902,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 18,
-          "address": "D4518"
+          "address": "D4518",
+          "tag_name": "run_feedback"
         },
         {
           "tag_id": "FD-502.trip_feedback",
@@ -805,9 +913,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 20,
-          "address": "D4520"
+          "address": "D4520",
+          "tag_name": "trip_feedback"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z04",
+        "line": "L02",
+        "process": "P01",
+        "machine": "FD-502"
+      }
     },
     {
       "db": 407,
@@ -832,7 +950,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 6,
-          "address": "D4606"
+          "address": "D4606",
+          "tag_name": "run_feedback"
         },
         {
           "tag_id": "SP-502.trip_feedback",
@@ -842,9 +961,19 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 8,
-          "address": "D4608"
+          "address": "D4608",
+          "tag_name": "trip_feedback"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z04",
+        "line": "L02",
+        "process": "P02",
+        "machine": "SP-502"
+      }
     },
     {
       "db": 408,
@@ -869,7 +998,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 6,
-          "address": "D4706"
+          "address": "D4706",
+          "tag_name": "load_cell.signal_quality.alarm_BAD"
         },
         {
           "tag_id": "WS-502.truck_net_t.alarm_H",
@@ -879,7 +1009,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 8,
-          "address": "D4708"
+          "address": "D4708",
+          "tag_name": "truck_net_t.alarm_H"
         },
         {
           "tag_id": "WS-502.truck_net_t.alarm_HH",
@@ -889,7 +1020,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 10,
-          "address": "D4710"
+          "address": "D4710",
+          "tag_name": "truck_net_t.alarm_HH"
         },
         {
           "tag_id": "WS-502.trip_feedback",
@@ -899,7 +1031,8 @@
           "type": "BOOL",
           "unit": "",
           "word_offset": 12,
-          "address": "D4712"
+          "address": "D4712",
+          "tag_name": "trip_feedback"
         },
         {
           "tag_id": "WS-502.truck_net_t",
@@ -909,7 +1042,8 @@
           "type": "REAL",
           "unit": "t",
           "word_offset": 14,
-          "address": "D4714"
+          "address": "D4714",
+          "tag_name": "truck_net_t"
         },
         {
           "tag_id": "WS-502.load_cell.signal_quality",
@@ -923,9 +1057,19 @@
             "BAD": 2
           },
           "word_offset": 16,
-          "address": "D4716"
+          "address": "D4716",
+          "tag_name": "load_cell.signal_quality"
         }
-      ]
+      ],
+      "hierarchy": {
+        "enterprise": "FactorixCement",
+        "site": "HCM",
+        "factory": "CementFactory02",
+        "zone": "Z04",
+        "line": "L02",
+        "process": "P03",
+        "machine": "WS-502"
+      }
     }
   ]
 }

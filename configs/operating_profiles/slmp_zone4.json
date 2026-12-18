@@ -11,97 +11,97 @@
   "word_order_32bit": "low_word_first",
   "read_command": "0x0401",
   "blocks": [
-    {"db": 401, "device": "SL-401", "process": "Z03/Z04", "size": 76, "start_register": 4000, "word_count": 38, "tags": [
-      {"tag_id": "SL-401.level_sensor.signal_quality.alarm_BAD", "channel": "alarms", "offset": 12, "valid_bit": 0, "type": "BOOL", "unit": "", "word_offset": 6, "address": "D4006"},
-      {"tag_id": "SL-401.level_sensor.signal_quality", "channel": "measurements", "offset": 16, "valid_bit": 1, "type": "ENUM", "unit": "", "codes": {"GOOD": 1, "BAD": 2}, "word_offset": 8, "address": "D4008"},
-      {"tag_id": "SL-401.cell_A.measured_level_fraction", "channel": "measurements", "offset": 20, "valid_bit": 2, "type": "REAL", "unit": "%", "word_offset": 10, "address": "D4010"},
-      {"tag_id": "SL-401.cell_B.measured_level_fraction", "channel": "measurements", "offset": 24, "valid_bit": 3, "type": "REAL", "unit": "%", "word_offset": 12, "address": "D4012"},
-      {"tag_id": "SL-401.cell_A.level_high_switch", "channel": "measurements", "offset": 28, "valid_bit": 4, "type": "BOOL", "unit": "", "word_offset": 14, "address": "D4014"},
-      {"tag_id": "SL-401.cell_A.level_low_switch", "channel": "measurements", "offset": 32, "valid_bit": 5, "type": "BOOL", "unit": "", "word_offset": 16, "address": "D4016"},
-      {"tag_id": "SL-401.cell_A.measured_level_fraction.alarm_L", "channel": "alarms", "offset": 36, "valid_bit": 6, "type": "BOOL", "unit": "", "word_offset": 18, "address": "D4018"},
-      {"tag_id": "SL-401.cell_A.measured_level_fraction.alarm_LL", "channel": "alarms", "offset": 40, "valid_bit": 7, "type": "BOOL", "unit": "", "word_offset": 20, "address": "D4020"},
-      {"tag_id": "SL-401.cell_A.measured_level_fraction.alarm_H", "channel": "alarms", "offset": 44, "valid_bit": 8, "type": "BOOL", "unit": "", "word_offset": 22, "address": "D4022"},
-      {"tag_id": "SL-401.cell_A.measured_level_fraction.alarm_HH", "channel": "alarms", "offset": 48, "valid_bit": 9, "type": "BOOL", "unit": "", "word_offset": 24, "address": "D4024"},
-      {"tag_id": "SL-401.cell_B.level_high_switch", "channel": "measurements", "offset": 52, "valid_bit": 10, "type": "BOOL", "unit": "", "word_offset": 26, "address": "D4026"},
-      {"tag_id": "SL-401.cell_B.level_low_switch", "channel": "measurements", "offset": 56, "valid_bit": 11, "type": "BOOL", "unit": "", "word_offset": 28, "address": "D4028"},
-      {"tag_id": "SL-401.cell_B.measured_level_fraction.alarm_L", "channel": "alarms", "offset": 60, "valid_bit": 12, "type": "BOOL", "unit": "", "word_offset": 30, "address": "D4030"},
-      {"tag_id": "SL-401.cell_B.measured_level_fraction.alarm_LL", "channel": "alarms", "offset": 64, "valid_bit": 13, "type": "BOOL", "unit": "", "word_offset": 32, "address": "D4032"},
-      {"tag_id": "SL-401.cell_B.measured_level_fraction.alarm_H", "channel": "alarms", "offset": 68, "valid_bit": 14, "type": "BOOL", "unit": "", "word_offset": 34, "address": "D4034"},
-      {"tag_id": "SL-401.cell_B.measured_level_fraction.alarm_HH", "channel": "alarms", "offset": 72, "valid_bit": 15, "type": "BOOL", "unit": "", "word_offset": 36, "address": "D4036"}
+    {"hierarchy": {"enterprise": "FactorixCement", "site": "HCM", "factory": "CementFactory02", "zone": "Z04", "line": null, "process": null, "machine": "SL-401"}, "db": 401, "device": "SL-401", "process": null, "size": 76, "start_register": 4000, "word_count": 38, "tags": [
+      {"tag_name": "level_sensor.signal_quality.alarm_BAD", "tag_id": "SL-401.level_sensor.signal_quality.alarm_BAD", "channel": "alarms", "offset": 12, "valid_bit": 0, "type": "BOOL", "unit": "", "word_offset": 6, "address": "D4006"},
+      {"tag_name": "level_sensor.signal_quality", "tag_id": "SL-401.level_sensor.signal_quality", "channel": "measurements", "offset": 16, "valid_bit": 1, "type": "ENUM", "unit": "", "codes": {"GOOD": 1, "BAD": 2}, "word_offset": 8, "address": "D4008"},
+      {"tag_name": "cell_A.measured_level_fraction", "tag_id": "SL-401.cell_A.measured_level_fraction", "channel": "measurements", "offset": 20, "valid_bit": 2, "type": "REAL", "unit": "%", "word_offset": 10, "address": "D4010"},
+      {"tag_name": "cell_B.measured_level_fraction", "tag_id": "SL-401.cell_B.measured_level_fraction", "channel": "measurements", "offset": 24, "valid_bit": 3, "type": "REAL", "unit": "%", "word_offset": 12, "address": "D4012"},
+      {"tag_name": "cell_A.level_high_switch", "tag_id": "SL-401.cell_A.level_high_switch", "channel": "measurements", "offset": 28, "valid_bit": 4, "type": "BOOL", "unit": "", "word_offset": 14, "address": "D4014"},
+      {"tag_name": "cell_A.level_low_switch", "tag_id": "SL-401.cell_A.level_low_switch", "channel": "measurements", "offset": 32, "valid_bit": 5, "type": "BOOL", "unit": "", "word_offset": 16, "address": "D4016"},
+      {"tag_name": "cell_A.measured_level_fraction.alarm_L", "tag_id": "SL-401.cell_A.measured_level_fraction.alarm_L", "channel": "alarms", "offset": 36, "valid_bit": 6, "type": "BOOL", "unit": "", "word_offset": 18, "address": "D4018"},
+      {"tag_name": "cell_A.measured_level_fraction.alarm_LL", "tag_id": "SL-401.cell_A.measured_level_fraction.alarm_LL", "channel": "alarms", "offset": 40, "valid_bit": 7, "type": "BOOL", "unit": "", "word_offset": 20, "address": "D4020"},
+      {"tag_name": "cell_A.measured_level_fraction.alarm_H", "tag_id": "SL-401.cell_A.measured_level_fraction.alarm_H", "channel": "alarms", "offset": 44, "valid_bit": 8, "type": "BOOL", "unit": "", "word_offset": 22, "address": "D4022"},
+      {"tag_name": "cell_A.measured_level_fraction.alarm_HH", "tag_id": "SL-401.cell_A.measured_level_fraction.alarm_HH", "channel": "alarms", "offset": 48, "valid_bit": 9, "type": "BOOL", "unit": "", "word_offset": 24, "address": "D4024"},
+      {"tag_name": "cell_B.level_high_switch", "tag_id": "SL-401.cell_B.level_high_switch", "channel": "measurements", "offset": 52, "valid_bit": 10, "type": "BOOL", "unit": "", "word_offset": 26, "address": "D4026"},
+      {"tag_name": "cell_B.level_low_switch", "tag_id": "SL-401.cell_B.level_low_switch", "channel": "measurements", "offset": 56, "valid_bit": 11, "type": "BOOL", "unit": "", "word_offset": 28, "address": "D4028"},
+      {"tag_name": "cell_B.measured_level_fraction.alarm_L", "tag_id": "SL-401.cell_B.measured_level_fraction.alarm_L", "channel": "alarms", "offset": 60, "valid_bit": 12, "type": "BOOL", "unit": "", "word_offset": 30, "address": "D4030"},
+      {"tag_name": "cell_B.measured_level_fraction.alarm_LL", "tag_id": "SL-401.cell_B.measured_level_fraction.alarm_LL", "channel": "alarms", "offset": 64, "valid_bit": 13, "type": "BOOL", "unit": "", "word_offset": 32, "address": "D4032"},
+      {"tag_name": "cell_B.measured_level_fraction.alarm_H", "tag_id": "SL-401.cell_B.measured_level_fraction.alarm_H", "channel": "alarms", "offset": 68, "valid_bit": 14, "type": "BOOL", "unit": "", "word_offset": 34, "address": "D4034"},
+      {"tag_name": "cell_B.measured_level_fraction.alarm_HH", "tag_id": "SL-401.cell_B.measured_level_fraction.alarm_HH", "channel": "alarms", "offset": 72, "valid_bit": 15, "type": "BOOL", "unit": "", "word_offset": 36, "address": "D4036"}
     ]},
-    {"db": 402, "device": "FD-501", "process": "Z04/L01", "size": 44, "start_register": 4100, "word_count": 22, "tags": [
-      {"tag_id": "FD-501.feeder_drive.current_a", "channel": "measurements", "offset": 12, "valid_bit": 0, "type": "REAL", "unit": "A", "word_offset": 6, "address": "D4106"},
-      {"tag_id": "FD-501.feeder_drive.current_a.alarm_H", "channel": "alarms", "offset": 16, "valid_bit": 1, "type": "BOOL", "unit": "", "word_offset": 8, "address": "D4108"},
-      {"tag_id": "FD-501.load_cell.signal_quality.alarm_BAD", "channel": "alarms", "offset": 20, "valid_bit": 2, "type": "BOOL", "unit": "", "word_offset": 10, "address": "D4110"},
-      {"tag_id": "FD-501.outlet_tph", "channel": "measurements", "offset": 24, "valid_bit": 3, "type": "REAL", "unit": "t/h", "word_offset": 12, "address": "D4112"},
-      {"tag_id": "FD-501.feeder_drive.speed_m_s", "channel": "measurements", "offset": 28, "valid_bit": 4, "type": "REAL", "unit": "m/s", "word_offset": 14, "address": "D4114"},
-      {"tag_id": "FD-501.load_cell.signal_quality", "channel": "measurements", "offset": 32, "valid_bit": 5, "type": "ENUM", "unit": "", "codes": {"GOOD": 1, "BAD": 2}, "word_offset": 16, "address": "D4116"},
-      {"tag_id": "FD-501.run_feedback", "channel": "measurements", "offset": 36, "valid_bit": 6, "type": "BOOL", "unit": "", "word_offset": 18, "address": "D4118"},
-      {"tag_id": "FD-501.trip_feedback", "channel": "measurements", "offset": 40, "valid_bit": 7, "type": "BOOL", "unit": "", "word_offset": 20, "address": "D4120"}
+    {"hierarchy": {"enterprise": "FactorixCement", "site": "HCM", "factory": "CementFactory02", "zone": "Z04", "line": "L01", "process": "P01", "machine": "FD-501"}, "db": 402, "device": "FD-501", "process": "Z04/L01", "size": 44, "start_register": 4100, "word_count": 22, "tags": [
+      {"tag_name": "feeder_drive.current_a", "tag_id": "FD-501.feeder_drive.current_a", "channel": "measurements", "offset": 12, "valid_bit": 0, "type": "REAL", "unit": "A", "word_offset": 6, "address": "D4106"},
+      {"tag_name": "feeder_drive.current_a.alarm_H", "tag_id": "FD-501.feeder_drive.current_a.alarm_H", "channel": "alarms", "offset": 16, "valid_bit": 1, "type": "BOOL", "unit": "", "word_offset": 8, "address": "D4108"},
+      {"tag_name": "load_cell.signal_quality.alarm_BAD", "tag_id": "FD-501.load_cell.signal_quality.alarm_BAD", "channel": "alarms", "offset": 20, "valid_bit": 2, "type": "BOOL", "unit": "", "word_offset": 10, "address": "D4110"},
+      {"tag_name": "outlet_tph", "tag_id": "FD-501.outlet_tph", "channel": "measurements", "offset": 24, "valid_bit": 3, "type": "REAL", "unit": "t/h", "word_offset": 12, "address": "D4112"},
+      {"tag_name": "feeder_drive.speed_m_s", "tag_id": "FD-501.feeder_drive.speed_m_s", "channel": "measurements", "offset": 28, "valid_bit": 4, "type": "REAL", "unit": "m/s", "word_offset": 14, "address": "D4114"},
+      {"tag_name": "load_cell.signal_quality", "tag_id": "FD-501.load_cell.signal_quality", "channel": "measurements", "offset": 32, "valid_bit": 5, "type": "ENUM", "unit": "", "codes": {"GOOD": 1, "BAD": 2}, "word_offset": 16, "address": "D4116"},
+      {"tag_name": "run_feedback", "tag_id": "FD-501.run_feedback", "channel": "measurements", "offset": 36, "valid_bit": 6, "type": "BOOL", "unit": "", "word_offset": 18, "address": "D4118"},
+      {"tag_name": "trip_feedback", "tag_id": "FD-501.trip_feedback", "channel": "measurements", "offset": 40, "valid_bit": 7, "type": "BOOL", "unit": "", "word_offset": 20, "address": "D4120"}
     ]},
-    {"db": 403, "device": "PK-501", "process": "Z04/L01", "size": 56, "start_register": 4200, "word_count": 28, "tags": [
-      {"tag_id": "PK-501.rotor_drive.current_a", "channel": "measurements", "offset": 12, "valid_bit": 0, "type": "REAL", "unit": "A", "word_offset": 6, "address": "D4206"},
-      {"tag_id": "PK-501.rotor_drive.current_a.alarm_H", "channel": "alarms", "offset": 16, "valid_bit": 1, "type": "BOOL", "unit": "", "word_offset": 8, "address": "D4208"},
-      {"tag_id": "PK-501.rotor.speed_rpm", "channel": "measurements", "offset": 20, "valid_bit": 2, "type": "REAL", "unit": "rpm", "word_offset": 10, "address": "D4210"},
-      {"tag_id": "PK-501.checkweigher.bag_weight_kg", "channel": "measurements", "offset": 24, "valid_bit": 3, "type": "REAL", "unit": "kg", "word_offset": 12, "address": "D4212"},
-      {"tag_id": "PK-501.checkweigher.bag_weight_kg.alarm_L", "channel": "alarms", "offset": 28, "valid_bit": 4, "type": "BOOL", "unit": "", "word_offset": 14, "address": "D4214"},
-      {"tag_id": "PK-501.checkweigher.bag_weight_kg.alarm_H", "channel": "alarms", "offset": 32, "valid_bit": 5, "type": "BOOL", "unit": "", "word_offset": 16, "address": "D4216"},
-      {"tag_id": "PK-501.fault_feedback", "channel": "measurements", "offset": 36, "valid_bit": 6, "type": "BOOL", "unit": "", "word_offset": 18, "address": "D4218"},
-      {"tag_id": "PK-501.run_feedback", "channel": "measurements", "offset": 40, "valid_bit": 7, "type": "BOOL", "unit": "", "word_offset": 20, "address": "D4220"},
-      {"tag_id": "PK-501.trip_feedback", "channel": "measurements", "offset": 44, "valid_bit": 8, "type": "BOOL", "unit": "", "word_offset": 22, "address": "D4222"},
-      {"tag_id": "PK-501.bags_count", "channel": "measurements", "offset": 48, "valid_bit": 9, "type": "REAL", "unit": "bao", "word_offset": 24, "address": "D4224"},
-      {"tag_id": "PK-501.bags_per_min", "channel": "measurements", "offset": 52, "valid_bit": 10, "type": "REAL", "unit": "bao/phút", "word_offset": 26, "address": "D4226"}
+    {"hierarchy": {"enterprise": "FactorixCement", "site": "HCM", "factory": "CementFactory02", "zone": "Z04", "line": "L01", "process": "P02", "machine": "PK-501"}, "db": 403, "device": "PK-501", "process": "Z04/L01", "size": 56, "start_register": 4200, "word_count": 28, "tags": [
+      {"tag_name": "rotor_drive.current_a", "tag_id": "PK-501.rotor_drive.current_a", "channel": "measurements", "offset": 12, "valid_bit": 0, "type": "REAL", "unit": "A", "word_offset": 6, "address": "D4206"},
+      {"tag_name": "rotor_drive.current_a.alarm_H", "tag_id": "PK-501.rotor_drive.current_a.alarm_H", "channel": "alarms", "offset": 16, "valid_bit": 1, "type": "BOOL", "unit": "", "word_offset": 8, "address": "D4208"},
+      {"tag_name": "rotor.speed_rpm", "tag_id": "PK-501.rotor.speed_rpm", "channel": "measurements", "offset": 20, "valid_bit": 2, "type": "REAL", "unit": "rpm", "word_offset": 10, "address": "D4210"},
+      {"tag_name": "checkweigher.bag_weight_kg", "tag_id": "PK-501.checkweigher.bag_weight_kg", "channel": "measurements", "offset": 24, "valid_bit": 3, "type": "REAL", "unit": "kg", "word_offset": 12, "address": "D4212"},
+      {"tag_name": "checkweigher.bag_weight_kg.alarm_L", "tag_id": "PK-501.checkweigher.bag_weight_kg.alarm_L", "channel": "alarms", "offset": 28, "valid_bit": 4, "type": "BOOL", "unit": "", "word_offset": 14, "address": "D4214"},
+      {"tag_name": "checkweigher.bag_weight_kg.alarm_H", "tag_id": "PK-501.checkweigher.bag_weight_kg.alarm_H", "channel": "alarms", "offset": 32, "valid_bit": 5, "type": "BOOL", "unit": "", "word_offset": 16, "address": "D4216"},
+      {"tag_name": "fault_feedback", "tag_id": "PK-501.fault_feedback", "channel": "measurements", "offset": 36, "valid_bit": 6, "type": "BOOL", "unit": "", "word_offset": 18, "address": "D4218"},
+      {"tag_name": "run_feedback", "tag_id": "PK-501.run_feedback", "channel": "measurements", "offset": 40, "valid_bit": 7, "type": "BOOL", "unit": "", "word_offset": 20, "address": "D4220"},
+      {"tag_name": "trip_feedback", "tag_id": "PK-501.trip_feedback", "channel": "measurements", "offset": 44, "valid_bit": 8, "type": "BOOL", "unit": "", "word_offset": 22, "address": "D4222"},
+      {"tag_name": "bags_count", "tag_id": "PK-501.bags_count", "channel": "measurements", "offset": 48, "valid_bit": 9, "type": "REAL", "unit": "bao", "word_offset": 24, "address": "D4224"},
+      {"tag_name": "bags_per_min", "tag_id": "PK-501.bags_per_min", "channel": "measurements", "offset": 52, "valid_bit": 10, "type": "REAL", "unit": "bao/phút", "word_offset": 26, "address": "D4226"}
     ]},
-    {"db": 404, "device": "BC-501", "process": "Z04/L01", "size": 68, "start_register": 4300, "word_count": 34, "tags": [
-      {"tag_id": "BC-501.drive.current_a", "channel": "measurements", "offset": 12, "valid_bit": 0, "type": "REAL", "unit": "A", "word_offset": 6, "address": "D4306"},
-      {"tag_id": "BC-501.drive.current_a.alarm_H", "channel": "alarms", "offset": 16, "valid_bit": 1, "type": "BOOL", "unit": "", "word_offset": 8, "address": "D4308"},
-      {"tag_id": "BC-501.drive_pulley.speed_m_s", "channel": "measurements", "offset": 20, "valid_bit": 2, "type": "REAL", "unit": "m/s", "word_offset": 10, "address": "D4310"},
-      {"tag_id": "BC-501.belt.speed_m_s.alarm_L", "channel": "alarms", "offset": 24, "valid_bit": 3, "type": "BOOL", "unit": "", "word_offset": 12, "address": "D4312"},
-      {"tag_id": "BC-501.discharge.bags_count", "channel": "measurements", "offset": 28, "valid_bit": 4, "type": "REAL", "unit": "bao", "word_offset": 14, "address": "D4314"},
-      {"tag_id": "BC-501.bearing.temperature_c", "channel": "measurements", "offset": 32, "valid_bit": 5, "type": "REAL", "unit": "°C", "word_offset": 16, "address": "D4316"},
-      {"tag_id": "BC-501.bearing.temperature_c.alarm_H", "channel": "alarms", "offset": 36, "valid_bit": 6, "type": "BOOL", "unit": "", "word_offset": 18, "address": "D4318"},
-      {"tag_id": "BC-501.bearing.temperature_c.alarm_HH", "channel": "alarms", "offset": 40, "valid_bit": 7, "type": "BOOL", "unit": "", "word_offset": 20, "address": "D4320"},
-      {"tag_id": "BC-501.bearing.vibration_mm_s", "channel": "measurements", "offset": 44, "valid_bit": 8, "type": "REAL", "unit": "mm/s", "word_offset": 22, "address": "D4322"},
-      {"tag_id": "BC-501.bearing.vibration_mm_s.alarm_H", "channel": "alarms", "offset": 48, "valid_bit": 9, "type": "BOOL", "unit": "", "word_offset": 24, "address": "D4324"},
-      {"tag_id": "BC-501.bearing.vibration_mm_s.alarm_HH", "channel": "alarms", "offset": 52, "valid_bit": 10, "type": "BOOL", "unit": "", "word_offset": 26, "address": "D4326"},
-      {"tag_id": "BC-501.belt.speed_m_s", "channel": "measurements", "offset": 56, "valid_bit": 11, "type": "REAL", "unit": "m/s", "word_offset": 28, "address": "D4328"},
-      {"tag_id": "BC-501.run_feedback", "channel": "measurements", "offset": 60, "valid_bit": 12, "type": "BOOL", "unit": "", "word_offset": 30, "address": "D4330"},
-      {"tag_id": "BC-501.trip_feedback", "channel": "measurements", "offset": 64, "valid_bit": 13, "type": "BOOL", "unit": "", "word_offset": 32, "address": "D4332"}
+    {"hierarchy": {"enterprise": "FactorixCement", "site": "HCM", "factory": "CementFactory02", "zone": "Z04", "line": "L01", "process": "P03", "machine": "BC-501"}, "db": 404, "device": "BC-501", "process": "Z04/L01", "size": 68, "start_register": 4300, "word_count": 34, "tags": [
+      {"tag_name": "drive.current_a", "tag_id": "BC-501.drive.current_a", "channel": "measurements", "offset": 12, "valid_bit": 0, "type": "REAL", "unit": "A", "word_offset": 6, "address": "D4306"},
+      {"tag_name": "drive.current_a.alarm_H", "tag_id": "BC-501.drive.current_a.alarm_H", "channel": "alarms", "offset": 16, "valid_bit": 1, "type": "BOOL", "unit": "", "word_offset": 8, "address": "D4308"},
+      {"tag_name": "drive_pulley.speed_m_s", "tag_id": "BC-501.drive_pulley.speed_m_s", "channel": "measurements", "offset": 20, "valid_bit": 2, "type": "REAL", "unit": "m/s", "word_offset": 10, "address": "D4310"},
+      {"tag_name": "belt.speed_m_s.alarm_L", "tag_id": "BC-501.belt.speed_m_s.alarm_L", "channel": "alarms", "offset": 24, "valid_bit": 3, "type": "BOOL", "unit": "", "word_offset": 12, "address": "D4312"},
+      {"tag_name": "discharge.bags_count", "tag_id": "BC-501.discharge.bags_count", "channel": "measurements", "offset": 28, "valid_bit": 4, "type": "REAL", "unit": "bao", "word_offset": 14, "address": "D4314"},
+      {"tag_name": "bearing.temperature_c", "tag_id": "BC-501.bearing.temperature_c", "channel": "measurements", "offset": 32, "valid_bit": 5, "type": "REAL", "unit": "°C", "word_offset": 16, "address": "D4316"},
+      {"tag_name": "bearing.temperature_c.alarm_H", "tag_id": "BC-501.bearing.temperature_c.alarm_H", "channel": "alarms", "offset": 36, "valid_bit": 6, "type": "BOOL", "unit": "", "word_offset": 18, "address": "D4318"},
+      {"tag_name": "bearing.temperature_c.alarm_HH", "tag_id": "BC-501.bearing.temperature_c.alarm_HH", "channel": "alarms", "offset": 40, "valid_bit": 7, "type": "BOOL", "unit": "", "word_offset": 20, "address": "D4320"},
+      {"tag_name": "bearing.vibration_mm_s", "tag_id": "BC-501.bearing.vibration_mm_s", "channel": "measurements", "offset": 44, "valid_bit": 8, "type": "REAL", "unit": "mm/s", "word_offset": 22, "address": "D4322"},
+      {"tag_name": "bearing.vibration_mm_s.alarm_H", "tag_id": "BC-501.bearing.vibration_mm_s.alarm_H", "channel": "alarms", "offset": 48, "valid_bit": 9, "type": "BOOL", "unit": "", "word_offset": 24, "address": "D4324"},
+      {"tag_name": "bearing.vibration_mm_s.alarm_HH", "tag_id": "BC-501.bearing.vibration_mm_s.alarm_HH", "channel": "alarms", "offset": 52, "valid_bit": 10, "type": "BOOL", "unit": "", "word_offset": 26, "address": "D4326"},
+      {"tag_name": "belt.speed_m_s", "tag_id": "BC-501.belt.speed_m_s", "channel": "measurements", "offset": 56, "valid_bit": 11, "type": "REAL", "unit": "m/s", "word_offset": 28, "address": "D4328"},
+      {"tag_name": "run_feedback", "tag_id": "BC-501.run_feedback", "channel": "measurements", "offset": 60, "valid_bit": 12, "type": "BOOL", "unit": "", "word_offset": 30, "address": "D4330"},
+      {"tag_name": "trip_feedback", "tag_id": "BC-501.trip_feedback", "channel": "measurements", "offset": 64, "valid_bit": 13, "type": "BOOL", "unit": "", "word_offset": 32, "address": "D4332"}
     ]},
-    {"db": 405, "device": "LD-501", "process": "Z04/L01", "size": 56, "start_register": 4400, "word_count": 28, "tags": [
-      {"tag_id": "LD-501.discharge.loaded_bags_count", "channel": "measurements", "offset": 12, "valid_bit": 0, "type": "REAL", "unit": "bao", "word_offset": 6, "address": "D4406"},
-      {"tag_id": "LD-501.bearing.temperature_c", "channel": "measurements", "offset": 16, "valid_bit": 1, "type": "REAL", "unit": "°C", "word_offset": 8, "address": "D4408"},
-      {"tag_id": "LD-501.bearing.temperature_c.alarm_H", "channel": "alarms", "offset": 20, "valid_bit": 2, "type": "BOOL", "unit": "", "word_offset": 10, "address": "D4410"},
-      {"tag_id": "LD-501.bearing.temperature_c.alarm_HH", "channel": "alarms", "offset": 24, "valid_bit": 3, "type": "BOOL", "unit": "", "word_offset": 12, "address": "D4412"},
-      {"tag_id": "LD-501.drive.current_a.alarm_H", "channel": "alarms", "offset": 28, "valid_bit": 4, "type": "BOOL", "unit": "", "word_offset": 14, "address": "D4414"},
-      {"tag_id": "LD-501.bearing.vibration_mm_s.alarm_H", "channel": "alarms", "offset": 32, "valid_bit": 5, "type": "BOOL", "unit": "", "word_offset": 16, "address": "D4416"},
-      {"tag_id": "LD-501.bearing.vibration_mm_s.alarm_HH", "channel": "alarms", "offset": 36, "valid_bit": 6, "type": "BOOL", "unit": "", "word_offset": 18, "address": "D4418"},
-      {"tag_id": "LD-501.drive.current_a", "channel": "measurements", "offset": 40, "valid_bit": 7, "type": "REAL", "unit": "A", "word_offset": 20, "address": "D4420"},
-      {"tag_id": "LD-501.bearing.vibration_mm_s", "channel": "measurements", "offset": 44, "valid_bit": 8, "type": "REAL", "unit": "mm/s", "word_offset": 22, "address": "D4422"},
-      {"tag_id": "LD-501.run_feedback", "channel": "measurements", "offset": 48, "valid_bit": 9, "type": "BOOL", "unit": "", "word_offset": 24, "address": "D4424"},
-      {"tag_id": "LD-501.trip_feedback", "channel": "measurements", "offset": 52, "valid_bit": 10, "type": "BOOL", "unit": "", "word_offset": 26, "address": "D4426"}
+    {"hierarchy": {"enterprise": "FactorixCement", "site": "HCM", "factory": "CementFactory02", "zone": "Z04", "line": "L01", "process": "P03", "machine": "LD-501"}, "db": 405, "device": "LD-501", "process": "Z04/L01", "size": 56, "start_register": 4400, "word_count": 28, "tags": [
+      {"tag_name": "discharge.loaded_bags_count", "tag_id": "LD-501.discharge.loaded_bags_count", "channel": "measurements", "offset": 12, "valid_bit": 0, "type": "REAL", "unit": "bao", "word_offset": 6, "address": "D4406"},
+      {"tag_name": "bearing.temperature_c", "tag_id": "LD-501.bearing.temperature_c", "channel": "measurements", "offset": 16, "valid_bit": 1, "type": "REAL", "unit": "°C", "word_offset": 8, "address": "D4408"},
+      {"tag_name": "bearing.temperature_c.alarm_H", "tag_id": "LD-501.bearing.temperature_c.alarm_H", "channel": "alarms", "offset": 20, "valid_bit": 2, "type": "BOOL", "unit": "", "word_offset": 10, "address": "D4410"},
+      {"tag_name": "bearing.temperature_c.alarm_HH", "tag_id": "LD-501.bearing.temperature_c.alarm_HH", "channel": "alarms", "offset": 24, "valid_bit": 3, "type": "BOOL", "unit": "", "word_offset": 12, "address": "D4412"},
+      {"tag_name": "drive.current_a.alarm_H", "tag_id": "LD-501.drive.current_a.alarm_H", "channel": "alarms", "offset": 28, "valid_bit": 4, "type": "BOOL", "unit": "", "word_offset": 14, "address": "D4414"},
+      {"tag_name": "bearing.vibration_mm_s.alarm_H", "tag_id": "LD-501.bearing.vibration_mm_s.alarm_H", "channel": "alarms", "offset": 32, "valid_bit": 5, "type": "BOOL", "unit": "", "word_offset": 16, "address": "D4416"},
+      {"tag_name": "bearing.vibration_mm_s.alarm_HH", "tag_id": "LD-501.bearing.vibration_mm_s.alarm_HH", "channel": "alarms", "offset": 36, "valid_bit": 6, "type": "BOOL", "unit": "", "word_offset": 18, "address": "D4418"},
+      {"tag_name": "drive.current_a", "tag_id": "LD-501.drive.current_a", "channel": "measurements", "offset": 40, "valid_bit": 7, "type": "REAL", "unit": "A", "word_offset": 20, "address": "D4420"},
+      {"tag_name": "bearing.vibration_mm_s", "tag_id": "LD-501.bearing.vibration_mm_s", "channel": "measurements", "offset": 44, "valid_bit": 8, "type": "REAL", "unit": "mm/s", "word_offset": 22, "address": "D4422"},
+      {"tag_name": "run_feedback", "tag_id": "LD-501.run_feedback", "channel": "measurements", "offset": 48, "valid_bit": 9, "type": "BOOL", "unit": "", "word_offset": 24, "address": "D4424"},
+      {"tag_name": "trip_feedback", "tag_id": "LD-501.trip_feedback", "channel": "measurements", "offset": 52, "valid_bit": 10, "type": "BOOL", "unit": "", "word_offset": 26, "address": "D4426"}
     ]},
-    {"db": 406, "device": "FD-502", "process": "Z04/L02", "size": 44, "start_register": 4500, "word_count": 22, "tags": [
-      {"tag_id": "FD-502.feeder_drive.current_a", "channel": "measurements", "offset": 12, "valid_bit": 0, "type": "REAL", "unit": "A", "word_offset": 6, "address": "D4506"},
-      {"tag_id": "FD-502.feeder_drive.current_a.alarm_H", "channel": "alarms", "offset": 16, "valid_bit": 1, "type": "BOOL", "unit": "", "word_offset": 8, "address": "D4508"},
-      {"tag_id": "FD-502.load_cell.signal_quality.alarm_BAD", "channel": "alarms", "offset": 20, "valid_bit": 2, "type": "BOOL", "unit": "", "word_offset": 10, "address": "D4510"},
-      {"tag_id": "FD-502.outlet_tph", "channel": "measurements", "offset": 24, "valid_bit": 3, "type": "REAL", "unit": "t/h", "word_offset": 12, "address": "D4512"},
-      {"tag_id": "FD-502.feeder_drive.speed_m_s", "channel": "measurements", "offset": 28, "valid_bit": 4, "type": "REAL", "unit": "m/s", "word_offset": 14, "address": "D4514"},
-      {"tag_id": "FD-502.load_cell.signal_quality", "channel": "measurements", "offset": 32, "valid_bit": 5, "type": "ENUM", "unit": "", "codes": {"GOOD": 1, "BAD": 2}, "word_offset": 16, "address": "D4516"},
-      {"tag_id": "FD-502.run_feedback", "channel": "measurements", "offset": 36, "valid_bit": 6, "type": "BOOL", "unit": "", "word_offset": 18, "address": "D4518"},
-      {"tag_id": "FD-502.trip_feedback", "channel": "measurements", "offset": 40, "valid_bit": 7, "type": "BOOL", "unit": "", "word_offset": 20, "address": "D4520"}
+    {"hierarchy": {"enterprise": "FactorixCement", "site": "HCM", "factory": "CementFactory02", "zone": "Z04", "line": "L02", "process": "P01", "machine": "FD-502"}, "db": 406, "device": "FD-502", "process": "Z04/L02", "size": 44, "start_register": 4500, "word_count": 22, "tags": [
+      {"tag_name": "feeder_drive.current_a", "tag_id": "FD-502.feeder_drive.current_a", "channel": "measurements", "offset": 12, "valid_bit": 0, "type": "REAL", "unit": "A", "word_offset": 6, "address": "D4506"},
+      {"tag_name": "feeder_drive.current_a.alarm_H", "tag_id": "FD-502.feeder_drive.current_a.alarm_H", "channel": "alarms", "offset": 16, "valid_bit": 1, "type": "BOOL", "unit": "", "word_offset": 8, "address": "D4508"},
+      {"tag_name": "load_cell.signal_quality.alarm_BAD", "tag_id": "FD-502.load_cell.signal_quality.alarm_BAD", "channel": "alarms", "offset": 20, "valid_bit": 2, "type": "BOOL", "unit": "", "word_offset": 10, "address": "D4510"},
+      {"tag_name": "outlet_tph", "tag_id": "FD-502.outlet_tph", "channel": "measurements", "offset": 24, "valid_bit": 3, "type": "REAL", "unit": "t/h", "word_offset": 12, "address": "D4512"},
+      {"tag_name": "feeder_drive.speed_m_s", "tag_id": "FD-502.feeder_drive.speed_m_s", "channel": "measurements", "offset": 28, "valid_bit": 4, "type": "REAL", "unit": "m/s", "word_offset": 14, "address": "D4514"},
+      {"tag_name": "load_cell.signal_quality", "tag_id": "FD-502.load_cell.signal_quality", "channel": "measurements", "offset": 32, "valid_bit": 5, "type": "ENUM", "unit": "", "codes": {"GOOD": 1, "BAD": 2}, "word_offset": 16, "address": "D4516"},
+      {"tag_name": "run_feedback", "tag_id": "FD-502.run_feedback", "channel": "measurements", "offset": 36, "valid_bit": 6, "type": "BOOL", "unit": "", "word_offset": 18, "address": "D4518"},
+      {"tag_name": "trip_feedback", "tag_id": "FD-502.trip_feedback", "channel": "measurements", "offset": 40, "valid_bit": 7, "type": "BOOL", "unit": "", "word_offset": 20, "address": "D4520"}
     ]},
-    {"db": 407, "device": "SP-502", "process": "Z04/L02", "size": 20, "start_register": 4600, "word_count": 10, "tags": [
-      {"tag_id": "SP-502.run_feedback", "channel": "measurements", "offset": 12, "valid_bit": 0, "type": "BOOL", "unit": "", "word_offset": 6, "address": "D4606"},
-      {"tag_id": "SP-502.trip_feedback", "channel": "measurements", "offset": 16, "valid_bit": 1, "type": "BOOL", "unit": "", "word_offset": 8, "address": "D4608"}
+    {"hierarchy": {"enterprise": "FactorixCement", "site": "HCM", "factory": "CementFactory02", "zone": "Z04", "line": "L02", "process": "P02", "machine": "SP-502"}, "db": 407, "device": "SP-502", "process": "Z04/L02", "size": 20, "start_register": 4600, "word_count": 10, "tags": [
+      {"tag_name": "run_feedback", "tag_id": "SP-502.run_feedback", "channel": "measurements", "offset": 12, "valid_bit": 0, "type": "BOOL", "unit": "", "word_offset": 6, "address": "D4606"},
+      {"tag_name": "trip_feedback", "tag_id": "SP-502.trip_feedback", "channel": "measurements", "offset": 16, "valid_bit": 1, "type": "BOOL", "unit": "", "word_offset": 8, "address": "D4608"}
     ]},
-    {"db": 408, "device": "WS-502", "process": "Z04/L02", "size": 36, "start_register": 4700, "word_count": 18, "tags": [
-      {"tag_id": "WS-502.load_cell.signal_quality.alarm_BAD", "channel": "alarms", "offset": 12, "valid_bit": 0, "type": "BOOL", "unit": "", "word_offset": 6, "address": "D4706"},
-      {"tag_id": "WS-502.truck_net_t.alarm_H", "channel": "alarms", "offset": 16, "valid_bit": 1, "type": "BOOL", "unit": "", "word_offset": 8, "address": "D4708"},
-      {"tag_id": "WS-502.truck_net_t.alarm_HH", "channel": "alarms", "offset": 20, "valid_bit": 2, "type": "BOOL", "unit": "", "word_offset": 10, "address": "D4710"},
-      {"tag_id": "WS-502.trip_feedback", "channel": "measurements", "offset": 24, "valid_bit": 3, "type": "BOOL", "unit": "", "word_offset": 12, "address": "D4712"},
-      {"tag_id": "WS-502.truck_net_t", "channel": "measurements", "offset": 28, "valid_bit": 4, "type": "REAL", "unit": "t", "word_offset": 14, "address": "D4714"},
-      {"tag_id": "WS-502.load_cell.signal_quality", "channel": "measurements", "offset": 32, "valid_bit": 5, "type": "ENUM", "unit": "", "codes": {"GOOD": 1, "BAD": 2}, "word_offset": 16, "address": "D4716"}
+    {"hierarchy": {"enterprise": "FactorixCement", "site": "HCM", "factory": "CementFactory02", "zone": "Z04", "line": "L02", "process": "P03", "machine": "WS-502"}, "db": 408, "device": "WS-502", "process": "Z04/L02", "size": 36, "start_register": 4700, "word_count": 18, "tags": [
+      {"tag_name": "load_cell.signal_quality.alarm_BAD", "tag_id": "WS-502.load_cell.signal_quality.alarm_BAD", "channel": "alarms", "offset": 12, "valid_bit": 0, "type": "BOOL", "unit": "", "word_offset": 6, "address": "D4706"},
+      {"tag_name": "truck_net_t.alarm_H", "tag_id": "WS-502.truck_net_t.alarm_H", "channel": "alarms", "offset": 16, "valid_bit": 1, "type": "BOOL", "unit": "", "word_offset": 8, "address": "D4708"},
+      {"tag_name": "truck_net_t.alarm_HH", "tag_id": "WS-502.truck_net_t.alarm_HH", "channel": "alarms", "offset": 20, "valid_bit": 2, "type": "BOOL", "unit": "", "word_offset": 10, "address": "D4710"},
+      {"tag_name": "trip_feedback", "tag_id": "WS-502.trip_feedback", "channel": "measurements", "offset": 24, "valid_bit": 3, "type": "BOOL", "unit": "", "word_offset": 12, "address": "D4712"},
+      {"tag_name": "truck_net_t", "tag_id": "WS-502.truck_net_t", "channel": "measurements", "offset": 28, "valid_bit": 4, "type": "REAL", "unit": "t", "word_offset": 14, "address": "D4714"},
+      {"tag_name": "load_cell.signal_quality", "tag_id": "WS-502.load_cell.signal_quality", "channel": "measurements", "offset": 32, "valid_bit": 5, "type": "ENUM", "unit": "", "codes": {"GOOD": 1, "BAD": 2}, "word_offset": 16, "address": "D4716"}
     ]}
   ]
 }
