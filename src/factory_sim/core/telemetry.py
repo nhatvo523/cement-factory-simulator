@@ -2,7 +2,7 @@
 
 from collections import deque
 from hashlib import sha256
-from math import expm1, fsum, prod, sqrt
+from math import expm1, fsum, isfinite, prod, sqrt
 from pathlib import Path
 from random import Random
 
@@ -291,6 +291,8 @@ def public_frames(frames, tags, plant, assets, ground_truth=False, signal_condit
             if enabled and "conditioning" in tag and tag["conditioning"]["kind"] != "counter":
                 value = conditioned_value(value, tag, instrument_state.setdefault(tag["tag_id"], {}),
                                           time_s, step_s, settings["seed"], settings["noise_enabled"])
+            if isinstance(value, float) and isfinite(value):
+                value = round(value, 4)
             readings.setdefault(tag["device_id"], {})[tag["tag_id"]] = value
         public = {"time_s": time_s, "measurements": readings}
         if enabled:

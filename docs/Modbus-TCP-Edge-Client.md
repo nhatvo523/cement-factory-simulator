@@ -1,5 +1,16 @@
 # Modbus TCP cho Edge
 
+## Kết nối từ máy khác trong LAN
+
+Trên máy chạy Docker, đặt `CEMENT_FACTORY_LAN_IP` thành IPv4 của card mạng LAN và chạy từ thư mục gốc simulator.
+
+```powershell
+$env:CEMENT_FACTORY_LAN_IP = '<IPv4 LAN của máy Docker>'
+docker compose -f compose.yaml -f compose.lan.yaml --profile demo-02 --profile modbus --profile modbus-demo-02 up -d --build modbus-tcp modbus-tcp-demo-02
+```
+
+Edge dùng IP đó với cổng TCP `1502` cho Demo 01 và `1503` cho Demo 02. Nếu đổi cổng host bằng `MODBUS_TCP_PORT` hoặc `MODBUS_TCP_DEMO02_PORT`, Edge dùng cổng tương ứng. Cho phép TCP inbound trên các cổng đó ở firewall máy Docker. Từ máy Edge Windows, kiểm tra từng cổng bằng `Test-NetConnection <IP_LAN> -Port 1502` hoặc `-Port 1503`.
+
 ## Demo 02 Zone 3 Line 1
 
 Chạy `docker compose --profile demo-02 --profile modbus-demo-02 up -d --build modbus-tcp-demo-02`. Đọc tại `127.0.0.1:1503`, Unit ID `1`, FC04. Container lấy live telemetry từ simulator Demo 02.

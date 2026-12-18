@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="240" viewBox="0 0 160 240" fill="none" stroke="#111B37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Tower structural frame -->
+  <rect x="6" y="10" width="148" height="220" rx="6" fill="rgba(248,250,252,0.7)" stroke="#CBD5E1" stroke-dasharray="4 5" stroke-width="1.4"/>
+  <!-- Counter-current hot gas riser ducts (C1 -> C2 -> C3 -> C4 -> top-left gas exit) -->
+  <polyline points="42,238 42,196 92,196" stroke="#0284C7" stroke-width="2.2"/>
+  <polyline points="116,178 116,144 68,144" stroke="#0284C7" stroke-width="2.2"/>
+  <polyline points="42,126 42,92 92,92" stroke="#0284C7" stroke-width="2.2"/>
+  <polyline points="116,74 116,40 68,40" stroke="#0284C7" stroke-width="2.2"/>
+  <line x1="42" y1="22" x2="42" y2="2" stroke="#0284C7" stroke-width="2.4"/>
+  <polyline points="37,10 42,3 47,10" stroke="#0284C7" stroke-width="1.8"/>
+  <!-- Raw meal feed & diplegs (top-right meal in -> C4 -> C3 -> C2 -> C1 -> bottom-right meal out) -->
+  <polyline points="116,2 116,32 68,32" stroke="#D97706" stroke-width="2.2"/>
+  <polyline points="42,66 42,84 92,84" stroke="#D97706" stroke-width="2.2"/>
+  <polyline points="116,118 116,136 68,136" stroke="#D97706" stroke-width="2.2"/>
+  <polyline points="42,170 42,188 92,188" stroke="#D97706" stroke-width="2.2"/>
+  <line x1="116" y1="222" x2="116" y2="238" stroke="#D97706" stroke-width="2.4"/>
+  <polyline points="111,230 116,237 121,230" stroke="#D97706" stroke-width="1.8"/>
+  <!-- 4 ISO X2618 Cyclone Vessels (C4 top-left, C3 mid-top-right, C2 mid-bot-left, C1 bot-right) -->
+
+    <polygon points="23,24 61,24 61,44 42,66 23,44" fill="#F9FAFD" stroke="#111B37" stroke-width="2.2"/>
+    <line x1="23" y1="44" x2="61" y2="44" stroke="#94A3B8" stroke-width="1.2"/>
+    <path d="M33 34 C52 36 52 46 35 50" stroke="#2A82E7" stroke-width="1.8"/>
+    <circle cx="35" cy="50" r="2" fill="#2A82E7" stroke="none"/>
+
+    <polygon points="97,76 135,76 135,96 116,118 97,96" fill="#F9FAFD" stroke="#111B37" stroke-width="2.2"/>
+    <line x1="97" y1="96" x2="135" y2="96" stroke="#94A3B8" stroke-width="1.2"/>
+    <path d="M107 86 C126 88 126 98 109 102" stroke="#2A82E7" stroke-width="1.8"/>
+    <circle cx="109" cy="102" r="2" fill="#2A82E7" stroke="none"/>
+
+    <polygon points="23,128 61,128 61,148 42,170 23,148" fill="#F9FAFD" stroke="#111B37" stroke-width="2.2"/>
+    <line x1="23" y1="148" x2="61" y2="148" stroke="#94A3B8" stroke-width="1.2"/>
+    <path d="M33 138 C52 140 52 150 35 154" stroke="#2A82E7" stroke-width="1.8"/>
+    <circle cx="35" cy="154" r="2" fill="#2A82E7" stroke="none"/>
+
+    <polygon points="97,180 135,180 135,200 116,222 97,200" fill="#F9FAFD" stroke="#111B37" stroke-width="2.2"/>
+    <line x1="97" y1="200" x2="135" y2="200" stroke="#94A3B8" stroke-width="1.2"/>
+    <path d="M107 190 C126 192 126 202 109 206" stroke="#2A82E7" stroke-width="1.8"/>
+    <circle cx="109" cy="206" r="2" fill="#2A82E7" stroke="none"/>
+
+</svg>

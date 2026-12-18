@@ -9,14 +9,19 @@ from threading import Event, Lock, Thread
 
 from virtual_plc.codec import HEADER_SIZE, decode_request, encode_response, frame_size
 from virtual_plc.commands import EndCode
+from virtual_plc.profiles import PROFILES
 
 from .live_snapshot import load_mapping, poll_snapshots
 
 
 LOG = logging.getLogger(__name__)
 REGISTER_STRIDE = 100
+READ_CPU_MODEL = 0x0101
 READ_WORDS = 0x0401
 D_DEVICE = 0xA8
+Q_PROFILE = PROFILES["Q"]
+# Space-pad the 16-byte model name so both pymcprotocol and strip()-based SLMP clients parse it cleanly.
+CPU_MODEL_PAYLOAD = Q_PROFILE.cpu_name.encode("ascii").ljust(16) + struct.pack("<H", Q_PROFILE.cpu_code)
 
 
 def load_register_mapping(path):
@@ -92,6 +97,12 @@ class MitsubishiHandler(StreamRequestHandler):
             return
 
     def respond(self, request):
+        if request.command == READ_CPU_MODEL:
+            if request.subcommand != 0:
+                return EndCode.UNSUPPORTED_COMMAND, b""
+            if request.data:
+                return EndCode.DATA_LENGTH_MISMATCH, b""
+            return EndCode.OK, CPU_MODEL_PAYLOAD
         if request.command != READ_WORDS or request.subcommand != 0:
             return EndCode.UNSUPPORTED_COMMAND, b""
         if len(request.data) != 6:

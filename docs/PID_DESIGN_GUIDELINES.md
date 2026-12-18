@@ -90,6 +90,9 @@ Với cân băng, tải dọc băng (kg/m), trọng lượng/lực, khối lư�
 ## 5. Đường nối và bố cục
 
 - **Minimal Orthogonal Routing.** Ưu tiên một đoạn ngang hoặc đứng, sau đó là một hoặc hai góc gấp. Căn chỉ thị với điểm đo và bỏ các đoạn trung gian dư thừa. Khi cần thêm góc để tới đúng điểm neo, tránh giao cắt hoặc chừa chỗ cho nhãn và giá trị, ưu tiên tính chính xác kỹ thuật.
+- **Distinct Functional Symbols.** Thiết bị cùng họ có thể dùng chung thân. Dùng nét bổ sung có căn cứ để nhận ra sự khác nhau về chức năng đã mô hình hóa. WF-201 dùng thân 3821 với dấu đoạn cân và khối load cell theo quy ước dự án, phân loại ADAPTED. BC-101 dùng hình băng tải 3821 đã duyệt.
+- **Accurate Port and Arrow Alignment.** Đầu route trùng với port sau khi áp dụng scale, rotate và translate. Đoạn cuối tiếp cận từ phía ngoài theo hướng của port. Marker căn theo tiếp tuyến đoạn cuối và chừa khoảng hở theo độ dày viền equipment, trong khi đường công nghệ vẫn chạm port. Kiểm tra cả viền bình thường và khi có alarm hoặc trip.
+- **Single Source of Symbol Geometry.** Explorer và Symbol Gallery dùng cùng SVG trong `PidSymbols.js`. Khai báo thuộc tính nét và fill đặc thù trong fragment khi thuộc tính kế thừa có thể làm thay đổi cách đọc hình. Gallery dùng vector tham chiếu riêng cho phần so sánh và dùng chính fragment đã duyệt cho hình sử dụng.
 - **Consistent Auxiliary Symbol Size.** Motor, vòng đo và các symbol phụ trợ cùng loại dùng kích thước hiển thị thống nhất trên sheet, độc lập với tỷ lệ equipment chính. Khi đổi kích thước, tính lại điểm nối và khoảng cách nhãn, giữ hình học cơ sở.
 
 Bảng sau là quy ước **PROJECT-SPECIFIC**. Explorer dùng các biến màu CSS và hiện có khí/nhiệt/hồi lưu nét đứt. Bảng chốt mặc định cho thiết kế mới. Khi chuyển một sheet cũ, phải cập nhật cả route, marker và legend tương ứng trong cùng thay đổi.

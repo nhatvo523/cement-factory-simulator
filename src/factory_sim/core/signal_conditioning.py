@@ -71,7 +71,7 @@ def conditioned_value(raw, tag, state, time_s, step_s, seed, noise_enabled):
                 state["rng"] = Random(int.from_bytes(digest, "big"))
             value += state["rng"].uniform(-1, 1) * (high - low) * cfg["noise_pct_of_span"] / 100
         value = min(high, max(low, value))
-        value = min(high, max(low, low + round((value - low) / resolution) * resolution))
+        value = round(min(high, max(low, low + round((value - low) / resolution) * resolution)), 4)
     state["published"] = value
     return value
 

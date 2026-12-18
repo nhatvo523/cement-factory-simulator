@@ -2,7 +2,7 @@
 <html lang="vi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>P&amp;ID Symbol Gallery · Z01–L01</title>
+<title>P&amp;ID Symbol Gallery · Cement Factory Simulator</title>
 <style>
   :root{color-scheme:dark;--bg:#11161c;--panel:#151d25;--edge:#344351;--text:#e7eef6;--muted:#b3c3d4;--flow:#efb972;--signal:#83baff}
   *{box-sizing:border-box}
@@ -14,8 +14,13 @@
   label{display:inline-flex;align-items:center;gap:8px;margin-top:12px}
   article{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.48fr);gap:20px;padding:16px 0;border-top:1px solid var(--edge)}
   .compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .compare-proposals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reference-crop{object-fit:contain;background:#eee}
+  .sheet-preview{margin-top:8px;grid-column:1/-1}
+  .sheet-preview svg{display:block;max-width:100%;height:auto}
   figure{min-width:0}figcaption{margin-bottom:5px;color:var(--muted);font-size:13px}
   .drawing{display:block;width:100%;height:134px;background:radial-gradient(#2b3947 1px,transparent 1px) 0 0/14px 14px,var(--panel);border:1px solid var(--edge);border-radius:5px}
+  #Z02-L01-cyclonePreheater .compare > figure > .drawing{height:clamp(170px,23vw,250px)}
   .geometry{fill:none;stroke:#d7e4ef;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .reference-geometry{stroke-width:1.417}
   .geometry text{fill:var(--text);stroke:none;text-anchor:middle;font:600 15px Consolas,monospace}
@@ -29,11 +34,16 @@
 </style>
 <main>
   <header>
-    <h1>Symbol Gallery · Z01–L01</h1>
+    <h1>Symbol Gallery · Cement Factory Simulator</h1>
     <p>Tài liệu tra cứu hình học cho các Line tiếp theo. Mỗi dòng đặt hình Explorer trước chuẩn hóa, hình từ nguồn tham chiếu và SVG đã duyệt cho Z01–L01 cạnh nhau.</p>
     <nav aria-label="Mục lục">
       <a href="#equipment">Thiết bị</a><a href="#instrumentation">Đo lường và kết nối</a>
-      <a href="#mapping">Mapping model</a><a href="#audit">Rà soát Explorer</a><a href="#sources">Căn cứ</a>
+      <a href="#mapping">Mapping model</a><a href="#raw-milling">Z01–L02 · Đã duyệt</a>
+      <a href="#kiln-line">Z02–L01 · Đã duyệt</a>
+      <a href="#cement-mill-a">Z03–L01 · Đã duyệt</a>
+      <a href="#bag-packing">Z04–L01 · Đã duyệt</a>
+      <a href="#bulk-loading">Z04–L02 · Đã duyệt</a>
+      <a href="#audit">Rà soát Explorer</a><a href="#sources">Căn cứ</a>
     </nav>
     <label><input type="checkbox" id="port-toggle"> Hiện điểm nối trên hình đề xuất</label>
   </header>
@@ -48,6 +58,23 @@
       <tbody id="mapping-rows"></tbody>
     </table>
   </div>
+  <h2 id="raw-milling">Z01–L02 · Raw Milling</h2>
+  <p>Hình học cơ sở đã duyệt cho Z01–L02. Hình tham chiếu trích vector từ bản vẽ lại BK-2020-04-PID-1, CC BY-SA 4.0. Tọa độ được tịnh tiến và làm tròn; tỷ lệ thân giữ nguyên. Nét mảnh ngoài thân trong cột tham chiếu là vị trí nối ưu tiên của nguồn.</p>
+  <p>Các port trên hình đề xuất theo model simulator. Tái sử dụng motor C0082, trục, vòng đo hiện trường, chỉ thị Explorer và connector của L01 ở cùng kích thước hiển thị cho từng loại.</p>
+  <div id="raw-milling-rows"></div>
+  <h2 id="kiln-line">Z02–L01 · Kiln Line</h2>
+  <p>Hình học Z02–L01 đã duyệt. Port liệu và khí theo plant. Port nhiệt biểu diễn trao đổi năng lượng; các neo level, drive và readout dành cho chức năng đo hoặc truyền động.</p>
+  <p>Dùng lại motor C0082, trục, vòng đo hiện trường, chỉ thị Explorer, chỉ thị damper và connector từ Z01. Giữ kích thước phụ trợ độc lập với scale equipment. Đối chiếu quy ước vòng đo và chỉ thị với <a href="https://www.isa.org/getmedia/e122051e-8c8c-48be-97ef-5d344c585771/Chapter7_ControlLoop-1.pdf#page=19">ISA, hình 7-11</a>.</p>
+  <div id="kiln-line-rows"></div>
+  <h2 id="cement-mill-a">Z03–L01 · Cement Mill A</h2>
+  <p>Bộ ký hiệu đã duyệt cho Cement Mill A. Hình học tham chiếu lấy từ bản vẽ lại BK-2020-04-PID-1 (CC BY-SA 4.0). Các điểm nối màu cam là tọa độ local; neo truyền động và chỉ thị phục vụ bản vẽ.</p>
+  <div id="cement-mill-a-rows"></div>
+  <h2 id="bag-packing">Z04–L01 · Bag Packing</h2>
+  <p>Bộ ký hiệu đã duyệt. FD-501 nhận xi măng bột từ ô A của SL-401; từ PK-501 trở đi tuyến biểu diễn xi măng bao. Hai dấu hình bao trong X8146 là chi tiết quy ước của ký hiệu, không quy định số vòi nạp.</p>
+  <div id="bag-packing-rows"></div>
+  <h2 id="bulk-loading">Z04–L02 · Bulk Loading</h2>
+  <p>Bộ ký hiệu đã duyệt cho tuyến xuất xi măng rời từ ngăn B của SL-401. <code>FD-502</code> dùng lại <code>beltWeighFeeder</code>; <code>SP-502</code> và <code>WS-502</code> được duyệt ở mức <b>PROJECT-SPECIFIC</b>. <code>WS-502</code> biểu diễn cầu cân xe bồn tại điểm kết thúc tuyến xuất, không phải thiết bị vận chuyển xi măng.</p>
+  <div id="bulk-loading-rows"></div>
   <h2 id="audit">Rà soát hình Explorer trước chuẩn hóa</h2>
   <p><code>pidShapes</code> giữ hình equipment. <code>linePidSheets</code> đặt model, tỷ lệ và điểm đầu/cuối của từng đường trong <code>routes</code>. <code>pidSheetSvg</code> dựng ký hiệu, connector và trip. <code>mountPidPoints</code> dựng vòng đo. <code>pidLegendDrawing</code> có hình mẫu riêng. Các vị trí nối dưới đây được đọc từ route trong từng sheet.</p>
   <div class="table-scroll">
@@ -124,7 +151,8 @@ const sources = {
   motor: ['Bản vẽ lại, trang 5 · nhóm 20 · C0082', 'https://upload.wikimedia.org/wikipedia/commons/f/f4/ISO_10628-2_2012_Symbols.pdf#page=5'],
   shaft: ['WEG, bản vẽ kích thước motor, hình chiếu trục', 'https://static.weg.net/medias/documents/h37/h7d/ZCW_10003466506_en.pdf#page=1'],
   isa: ['ISA, Control Loop Foundation, hình 7-9 và 7-11', 'https://www.isa.org/getmedia/e122051e-8c8c-48be-97ef-5d344c585771/Chapter7_Control#page=17'],
-  connector: ['ISO 10628-1:2014, phạm vi trình bày sơ đồ', 'https://www.iso.org/standard/51840.html']
+  connector: ['ISO 10628-1:2014, phạm vi trình bày sơ đồ', 'https://www.iso.org/standard/51840.html'],
+  spoutRef: ['Chưa có ký hiệu vòi xuất bột rời trong BK-2020-04-PID-1 (ISO 10628-2, trang 5 · nhóm 18); đối chiếu pictogram Explorer', 'https://upload.wikimedia.org/wikipedia/commons/f/f4/ISO_10628-2_2012_Symbols.pdf#page=5']
 };
 const equipment = [
   ['Rotor crusher','rotorCrusher','crusher','CR-101','rotor_crusher_v1','ADAPTED',['crusherIso'],'X8085 gồm thân vát và hai nét đứng. Dùng ký hiệu máy đập chung vì model chưa xác nhận cơ cấu búa, va đập hay hàm. Cấp và xả nối trực tiếp vào thân.',null,null,null,'X8085'],
@@ -149,17 +177,127 @@ const instruments = [
 
 const isaReference = {
   fieldInstrument: {viewBox:[-35,-35,70,70], svg:'<circle r="26"/>'},
-  explorerIndicator: {viewBox:[-35,-35,70,70], svg:'<rect x="-26" y="-26" width="52" height="52"/><circle r="26"/><path d="M-26 0H26"/>'}
+  explorerIndicator: {viewBox:[-35,-35,70,70], svg:'<rect x="-26" y="-26" width="52" height="52"/><circle r="26"/><path d="M-26 0H26"/>'},
+  explorerSpout: {viewBox:[10,4,80,80], svg:'<path d="M40 12h20l-4 14 7 24H37l7-24zM20 65h61v10H20z"/><path d="M42 27h16m-17 7h18m-20 8h22" stroke-width="1"/><circle cx="50" cy="56" r="3" fill="currentColor" stroke="none"/>'}
 };
 
-function drawing(shape, code, loop, kind) {
+const cementMillA = [
+  ['WF-401A · Cân cấp liệu băng', 'beltWeighFeeder', 'belt_weigh_feeder_v1 / weigh_feeder', '3821', 5, 'nhóm 18', 'REUSE',
+    'Kế thừa WF-201. Dấu cân biểu diễn load_cell; drive nối feeder_drive. Catalog công bố chất lượng load cell và tốc độ băng.'],
+  ['CM-401A · Máy nghiền xi măng', 'finishMill', 'closed_circuit_finish_mill_v1 / finish_drive', 'X8086', 4, 'nhóm 11', 'ADAPTED',
+    'Giữ nguyên thân nghiền tổng quát X8086 vì model chưa xác định cơ cấu nghiền. Chuyển hai neo liệu sang hai sườn, khí vào đỉnh và hồi liệu vào đáy. Neo drive dành cho truyền động.'],
+  ['SP-401A · Phân ly rotor', 'rotorSeparator', 'rotor_separator_v1 / air_separator', 'X8081', 3, 'nhóm 8', 'REUSE',
+    'Kế thừa SP-201. Hai neo phía trên dành cho liệu vào và sản phẩm mịn; đáy là coarse_out; drive nối separator_drive.'],
+  ['FN-401A · Quạt nghiền', 'processFan', 'monitored_process_fan_v1 / raw_mill_fan', 'X8164', 4, 'nhóm 17', 'REUSE',
+    'Kế thừa FN-201. air_out nối CM-401A.air_in; drive nối fan_drive. Neo damperIndicator dành cho chỉ thị; chỉ có một port khí được mô hình hóa.'],
+  ['FN-401A · Chỉ thị damper', 'damperIndicator', 'raw_mill_fan.damper', 'X8075Form2', 6, 'nhóm 21', 'REUSE',
+    'Kế thừa chỉ thị độ mở của FN-201. Vị trí ký hiệu là vị trí đọc dữ liệu; damper không có port ống riêng.'],
+  ['Truyền động · Motor M', 'electricMotor', 'feeder_drive / drive / separator_drive / fan_drive', 'C0082', 5, 'nhóm 20', 'REUSE',
+    'Dùng C0082 từ Z01–L01. Giữ cùng kích thước cho tất cả motor; không suy diễn vị trí lắp hoặc thêm hộp số.'],
+  ['Trục truyền động', 'mechanicalDrive', 'Neo drive → motor', null, null, null, 'REUSE',
+    'Nét liền mảnh theo quy ước dự án, nối neo truyền động của thiết bị với motor.', 'shaft'],
+  ['Chỉ thị vận hành', 'explorerIndicator', 'Telemetry catalog → chỉ thị Explorer', null, null, null, 'REUSE',
+    'Kế thừa chỉ thị theo quy ước ANSI/ISA-5.1 của dự án. Giá trị mô hình hoặc kênh lab không hàm ý có transmitter ngoài hiện trường.', 'isa'],
+  ['Đầu nối liên Zone', 'offPage', 'SL-302 → WF-401A / SP-401A → SL-401.inlet_a', null, null, null, 'REUSE',
+    'Kế thừa connector của Z01–L01 cho hai ranh giới của Line. Mã thiết bị hoặc cổng đích được ghi trên connector.', 'connector']
+];
+
+const bagPacking = [
+  ['FD-501 · Cân cấp xi măng', 'beltWeighFeeder', 'belt_weigh_feeder_v1 / weigh_feeder', '3821', 5, 'nhóm 18', 'REUSE',
+    'Kế thừa cân cấp liệu của Z01–L02. Neo loadCell dành cho số đo lưu lượng và chất lượng; drive ứng với feeder_drive.'],
+  ['PK-501 · Máy đóng bao quay', 'rotaryBagPacker', 'rotary_bag_packer_v1 / bag_packer.filling_head', 'X8146', 5, 'nhóm 18', 'ADAPTED',
+    'Chuyển vector X8146 của bản vẽ lại BK-2020-04-PID-1 (CC BY-SA 4.0), giữ tỷ lệ thân và các nét bên trong. Cổng trên nhận bột, cổng dưới chuyển bao. Số vòi, cảm biến cân độc lập và truyền động riêng chưa được xác nhận trong component model.'],
+  ['BC-501 · Băng tải bao', 'beltConveyor', 'bag_conveyor_v1 / bag_conveyor.belt', '3821', 5, 'nhóm 18', 'REUSE',
+    'Kế thừa băng tải BC-101, dùng các neo liệu và drive. Bộ đếm cuối băng lấy dữ liệu trễ từ packer, không cần thêm ký hiệu đầu đo quang.'],
+  ['LD-501 · Trạm xếp bao', 'bagLoadingStation', 'truck_bag_loader_v1 / finish_drive', '3871', 5, 'nhóm 18', 'PROJECT-SPECIFIC',
+    '3871 biểu diễn xe công nghiệp và chỉ dùng để đối chiếu. Hình đề xuất dùng bao và mũi tên bàn giao để biểu diễn trạm xếp trừu tượng. Neo drive cho truyền động; outlet là ranh giới xuất bao, không hàm ý có cân xe hoặc xe riêng trong model.'],
+  ['Truyền động · Motor M', 'electricMotor', 'feeder_drive / finish_drive.drive', 'C0082', 5, 'nhóm 20', 'REUSE',
+    'Dùng motor đã duyệt, cùng kích thước hiển thị cho FD-501 và LD-501.'],
+  ['Trục truyền động', 'mechanicalDrive', 'Neo drive → motor', null, null, null, 'REUSE',
+    'Dùng nét liền để nối motor với neo drive đã xác nhận.', 'shaft'],
+  ['Chỉ thị vận hành', 'explorerIndicator', 'Telemetry catalog → chỉ thị Explorer', null, null, null, 'REUSE',
+    'Kế thừa quy ước ISA-5.1 của dự án cho khối lượng bao, lưu lượng, tốc độ và bộ đếm.', 'isa'],
+  ['Đầu nối ranh giới', 'offPage', 'SL-401.outlet_a / đầu ra LD-501', null, null, null, 'REUSE',
+    'Đầu vào ghi rõ ô A của silo dùng chung; đầu ra ghi xi măng bao tại ranh giới nhà máy.', 'connector']
+];
+
+const bulkLoading = [
+  ['FD-502 · Cân cấp xi măng rời', 'beltWeighFeeder', 'belt_weigh_feeder_v1 / weigh_feeder', '3821', 5, 'nhóm 18', 'REUSE',
+    'Kế thừa cân cấp liệu đã duyệt của Z01–L02 và Z04–L01. Neo loadCell dành cho lưu lượng FD-502.outlet_tph và chất lượng tín hiệu; neo drive nối feeder_drive.'],
+  ['SP-502 · Vòi xuất xi măng rời', 'bulkLoadingSpout', 'bulk_loading_spout_v1 / bulk_spout', 'explorerSpout', null, null, 'PROJECT-SPECIFIC',
+    'ISO 10628-2 (BK-2020-04-PID-1) không có ký hiệu chuyên biệt cho vòi xuất bột rời dạng ống lồng (X8143 là tay nạp lỏng/khí). Hình đề xuất giản lược từ cấu tạo cổ nối trên, thân ống lồng 3 nếp gấp và phễu chụp nạp kèm mũi tên hướng dòng xuống. Không gắn neo motor hay công tắc vị trí vì model chỉ có loading_spout.unavailable.', 'spoutRef'],
+  ['WS-502 · Hệ thống cân xe', 'truckScale', 'truck_scale_v1 / truck_scale', '3871', 5, 'nhóm 18', 'PROJECT-SPECIFIC',
+    'Hình cầu cân được xây dựng riêng dựa trên nhiều tham chiếu: đối chiếu xe công nghiệp 3871, bổ sung thân xe bồn giản lược nhận liệu từ đỉnh, dầm cầu cân và khối load_cell theo quy ước beltWeighFeeder. Biểu diễn trạm cân tại điểm kết thúc tuyến nạp (28 t / 33,6 t và đổi xe 120 s), không phải thiết bị vận chuyển xi măng. Neo loadCell dành cho WS-502.truck_net_t.'],
+  ['Truyền động · Motor M', 'electricMotor', 'FD-502.feeder_drive', 'C0082', 5, 'nhóm 20', 'REUSE',
+    'Dùng motor đã duyệt cho FD-502, giữ cùng kích thước phụ trợ. SP-502 và WS-502 không có motor được mô hình hóa riêng.'],
+  ['Trục truyền động', 'mechanicalDrive', 'FD-502.drive → motor', null, null, null, 'REUSE',
+    'Nét liền mảnh theo quy ước dự án, nối neo truyền động của FD-502 với motor.', 'shaft'],
+  ['Chỉ thị vận hành', 'explorerIndicator', 'Telemetry catalog → chỉ thị Explorer', null, null, null, 'REUSE',
+    'Kế thừa chỉ thị ISA-5.1 của dự án cho mức ngăn B (LI), lưu lượng cân cấp (FI) và khối lượng hàng trên xe (WI).', 'isa'],
+  ['Đầu nối ranh giới', 'offPage', 'SL-401.outlet_b / đầu ra xuất rời', null, null, null, 'REUSE',
+    'Đầu vào ghi rõ ngăn B của SL-401; đầu ra ghi Xi măng rời tại ranh giới bàn giao xe bồn của nhà máy.', 'connector']
+];
+
+const rawMilling = [
+  ['WF-201 · Cân cấp liệu băng', 'beltWeighFeeder', 'belt_weigh_feeder_v1', '3821', 5, 'nhóm 18', 'ADAPTED',
+    'Giữ thân băng 3821. Dấu ngoặc nhận diện đoạn cân; khối chữ nhật bên dưới biểu diễn load cell đã mô hình hóa. Hai nét bổ sung là quy ước chức năng của dự án. Neo loadCell ở đáy khối dẫn tới chỉ thị lưu lượng FI.'],
+  ['RM-201 · Máy nghiền liệu đứng', 'verticalRawMill', 'vertical_raw_mill_v1', 'X8086', 4, 'nhóm 11', 'ADAPTED',
+    'Dùng máy nghiền tổng quát X8086 với hai nét chéo ở góc trên. X8053 chỉ máy nghiền kiểu roller quay ngang. inlet nhận liệu mới, outlet sang SP-201, recycle_in nhận liệu thô và air_in nhận khí FN-201. heat_in là neo truyền nhiệt từ PH-301, không phải một đầu ống khí nóng vật lý.'],
+  ['SP-201 · Máy phân ly rotor', 'rotorSeparator', 'rotor_separator_v1', 'X8081', 3, 'nhóm 8', 'ADAPTED',
+    'Dùng thân phân ly tổng quát X8081 và giữ dấu phân dòng của nguồn. Hai cổng bên cho liệu vào và bột mịn, cổng đáy cho liệu thô hồi lưu. Dùng nhãn rotor theo model; X2618 biểu diễn phân ly cyclone.'],
+  ['FN-201 · Quạt công nghệ', 'processFan', 'monitored_process_fan_v1', 'X8164', 4, 'nhóm 17', 'ADAPTED',
+    'Dùng hình quạt tổng quát X8164. air_out là port khí duy nhất của model. Drive đặt phía trên; damperIndicator là neo hiển thị trạng thái component, không phải port công nghệ.'],
+  ['FN-201 · Chỉ thị độ mở damper', 'damperIndicator', 'monitored_process_fan_v1 / damper', 'X8075Form2', 6, 'nhóm 21', 'ADAPTED',
+    'Mượn khung, cánh chéo và tâm xoay từ X8075 dạng 2 (van bướm) để nhận diện chức năng tiết lưu. Bỏ dấu nối ống, chỉ giữ neo indication cho phản hồi độ mở. Vị trí lắp và kiểu cánh của damper chưa xác định. Bypass của thermal coupling là logic riêng.']
+];
+
+const kilnLine = [
+  ['SL-301 / SL-302 · Silo', 'bulkSilo', 'feed_bin_v1', 'X2062', 1, 'nhóm 1', 'ADAPTED',
+    'Dùng thân chứa kín đáy côn để nhận ra chức năng silo và phân biệt với phễu BN-101. Hai silo cùng model, dùng cùng hình với nhãn và nguồn mức riêng. Hình mái là quy ước biểu diễn silo, không xác nhận thiết kế cơ khí.'],
+  ['KF-301 · Cân cấp lò', 'beltWeighFeeder', 'belt_weigh_feeder_v1', '3821', 5, 'nhóm 18', 'ADAPTED',
+    'Tái sử dụng hình WF-201 vì hai thiết bị cùng model cân băng. Dấu đoạn cân và khối load cell dùng chung.'],
+  ['PH-301 · Cụm cyclone tiền gia nhiệt', 'cyclonePreheater', 'cyclone_preheater_v1', 'X2618', 3, 'nhóm 8', 'ADAPTED',
+    'Bốn symbol X2618 riêng, cùng cỡ, xếp so le từ C4 trên cùng đến C1 dưới cùng theo catalog. Liệu (cam) rơi vào riser của tầng thấp hơn; khí (xanh xám) đi lên từ tầng dưới; nét sáng nằm ngang đưa hỗn hợp vào cyclone. Hai nét gạch biên nhóm bốn tầng thành một Equipment PH-301. Neo truyền nhiệt nằm ở chân riser C1 và đầu khí thoát C4. Các nhánh công nghệ nội bộ minh họa nguyên lý theo UNIDO.'],
+  ['PC-301 · Buồng tiền nung', 'precalciner', 'precalciner_v1', 'X8106', 2, 'nhóm 4', 'ADAPTED',
+    'Giữ hình buồng đốt và dấu đốt bên trong. Hai port vật liệu và neo chỉ thị burner. Không có port cấp nhiên liệu hoặc khí ba trong plant.'],
+  ['KL-301 · Lò quay', 'rotaryKiln', 'rotary_kiln_v1', 'X8106', 2, 'nhóm 4', 'PROJECT-SPECIFIC',
+    'Dùng thân lò dài theo sơ đồ công nghệ clinker của UNIDO. Dấu đốt giản lược từ X8106 tại đầu clinker; dải truyền động biểu diễn vị trí neo drive, không quy định cơ cấu truyền động thực tế. Đầu liệu trái/phải, hai neo nhiệt trên thân, drive và chỉ thị burner ở dưới.'],
+  ['CL-301 · Làm nguội ghi', 'grateCooler', 'grate_cooler_v1', 'X8060', 5, 'nhóm 18', 'PROJECT-SPECIFIC',
+    'X8060 là băng vận chuyển tổng quát, dùng để đối chiếu chức năng vận chuyển. Hình dự án thêm dấu ghi và mũi tên khí nội bộ biểu diễn quạt làm mát trong model. Chỉ có port liệu, neo nhiệt và neo drive.'],
+  ['CF-301 · Quạt hút lò', 'kilnDraftFan', 'induced_draft_fan_v1', 'X8164', 4, 'nhóm 17', 'ADAPTED',
+    'Tái sử dụng chính hình quạt X8164 của FN-201. Khác biệt nằm ở hai port khí của model CF-301. Plant có kết nối vào từ PH-301, chưa khai báo đích đầu xả. Damper vẫn là neo chỉ thị.']
+];
+
+// Previous proposals are retained only for comparison in the Gallery.
+const kilnRevisions = {
+  cyclonePreheater: {
+    previous: {viewBox:[-48,-35,96,103],svg:isoSymbolGeometry.X2618},
+    source: ['UNIDO · Hình 2.2.5, trích cụm tiền gia nhiệt',
+      'https://downloads.unido.org/ot/48/40/4840769/15001-20000_18339.pdf#page=55'],
+    image: 'data:image/jpeg;base64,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',
+    scale: 1,
+    portUse: 'inlet · bột liệu; outlet · liệu đã gia nhiệt; gas_out · đến CF-301; kiln_heat_in · neo truyền nhiệt KL-301 tại chân riser C1; exhaust_heat_out · neo truyền nhiệt đến RM-201 tại đầu khí thoát C4, chung tọa độ với gas_out.'
+  },
+  rotaryKiln: {
+    previous: {viewBox:[-63,-47,126,94],svg:'<g transform="rotate(-90)">'+isoSymbolGeometry.X8044+
+      '</g><path d="M16 12L24 0 32 12M20 12L24 6 28 12" fill="none"/>'},
+    source: ['UNIDO · Hình 3, trích lò quay (4) và đốt chính (5)',
+      'https://downloads.unido.org/ot/48/40/4840134/10001-15000_14861.pdf#page=21'],
+    image: 'data:image/jpeg;base64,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',
+    scale: 1,
+    portUse: 'inlet · từ PC-301; outlet · đến CL-301; exhaust_heat_out · nhiệt đến PH-301; heat_in · nhiệt từ CL-301; drive · neo motor; burnerReadout · neo chỉ thị nhiên liệu tính toán.'
+  }
+};
+
+function drawing(shape, code, loop, kind, size) {
   const showPorts = kind === 'proposed';
   const boxed = shape === pidSymbolLibrary.explorerIndicator || shape === legacy.display;
   const lines = code ? '<text y="'+(loop ? -8 : 5)+'">'+code+'</text>' : '';
   const number = loop ? '<text y="'+(boxed ? 17 : 15)+'">'+loop+'</text>' : '';
   const ports = showPorts ? '<g class="ports" hidden>'+Object.entries(shape.ports).map(([name,[x,y]])=>
     '<circle cx="'+x+'" cy="'+y+'" r="3.5"><title>'+name+'</title></circle>').join('')+'</g>' : '';
-  return '<svg class="drawing" viewBox="'+shape.viewBox.join(' ')+'" role="img" aria-label="'+kind+' symbol">'+
+  const dimensions = size ? ' width="'+size*shape.viewBox[2]+'" height="'+size*shape.viewBox[3]+'"' : ' class="drawing"';
+  return '<svg'+dimensions+' viewBox="'+shape.viewBox.join(' ')+'" role="img" aria-label="'+kind+' symbol">'+
     '<g class="geometry'+(kind==='reference'?' reference-geometry':'')+'">'+shape.svg+lines+number+'</g>'+ports+'</svg>';
 }
 
@@ -183,8 +321,52 @@ function renderRow([name,key,old,assets,model,basis,refs,reason,code,loop,oldCod
 
 document.querySelector('#equipment-rows').innerHTML = equipment.map(renderRow).join('');
 document.querySelector('#instrumentation-rows').innerHTML = instruments.map(renderRow).join('');
-document.querySelector('#mapping-rows').innerHTML = equipment.map(([,key,,asset,model])=>
-  '<tr><td><code>'+model+'</code></td><td>'+asset+'</td><td><a href="#'+key+'"><code>'+key+'</code></a></td></tr>').join('');
+function renderProposal([name,key,model,ref,page,group,basis,reason,sourceKey], section) {
+  const shape = pidSymbolLibrary[key];
+  const code = ref === 'X8075Form2' ? 'X8075 · dạng 2' : ref;
+  const ports = Object.entries(shape.ports).map(([label,xy])=>label+' ('+xy.join(', ')+')').join(' · ');
+  const prefix = {kiln:'Z02-L01-',cement:'Z03-L01-',packing:'Z04-L01-',bulk:'Z04-L02-'}[section] || '';
+  const id = prefix+key;
+  const caption = section==='raw' && key==='beltWeighFeeder'?'Cập nhật dấu cân':'Đã duyệt';
+  const revision = section==='kiln' ? kilnRevisions[key] : null;
+  const referenceShape = pidIsoReferences[ref] || isaReference[ref] || isaReference[key];
+  const refCaption = ref==='explorerSpout' ? 'Tham chiếu · Pictogram Explorer' : 'Tham chiếu · '+(code || 'ISA-5.1');
+  const reference = revision
+    ? '<figure><figcaption>Tham chiếu · '+revision.source[0].split(',')[0]+'</figcaption><img class="drawing reference-crop" src="'+revision.image+
+      '" alt="'+revision.source[0]+'"></figure>'
+    : referenceShape ? '<figure><figcaption>'+refCaption+'</figcaption>'+
+      drawing(referenceShape,null,null,'reference')+'</figure>' : '';
+  const previous = revision ? '<figure><figcaption>'+(key==='cyclonePreheater'?'Cơ sở · X2618':'Trước chỉnh sửa')+
+    '</figcaption>'+drawing(revision.previous,null,null,'previous')+'</figure>' : '';
+  const preview = revision ? '<figure class="sheet-preview"><figcaption>Tỷ lệ dự kiến trên P&amp;ID · '+revision.scale+
+    ' px/đơn vị ở mức 100%</figcaption>'+drawing(shape,null,null,'proposed',revision.scale)+'</figure>' : '';
+  return '<article id="'+id+'"><div><h3>'+name+'</h3><p><code>'+model+' → '+key+
+    '</code></p><div class="compare'+(revision?'':' compare-proposals')+'">'+previous+reference+
+    '<figure><figcaption>'+caption+'</figcaption>'+drawing(shape,null,null,'proposed')+'</figure>'+preview+
+    '</div></div><div><span class="basis">'+basis+'</span><p>'+reason+
+    '</p><p class="port-list">'+ports+'</p>'+(revision?'<p class="port-list">'+revision.portUse+'</p>':'')+
+    (shape.stages?'<p class="port-list">Neo chỉ thị EST bên phải tháp, tính trong hệ tọa độ local. Mỗi nhóm dùng hậu tố <code>.gas_temperature_c</code> (°C) và <code>.gauge_pressure_pa</code> (Pa).</p>'+
+      '<ul class="port-list">'+shape.stages.map(({id,tagGroup,readout})=>'<li>'+id+' · <code>PH-301.'+tagGroup+
+      '</code> ('+readout.join(', ')+')</li>').join('')+'</ul>':'')+
+    '<p class="reference">'+(sourceKey ? '<a href="'+sources[sourceKey][1]+'">'+sources[sourceKey][0]+'</a>' :
+    '<a href="https://upload.wikimedia.org/wikipedia/commons/f/f4/ISO_10628-2_2012_Symbols.pdf#page='+
+    page+'">Bản vẽ lại, trang '+page+' · '+group+' · '+code+'</a>')+
+    (revision?' · <a href="'+revision.source[1]+'">'+revision.source[0]+'</a>':'')+'</p></div></article>';
+}
+document.querySelector('#raw-milling-rows').innerHTML = rawMilling.map(row=>renderProposal(row,'raw')).join('');
+document.querySelector('#kiln-line-rows').innerHTML = kilnLine.map(row=>renderProposal(row,'kiln')).join('');
+document.querySelector('#cement-mill-a-rows').innerHTML = cementMillA.map(row=>renderProposal(row,'cement')).join('');
+document.querySelector('#bag-packing-rows').innerHTML = bagPacking.map(row=>renderProposal(row,'packing')).join('');
+document.querySelector('#bulk-loading-rows').innerHTML = bulkLoading.map(row=>renderProposal(row,'bulk')).join('');
+document.querySelector('#mapping-rows').innerHTML = [
+  ...equipment.map(([,key,,asset,model])=>[key,asset,model,key]),
+  ...rawMilling.map(([asset,key,model])=>[key,asset,model,key]),
+  ...kilnLine.map(([asset,key,model])=>[key,asset,model,'Z02-L01-'+key]),
+  ...cementMillA.map(([asset,key,model])=>[key,asset,model,'Z03-L01-'+key]),
+  ...bagPacking.map(([asset,key,model])=>[key,asset,model,'Z04-L01-'+key]),
+  ...bulkLoading.map(([asset,key,model])=>[key,asset,model,'Z04-L02-'+key])
+].map(([key,asset,model,id])=>
+  '<tr><td><code>'+model+'</code></td><td>'+asset+'</td><td><a href="#'+id+'"><code>'+key+'</code></a></td></tr>').join('');
 document.querySelector('#port-toggle').addEventListener('change', event=>{
   document.querySelectorAll('.ports').forEach(group=>group.toggleAttribute('hidden', !event.target.checked));
 });

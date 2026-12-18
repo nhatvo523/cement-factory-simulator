@@ -17,6 +17,12 @@ services:
   s7comm-demo-02:
     ports:
       - "${CEMENT_FACTORY_LAN_IP}:${S7COMM_DEMO02_PORT:-1103}:1102"
+  modbus-tcp:
+    ports:
+      - "${CEMENT_FACTORY_LAN_IP}:${MODBUS_TCP_PORT:-1502}:1502"
+  modbus-tcp-demo-02:
+    ports:
+      - "${CEMENT_FACTORY_LAN_IP}:${MODBUS_TCP_DEMO02_PORT:-1503}:1502"
   mc-zone2:
     ports:
       - "${CEMENT_FACTORY_LAN_IP}:${MC_ZONE2_PORT:-1504}:5000"

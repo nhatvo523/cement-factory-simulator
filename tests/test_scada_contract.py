@@ -80,7 +80,11 @@ class ScadaContractTest(unittest.TestCase):
                 event_frame = truth["frames"][10]
                 diagnostics = event_frame["ground_truth"]
                 self.assertEqual(operation["frames"][10]["measurements"]["RM-201"]["RM-201.fresh_inlet_tph"],
-                                 diagnostics["equipment"]["drying_mill"]["fresh_inlet_tph"])
+                                 round(diagnostics["equipment"]["drying_mill"]["fresh_inlet_tph"], 4))
+                for device_tags in operation["frames"][10]["measurements"].values():
+                    for val in device_tags.values():
+                        if isinstance(val, float):
+                            self.assertEqual(val, round(val, 4))
                 self.assertEqual(diagnostics["events"][0]["target"], "kiln_id_fan.fan_drive.trip")
                 self.assertTrue(diagnostics["equipment"]["kiln_id_fan"]["trip_reason"])
                 self.assertNotIn("ground_truth", operation["frames"][10])

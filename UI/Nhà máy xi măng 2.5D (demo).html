@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nhà máy xi măng 2.5D (demo)</title>
+<meta name="claude:search" content="Sơ đồ 2.5D isometric tổng thể một nhà máy xi măng gồm bốn zone. Người xem thấy dòng vật liệu chuyển động và bấm vào thiết bị để xem tên. Đây là bản demo bố cục, không có dữ liệu thật.">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#e6ebee;--ink:#1d2a33;--z1:#b08a4f;--z2:#c2563a;--z3:#3f7f93;--z4:#5d7f4a;--off:#aab4ba;--flow:#1d2a33;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151c21;--ink:#e3eaee;--off:#56636b;--flow:#f1d27a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#151c21;--ink:#e3eaee;--off:#56636b;--flow:#f1d27a;color-scheme:dark}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif}
+h1{font-size:20px;margin:0 0 4px}p{margin:4px 0}
+.w{overflow-x:auto}svg{width:100%;min-width:860px;display:block}
+text{fill:var(--ink);font-size:12px;text-anchor:middle}.zn{font-size:15px;font-weight:600}
+.e{cursor:pointer}.e:hover,.e:focus{filter:brightness(1.2);outline:none}
+.f{fill:none;stroke:var(--flow);stroke-width:2.5;stroke-dasharray:7 7;animation:m 1s linear infinite}
+@keyframes m{to{stroke-dashoffset:-14}}
+@media(prefers-reduced-motion:reduce){.f{animation:none}}
+</style></head><body>
+<h1>Nhà máy xi măng, sơ đồ tổng thể</h1>
+<p id="info" aria-live="polite">Bấm vào thiết bị để xem tên. Khối xám nét đứt là hạng mục chưa mô phỏng. Bản demo, không có dữ liệu thật.</p>
+<div class="w"><svg id="s" viewBox="0 0 1300 900" role="img" aria-label="Sơ đồ 2.5D nhà máy xi măng"></svg></div>
+<script>
+const s=document.getElementById('s');
+function el(t,a,p=s){const n=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)n.setAttribute(k,a[k]);p.appendChild(n);return n}
+function txt(x,y,t,c,p){el('text',{x,y,class:c||''},p).textContent=t}
+function face(g,d,c,o){el('path',{d,fill:c},g);if(o)el('path',{d,fill:'#000',opacity:o},g)}
+function box(g,x,y,w,h,c){const r=w/2,q=Math.min(w/4,14);face(g,`M${x-r} ${y}l${r} ${q}v${-h}l${-r} ${-q}z`,c,.15);face(g,`M${x+r} ${y}l${-r} ${q}v${-h}l${r} ${-q}z`,c,.32);face(g,`M${x-r} ${y-h}l${r} ${-q}l${r} ${q}l${-r} ${q}z`,c)}
+function cyl(g,x,y,w,h,c){const r=w/2,q=w/4;face(g,`M${x-r} ${y-h}v${h}a${r} ${q} 0 0 0 ${w} 0v${-h}z`,c,.2);el('ellipse',{cx:x,cy:y-h,rx:r,ry:q,fill:c},g)}
+const D={
+ box,cyl,
+ pile(g,x,y,w,h,c){face(g,`M${x-w/2} ${y}L${x} ${y-h}L${x+w/2} ${y}a${w/2} ${w/5} 0 0 1 ${-w} 0`,c,.1)},
+ mill(g,x,y,w,h,c){const r=h/2,a=x-w/2,b=x+w/2;box(g,x-w/3,y,14,8,c);box(g,x+w/3,y,14,8,c);face(g,`M${a} ${y-h-6}H${b}v${h}H${a}z`,c,.18);el('ellipse',{cx:a,cy:y-6-r,rx:r/2,ry:r,fill:c},g);el('ellipse',{cx:b,cy:y-6-r,rx:r/2,ry:r,fill:c},g);for(const k of[-.2,.2])face(g,`M${x+k*w-4} ${y-h-6}h8v${h}h-8z`,c,.35)},
+ fan(g,x,y,w,h,c){box(g,x,y,w,8,c);el('circle',{cx:x,cy:y-8-w/2,r:w/2,fill:c},g);for(const d of[`M${-w/2+3} 0h${w-6}`,`M0 ${-w/2+3}v${w-6}`])el('path',{d,transform:`translate(${x} ${y-8-w/2})`,stroke:'var(--bg)','stroke-width':3},g)},
+ tower(g,x,y,w,h,c){box(g,x,y,w,h,c);for(let i=0;i<4;i++){const cx=x+(i%2?14:-14),t=y-h+14+i*34;face(g,`M${cx-13} ${t}h26v10l-10 18h-6l-10 -18z`,'var(--bg)')}},
+ belt(g,x,y,w,h,c){for(let i=0;i<=4;i++)el('circle',{cx:x-w/2+i*w/4,cy:y,r:5,fill:c},g);face(g,`M${x-w/2} ${y-11}h${w}v6h${-w}z`,c,.25)}
+};
+function item(id,name,k,x,y,w,h,c,ly){
+ const off=c=='off',g=el('g',{class:'e',tabindex:0});c=`var(--${c})`;D[k](g,x,y,w,h,c);
+ if(off)for(const n of g.querySelectorAll('*')){n.setAttribute('stroke','var(--ink)');n.setAttribute('stroke-dasharray','3 3');n.setAttribute('opacity',.6)}
+ txt(x,ly||y+30,id,'',g);
+ g.onclick=g.onfocus=()=>document.getElementById('info').textContent=id+': '+name+(off?' (chưa mô phỏng)':'')}
+const F=d=>el('path',{d,class:'f'}),Z=(y,t)=>{const e=el('text',{x:10,y,class:'zn'});e.textContent=t;e.style.textAnchor='start'};
+Z(30,'Z01: Đập và nghiền liệu');Z(270,'Z02: Lò nung');Z(510,'Z03: Nghiền xi măng');Z(720,'Z04: Đóng bao và xuất hàng');
+F('M60 180H1180V330H1100');F('M1130 330L1010 280L920 345L880 385L640 425L450 430H190V545');F('M190 560H230V540H760L850 570H1070');F('M190 560L230 620H760L850 570');F('M1070 570H1220V800H330');F('M1220 800V870H330');
+/* Z01 */
+item('Mỏ đá','Mỏ đá vôi và đất sét','pile',55,185,80,55,'off');
+item('Xe ben','Vận chuyển từ mỏ','box',140,185,40,24,'off');
+item('CR-101','Máy đập','box',220,185,56,48,'z1');
+item('BC-101','Băng tải đá','belt',305,185,70,0,'z1');
+item('ST-101','Kho đống đá đã đập','pile',400,185,90,58,'z1');
+item('RC-101','Máy thu hồi','box',485,185,40,28,'z1');
+item('BN-101','Bin cấp liệu','cyl',550,180,36,60,'z1');
+item('Phụ gia liệu','Cát silic, quặng sắt','cyl',550,90,30,35,'off',118);
+item('WF-201','Cân cấp liệu','belt',620,185,46,0,'z1');
+item('RM-201','Máy nghiền liệu','cyl',710,180,72,62,'z1');
+item('SP-201','Phân ly liệu','cyl',710,95,36,30,'z1',52);
+item('FN-201','Quạt máy nghiền','fan',800,185,34,0,'z1');
+item('Lọc bụi liệu','Lọc bụi máy nghiền liệu','box',880,185,50,55,'off');
+item('Gầu nâng','Gầu nâng lên silo bột liệu','box',970,185,16,130,'off');
+item('SL-301','Silo bột liệu','cyl',1060,180,60,115,'z1');
+/* Z02 */
+item('KF-301','Cấp liệu lò','belt',1130,345,56,0,'z2');
+item('Ống khói','Ống khói','cyl',60,400,18,110,'off');
+item('Lọc bụi lò','Lọc bụi khí thải lò','box',140,400,54,50,'off');
+item('Quạt ID','Quạt hút khí lò','fan',230,400,36,0,'off');
+item('PH-301','Tháp tiền nhiệt','tower',1010,430,70,160,'z2',460);
+item('PC-301','Buồng phân hủy đá vôi','cyl',920,420,34,75,'z2',460);
+el('path',{d:'M880 385L640 425',stroke:'var(--z2)','stroke-width':30,'stroke-linecap':'round'});
+item('KL-301','Lò quay','box',760,432,24,14,'z2',462);
+item('Vòi đốt','Vòi đốt lò','box',605,440,30,14,'off',470);
+item('Than nghiền','Kho và nghiền than','cyl',540,440,36,55,'off',470);
+item('CL-301','Làm nguội clinker','box',450,440,80,32,'z2',470);
+item('CF-301','Quạt làm nguội','fan',360,440,36,0,'z2',470);
+item('SL-302','Silo clinker','cyl',190,560,70,90,'z2',600);
+/* Z03 */
+item('Thạch cao','Kho thạch cao','pile',310,480,60,35,'off',505);
+item('Phụ gia xi','Phụ gia nghiền xi','pile',400,480,60,35,'off',505);
+for(const[n,y]of[['A',560],['B',660]]){
+ item('WF-401'+n,'Cân cấp dây '+n,'belt',380,y-10,56,0,'z3',y+15);
+ item('CM-401'+n,'Máy nghiền bi dây '+n,'mill',520,y,130,40,'z3',y+28);
+ item('SP-401'+n,'Phân ly dây '+n,'cyl',680,y-5,38,45,'z3',y+25);
+ item('FN-401'+n,'Quạt dây '+n,'fan',770,y,32,0,'z3',y+25)}
+item('Gầu xi măng','Gầu nâng lên silo xi măng','box',930,610,16,120,'off',640);
+item('SL-401 A','Silo xi măng ngăn A','cyl',1020,610,56,105,'z3',640);
+item('SL-401 B','Silo xi măng ngăn B','cyl',1100,630,56,105,'z3',660);
+/* Z04 */
+item('FD-501','Cấp liệu đóng bao','box',1110,800,36,24,'z4',825);
+item('PK-501','Máy đóng bao','box',950,800,70,48,'z4',830);
+item('BC-501','Băng tải bao','belt',780,805,130,0,'z4',828);
+item('LD-501','Xếp bao lên xe','box',590,800,80,36,'z4',830);
+item('FD-502','Cấp liệu xi rời','box',1000,875,36,20,'z4',898);
+item('SP-502','Vòi xuất xi rời','cyl',600,875,32,30,'z4',898);
+item('WS-502','Cân xe bồn','box',440,875,90,12,'z4',898);
+</script></body></html>

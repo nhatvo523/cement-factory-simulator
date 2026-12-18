@@ -187,12 +187,17 @@ class ExplorerHandler(BaseHTTPRequestHandler):
         if url.path in PAGES:
             path, content_type = PAGES[url.path]
             self.send_content(200, (ROOT / path).read_bytes(), content_type)
-        elif url.path == "/api/pid/line-1":
+        elif url.path in ("/api/pid/line-1", "/api/pid/Z02-L01"):
             try:
                 plant, assets = load_plant(CONFIGS / "model_types", ROOT / DEFAULT_PLANT_PATH)
+                silo_assets = (
+                    (("SL-301", "product_silo"), ("SL-302", "clinker_silo"))
+                    if url.path == "/api/pid/Z02-L01"
+                    else (("ST-101", "stockpile"), ("BN-101", "feed_bin"))
+                )
                 capacities = {
                     tag: assets[asset]["parameters"]["capacity_t"]
-                    for tag, asset in (("ST-101", "stockpile"), ("BN-101", "feed_bin"))
+                    for tag, asset in silo_assets
                     if "capacity_t" in assets.get(asset, {}).get("parameters", {})
                 }
                 self.send_json(200, {"plant_id": plant["id"], "capacities_t": capacities})

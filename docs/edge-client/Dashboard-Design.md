@@ -2,13 +2,15 @@
 
 Đề xuất một dashboard một trang để người vận hành nhìn nhanh dòng sản xuất, tồn kho đệm và sự cố đang ảnh hưởng tới nhà máy. Dùng cùng mẫu cho Demo 01 và Demo 02, mỗi bản gắn cố định datasource TDengine của nhà máy tương ứng. Tiêu đề hiển thị rõ tên nhà máy. Schema và quy tắc chất lượng nằm trong [thiết kế TDengine](Factory-TDengine-Design.md).
 
-## Dashboard hiện tại
+## Dashboard tham chiếu trên máy chạy Grafana local
 
 [Cement Factory · Tổng quan vận hành nhà máy](http://127.0.0.1:3000/d/cement-factory-live/cement-factory-c2b7-tong-quan-van-hanh-nha-may?from=now-15m&to=now&timezone=browser&refresh=1s) có UID `cement-factory-live`, dùng cửa sổ 15 phút gần nhất, múi giờ trình duyệt và refresh 1 giây. Theo [JSON provision của simulator](../../docker/telemetry/dashboards/cement.json), dashboard có 16 Stat, 2 Time series và 1 Table.
 
 - Hàng đầu dùng Stat cho số thiết bị đang chạy, trip và cảnh báo, xuất hàng ước tính và xuất rời hiện tại.
 - Bốn Zone và các giá trị tức thời như cân băng, cấp lò, mức clinker, mức ô A/B, tuyến bao và khối lượng trên cân xe cũng dùng Stat.
 - Hai Time series theo dõi lưu lượng qua các công đoạn và mức tồn tại các điểm đệm. Table liệt kê cảnh báo và trip đang hoạt động.
+
+URL loopback trên dùng tại máy có Grafana local. Hai Factory trên VPS cung cấp nguồn dữ liệu. Agent phía Edge dùng URL Grafana và datasource TDengine của môi trường Edge khi triển khai mẫu này. Xem [endpoint nguồn trên VPS](VPS-Factory-Endpoints.md).
 
 Các trend và bảng cảnh báo đã phù hợp với mục đích của chúng. Phần cần cải thiện là dãy Stat cho Zone, mức silo và trạng thái thiết bị. Những giá trị này dễ đọc hơn khi panel cho thấy quan hệ giữa công đoạn, ngưỡng đầy/cạn hoặc thời lượng chạy/dừng.
 

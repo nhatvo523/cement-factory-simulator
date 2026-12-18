@@ -24,8 +24,32 @@ class LineOnePidTest(unittest.TestCase):
     def section(self, sheet, name):
         return sheet.split(f"    {name}:[", 1)[1].split("\n    ],", 1)[0]
 
-    def test_line_one_is_the_only_registered_pid_sheet(self):
-        self.assertEqual(self.sheet_ids, ["Z01-L01"])
+    def test_registered_pid_sheets_are_keyed_by_zone_and_line(self):
+        self.assertEqual(self.sheet_ids, ["Z01-L01", "Z01-L02", "Z02-L01", "Z03-L01", "Z04-L01", "Z04-L02"])
+
+    def test_bulk_loading_sheet_instruments_layout_and_boundary(self):
+        html = (ROOT / "UI/Explorer.html").read_text(encoding="utf-8")
+        data = html.split("const linePidSheets = {", 1)[1].split("\n};", 1)[0]
+        bulk = re.search(r"^  'Z04-L02':\{\n(.*?)^  \},", data, re.MULTILINE | re.DOTALL)[1]
+        points = self.section(bulk, "points")
+        bindings = re.findall(r"\{code:'([^']+)'[^\n]+\btag:'([^']+)'", points)
+        self.assertEqual(bindings, [
+            ("LI-5061", "SL-401.cell_B.measured_level_fraction"),
+            ("FI-5071", "FD-502.outlet_tph"),
+            ("SI-5072", "FD-502.feeder_drive.speed_m_s"),
+            ("WI-5091", "WS-502.truck_net_t"),
+        ])
+        for _, tag in bindings:
+            self.assertIn(tag, self.catalog)
+        equipment = self.section(bulk, "equipment")
+        symbols = re.findall(r"^      \['([^']+)','([^']+)'", equipment, re.MULTILINE)
+        self.assertEqual(symbols, [
+            ("FD-502", "beltWeighFeeder"), ("FD-502-M1", "electricMotor"),
+            ("SP-502", "bulkLoadingSpout"), ("WS-502", "truckScale"),
+        ])
+        routes = self.section(bulk, "routes")
+        self.assertIn("['material','M731.85 221.6V317',true]", routes)
+        self.assertIn("['boundary','M809.4 350H980',true]", routes)
 
     def test_line_instruments_use_catalog_and_levels_are_already_percent(self):
         points = self.section(self.line, "points")
@@ -61,13 +85,15 @@ class LineOnePidTest(unittest.TestCase):
         self.assertNotIn("L1-34", self.line)
 
     def test_capacity_metadata_uses_selected_plant(self):
-        for filename, expected in (
-            ("bulk_material_line.json", {"ST-101": 240, "BN-101": 40}),
-            ("bulk_material_line_x120.json", {"ST-101": 288, "BN-101": 48}),
+        for filename, path, expected in (
+            ("bulk_material_line.json", "/api/pid/line-1", {"ST-101": 240, "BN-101": 40}),
+            ("bulk_material_line_x120.json", "/api/pid/line-1", {"ST-101": 288, "BN-101": 48}),
+            ("bulk_material_line.json", "/api/pid/Z02-L01", {"SL-301": 55, "SL-302": 450}),
+            ("bulk_material_line_x120.json", "/api/pid/Z02-L01", {"SL-301": 66, "SL-302": 540}),
         ):
-            with self.subTest(plant=filename), patch.object(server, "DEFAULT_PLANT_PATH", Path("configs/plants") / filename):
+            with self.subTest(plant=filename, endpoint=path), patch.object(server, "DEFAULT_PLANT_PATH", Path("configs/plants") / filename):
                 handler = server.ExplorerHandler.__new__(server.ExplorerHandler)
-                handler.path = "/api/pid/line-1"
+                handler.path = path
                 handler.send_json = lambda status, payload: self.assertEqual(
                     (status, payload["capacities_t"]), (200, expected)
                 )
