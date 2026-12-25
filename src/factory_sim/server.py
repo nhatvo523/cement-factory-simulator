@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from collections import OrderedDict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -47,6 +48,14 @@ CONFIGS = ROOT / "configs"
 PAGES = {
     "/": ("UI/Explorer.html", "text/html; charset=utf-8"),
     "/UI/Explorer.html": ("UI/Explorer.html", "text/html; charset=utf-8"),
+    "/digital-twin-3d": ("UI/DigitalTwin3D.html", "text/html; charset=utf-8"),
+    "/UI/DigitalTwin3D.html": ("UI/DigitalTwin3D.html", "text/html; charset=utf-8"),
+    "/digital-twin-3d-z02": ("UI/DigitalTwin3D.html", "text/html; charset=utf-8"),
+    "/UI/DigitalTwin3D_Z02.html": ("UI/DigitalTwin3D.html", "text/html; charset=utf-8"),
+    "/UI/vendor/three.min.js": ("UI/vendor/three.min.js", "text/javascript; charset=utf-8"),
+    "/UI/vendor/OrbitControls.js": ("UI/vendor/OrbitControls.js", "text/javascript; charset=utf-8"),
+    "/vendor/three.min.js": ("UI/vendor/three.min.js", "text/javascript; charset=utf-8"),
+    "/vendor/OrbitControls.js": ("UI/vendor/OrbitControls.js", "text/javascript; charset=utf-8"),
     "/PidSymbols.js": ("UI/PidSymbols.js", "text/javascript; charset=utf-8"),
     "/UI/PidSymbols.js": ("UI/PidSymbols.js", "text/javascript; charset=utf-8"),
     "/Specification.md": ("Specification.md", "text/plain; charset=utf-8"),
@@ -186,6 +195,10 @@ class ExplorerHandler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if url.path in PAGES:
             path, content_type = PAGES[url.path]
+            if url.path == "/":
+                default_page = os.environ.get("CEMENT_FACTORY_DEFAULT_PAGE")
+                if default_page == "UI/DigitalTwin3D.html":
+                    path = default_page
             self.send_content(200, (ROOT / path).read_bytes(), content_type)
         elif url.path in ("/api/pid/line-1", "/api/pid/Z02-L01"):
             try:

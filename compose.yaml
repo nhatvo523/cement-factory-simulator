@@ -23,6 +23,19 @@ services:
     volumes:
       - cement-factory-runs-02:/app/runs
 
+  digital-twin-3d:
+    build: *demo-build
+    image: cement-factory-demo
+    container_name: cement-factory-digital-twin-3d
+    profiles: ["digital-twin-3d"]
+    environment:
+      CEMENT_FACTORY_DEFAULT_PAGE: UI/DigitalTwin3D.html
+    ports:
+      - "127.0.0.1:${DIGITAL_TWIN_3D_PORT:-8002}:8000"
+    volumes:
+      - cement-factory-runs:/app/runs
+    restart: unless-stopped
+
   test:
     build:
       context: .

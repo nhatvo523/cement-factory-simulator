@@ -83,7 +83,7 @@
       "id": "crusher",
       "model_type": "rotor_crusher_v1",
       "parameters": {
-        "capacity_tph": 120,
+        "capacity_tph": 128,
         "motor_current_a": 174,
         "motor_temperature_c": 72,
         "motor_trip_c": 110,
@@ -99,7 +99,7 @@
       "parameters": {
         "capacity_t": 4.2,
         "initial_t": 2,
-        "rated_flow_tph": 120,
+        "rated_flow_tph": 128,
         "belt_speed_m_s": 1.8,
         "trip_delay_s": 15,
         "initial_moisture_fraction": 0.05
@@ -136,7 +136,7 @@
       "parameters": {
         "capacity_t": 48,
         "initial_t": 10.8,
-        "outlet_capacity_tph": 120,
+        "outlet_capacity_tph": 126,
         "initial_moisture_fraction": 0.05
       }
     },
@@ -254,17 +254,17 @@
       "model_type": "feed_bin_v1",
       "parameters": {"capacity_t": 540, "initial_t": 90, "initial_moisture_fraction": 0, "outlet_capacity_tph": 108}
     },
-    {"id": "WF-401A", "model_type": "belt_weigh_feeder_v1", "parameters": {"capacity_tph": 43.2, "belt_speed_m_s": 0.65}},
+    {"id": "WF-401A", "model_type": "belt_weigh_feeder_v1", "parameters": {"capacity_tph": 40.8, "belt_speed_m_s": 0.65}},
     {"id": "CM-401A", "model_type": "closed_circuit_finish_mill_v1", "parameters": {"capacity_tph": 81.6, "motor_current_a": 198, "reference_airflow_m3_s": 66}},
     {"id": "SP-401A", "model_type": "rotor_separator_v1", "parameters": {"capacity_tph": 81.6, "fines_fraction": 0.58, "rotor_speed_rpm": 880}},
     {"id": "FN-401A", "model_type": "monitored_process_fan_v1", "parameters": {"airflow_m3_s": 66, "fan_speed_rpm": 980, "bearing_temperature_c": 52, "bearing_trip_c": 85}},
-    {"id": "WF-401B", "model_type": "belt_weigh_feeder_v1", "parameters": {"capacity_tph": 42, "belt_speed_m_s": 0.65}},
+    {"id": "WF-401B", "model_type": "belt_weigh_feeder_v1", "parameters": {"capacity_tph": 40.291131521, "belt_speed_m_s": 0.65}},
     {"id": "CM-401B", "model_type": "closed_circuit_finish_mill_v1", "parameters": {"capacity_tph": 81.6, "motor_current_a": 198, "reference_airflow_m3_s": 63.59999999999999}},
     {"id": "SP-401B", "model_type": "rotor_separator_v1", "parameters": {"capacity_tph": 81.6, "fines_fraction": 0.56, "rotor_speed_rpm": 880}},
     {"id": "FN-401B", "model_type": "monitored_process_fan_v1", "parameters": {"airflow_m3_s": 63.59999999999999, "fan_speed_rpm": 980, "bearing_temperature_c": 52, "bearing_trip_c": 85}},
     {"id": "SL-401", "model_type": "compartment_silo_v1", "parameters": {}},
     {"id": "FD-501", "model_type": "belt_weigh_feeder_v1", "parameters": {"capacity_tph": 40.8, "belt_speed_m_s": 0.4}},
-    {"id": "FD-502", "model_type": "belt_weigh_feeder_v1", "parameters": {"capacity_tph": 39.6, "belt_speed_m_s": 0.4}},
+    {"id": "FD-502", "model_type": "belt_weigh_feeder_v1", "parameters": {"capacity_tph": 41.976, "belt_speed_m_s": 0.4}},
     {"id": "PK-501", "model_type": "rotary_bag_packer_v1", "parameters": {"capacity_tph": 45.6, "bag_mass_kg": 50}},
     {"id": "BC-501", "model_type": "bag_conveyor_v1", "parameters": {"capacity_tph": 48, "belt_speed_m_s": 0.75}},
     {"id": "LD-501", "model_type": "truck_bag_loader_v1", "parameters": {"capacity_tph": 45.6, "motor_current_a": 28.8}},

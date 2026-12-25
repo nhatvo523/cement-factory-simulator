@@ -65,3 +65,32 @@ class SiloLevelBalanceTest(unittest.TestCase):
                 self.assertEqual(rates[1][1], 0)
                 self.assertGreater(rates[1][0], 0)
         self.assertEqual(shipping_b, {False, True})
+
+    def test_x120_long_run_mass_balance_keeps_silos_stable(self):
+        plant, assets = load_plant(CONFIGS / "model_types", CONFIGS / "plants/bulk_material_line_x120.json")
+        scenario = load_scenario(CONFIGS / "scenarios/baseline.json", assets)
+
+        gen_60 = simulate({**plant, "step_s": 60}, assets, scenario, [])
+        for _ in range(72 * 60):
+            frame_60 = next(gen_60)
+        eq_60 = frame_60["equipment"]
+        self.assertLess(abs(frame_60["balance"]["dry_residual_t"]), 1e-8)
+        self.assertLess(abs(frame_60["balance"]["water_residual_t"]), 1e-8)
+        self.assertTrue(0.15 <= eq_60["stockpile"]["level_fraction"] <= 0.25)
+        self.assertTrue(0.18 <= eq_60["feed_bin"]["level_fraction"] <= 0.28)
+        self.assertTrue(0.60 <= eq_60["product_silo"]["level_fraction"] <= 0.67)
+        self.assertTrue(0.14 <= eq_60["clinker_silo"]["level_fraction"] <= 0.20)
+        self.assertTrue(0.25 <= eq_60["SL-401"]["grades"]["A"] / 108 <= 0.31)
+
+        gen_1 = simulate({**plant, "step_s": 1}, assets, scenario, [])
+        for _ in range(5 * 3600):
+            frame_1 = next(gen_1)
+        eq_1 = frame_1["equipment"]
+        self.assertLess(abs(frame_1["balance"]["dry_residual_t"]), 1e-8)
+        self.assertLess(abs(frame_1["balance"]["water_residual_t"]), 1e-8)
+        self.assertTrue(0.18 <= eq_1["stockpile"]["level_fraction"] <= 0.23)
+        self.assertTrue(0.20 <= eq_1["feed_bin"]["level_fraction"] <= 0.25)
+        self.assertTrue(0.62 <= eq_1["product_silo"]["level_fraction"] <= 0.65)
+        self.assertTrue(0.15 <= eq_1["clinker_silo"]["level_fraction"] <= 0.18)
+        self.assertTrue(0.26 <= eq_1["SL-401"]["grades"]["A"] / 108 <= 0.29)
+        self.assertTrue(0.25 <= eq_1["SL-401"]["grades"]["B"] / 108 <= 0.30)

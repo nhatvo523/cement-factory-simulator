@@ -18,6 +18,8 @@ from asyncua import Server, ua
 NAMESPACE = "urn:cement-factory-sim:telemetry"
 CLONE_NAMESPACE = "urn:cement-factory-sim:telemetry:factory-02"
 STALE_AFTER_S = 10
+# Automatic lab profiles report every 600 simulation seconds; allow two minutes of grace.
+LAB_MAX_AGE_S = 600 + 120
 DEFAULTS = {ua.VariantType.Boolean: False, ua.VariantType.String: "", ua.VariantType.Double: 0.0}
 
 
@@ -77,13 +79,30 @@ async def build_nodes(server, topics, catalog, prefix=None, namespace_uri=NAMESP
     return equipment
 
 
-async def update_device(variables, payload, status=ua.StatusCodes.Good):
+async def update_device(variables, payload, status=ua.StatusCodes.Good, *, lab_cache=None):
     timestamp = datetime.fromtimestamp(payload["captured_ms"] / 1000, UTC)
     for tag_id, (channel, node, kind) in variables.items():
         value = payload.get(channel, {}).get(tag_id)
-        if channel == "lab" and value:
-            value = max(value, key=lambda report: report["reported_at_s"])["value"]
-        await write_sample(node, value, kind, timestamp, status)
+        source_time = timestamp
+        sample_status = status
+        if channel == "lab":
+
+
+            if value:
+                report = max(value, key=lambda item: item["reported_at_s"])
+                value = report["value"]
+
+                if "session_started_ms" in payload:
+                    source_time = datetime.fromtimestamp(
+                        payload["session_started_ms"] / 1000 + report["reported_at_s"], UTC)
+                if lab_cache is not None:
+                    if node not in lab_cache or source_time >= lab_cache[node][1]:
+                        lab_cache[node] = (value, source_time)
+            if lab_cache is not None and node in lab_cache:
+                value, source_time = lab_cache[node]
+            if value is not None and (timestamp - source_time).total_seconds() > LAB_MAX_AGE_S:
+                sample_status = ua.StatusCodes.BadNoData
+        await write_sample(node, value, kind, source_time, sample_status)
 
 
 def read_snapshot(explorer):
@@ -96,7 +115,7 @@ def read_snapshot(explorer):
         return None
 
 
-async def seed_values(equipment, explorer):
+async def seed_values(equipment, explorer, lab_cache=None):
     frame = await asyncio.to_thread(read_snapshot, explorer)
     if frame is None:
         return
@@ -106,7 +125,8 @@ async def seed_values(equipment, explorer):
         payload = {channel: {tag.removeprefix(device + "."): value for tag, value in frame.get(channel, {}).get(device, {}).items()}
                    for channel in ("measurements", "alarms", "lab")}
         payload["captured_ms"] = timestamp
-        await update_device(variables, payload, ua.StatusCodes.UncertainLastUsableValue)
+        payload.update(session=frame["session"], session_started_ms=frame["session_started_ms"], time_s=frame["time_s"])
+        await update_device(variables, payload, ua.StatusCodes.UncertainLastUsableValue, lab_cache=lab_cache)
 
 
 async def main():
@@ -145,6 +165,7 @@ async def main():
     )
 
     last_sample = {}
+    lab_cache = {}
     async with server:
         broker.connect_async(getenv("MQTT_HOST", "mosquitto"), 1883)
         broker.loop_start()
@@ -153,7 +174,7 @@ async def main():
         try:
             for explorer, devices in sources:
                 try:
-                    await seed_values(devices, explorer)
+                    await seed_values(devices, explorer, lab_cache)
                 except (OSError, ValueError, KeyError) as error:
                     logger.warning("Could not load the last Explorer snapshot from %s: %s", explorer, error)
             while True:
@@ -167,13 +188,13 @@ async def main():
                             payload = json.loads(raw)
                             marker = payload["captured_ms"]
                             if topic not in last_sample or marker > last_sample[topic][0]["captured_ms"]:
-                                await update_device(equipment[topic], payload)
+                                await update_device(equipment[topic], payload, lab_cache=lab_cache)
                                 last_sample[topic] = (payload, loop.time())
                         except (KeyError, ValueError, TypeError, AttributeError) as error:
                             logger.warning("Invalid MQTT telemetry on %s: %s", topic, error)
                 for topic, (payload, received) in last_sample.items():
                     if received is not None and loop.time() - received >= STALE_AFTER_S:
-                        await update_device(equipment[topic], payload, ua.StatusCodes.UncertainLastUsableValue)
+                        await update_device(equipment[topic], payload, ua.StatusCodes.UncertainLastUsableValue, lab_cache=lab_cache)
                         last_sample[topic] = (payload, None)
         finally:
             broker.disconnect()

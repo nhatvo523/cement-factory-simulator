@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P&amp;ID Symbol Gallery · Z01–L01</title>
+<style>
+  :root{color-scheme:dark;--bg:#11161c;--panel:#151d25;--edge:#344351;--text:#e7eef6;--muted:#b3c3d4;--flow:#efb972;--signal:#83baff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+  main{max-width:1200px;margin:auto;padding:26px clamp(16px,4vw,44px) 52px}
+  h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(25px,4vw,38px)}h2{margin:30px 0 12px;font-size:21px}
+  a{color:var(--signal)}p{margin:9px 0;color:var(--muted)}
+  nav{display:flex;gap:9px 20px;flex-wrap:wrap;margin-top:16px}
+  label{display:inline-flex;align-items:center;gap:8px;margin-top:12px}
+  article{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.48fr);gap:20px;padding:16px 0;border-top:1px solid var(--edge)}
+  .compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  figure{min-width:0}figcaption{margin-bottom:5px;color:var(--muted);font-size:13px}
+  .drawing{display:block;width:100%;height:134px;background:radial-gradient(#2b3947 1px,transparent 1px) 0 0/14px 14px,var(--panel);border:1px solid var(--edge);border-radius:5px}
+  .geometry{fill:none;stroke:#d7e4ef;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .reference-geometry{stroke-width:1.417}
+  .geometry text{fill:var(--text);stroke:none;text-anchor:middle;font:600 15px Consolas,monospace}
+  .no-reference{display:grid;align-content:center;text-align:center;padding:8px;font-size:12px}
+  .ports{fill:var(--flow);pointer-events:none}.ports[hidden]{display:none}
+  .port-list{font-size:13px}code{overflow-wrap:anywhere}
+  .basis{color:var(--flow);font-size:12px;font-weight:700}.reference{font-size:13px}
+  .table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{vertical-align:top;text-align:left;padding:9px;border-bottom:1px solid var(--edge)}
+  @media(max-width:720px){article{grid-template-columns:1fr;gap:10px}.drawing{height:112px}}
+</style>
+<main>
+  <header>
+    <h1>Symbol Gallery · Z01–L01</h1>
+    <p>Tài liệu tra cứu hình học cho các Line tiếp theo. Mỗi dòng đặt hình Explorer trước chuẩn hóa, hình từ nguồn tham chiếu và SVG đã duyệt cho Z01–L01 cạnh nhau.</p>
+    <nav aria-label="Mục lục">
+      <a href="#equipment">Thiết bị</a><a href="#instrumentation">Đo lường và kết nối</a>
+      <a href="#mapping">Mapping model</a><a href="#audit">Rà soát Explorer</a><a href="#sources">Căn cứ</a>
+    </nav>
+    <label><input type="checkbox" id="port-toggle"> Hiện điểm nối trên hình đề xuất</label>
+  </header>
+  <h2 id="equipment">Thiết bị</h2>
+  <div id="equipment-rows"></div>
+  <h2 id="instrumentation">Đo lường, truyền động và kết nối</h2>
+  <div id="instrumentation-rows"></div>
+  <h2 id="mapping">Mapping model → symbol</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Model</th><th>Equipment</th><th>SVG key đề xuất</th></tr></thead>
+      <tbody id="mapping-rows"></tbody>
+    </table>
+  </div>
+  <h2 id="audit">Rà soát hình Explorer trước chuẩn hóa</h2>
+  <p><code>pidShapes</code> giữ hình equipment. <code>linePidSheets</code> đặt model, tỷ lệ và điểm đầu/cuối của từng đường trong <code>routes</code>. <code>pidSheetSvg</code> dựng ký hiệu, connector và trip. <code>mountPidPoints</code> dựng vòng đo. <code>pidLegendDrawing</code> có hình mẫu riêng. Các vị trí nối dưới đây được đọc từ route trong từng sheet.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Key hiện tại</th><th>Equipment / chức năng</th><th>Hình học và các điểm nối đang dùng</th><th>Đánh giá</th></tr></thead>
+    <tbody>
+      <tr><td>crusher</td><td>CR-101</td><td>Thân vát có X, cấp trên, xả dưới, trục phải, đo ở nóc và sườn.</td><td>Nhận ra máy đập. Hình X chưa xác nhận loại rotor.</td></tr>
+      <tr><td>belt</td><td>BC-101</td><td>Khung bo hai đầu, hai puly, gờ cân và motor tích hợp. Dòng liệu qua hai đầu.</td><td>Nhận ra băng tải. Tách motor khỏi hình cơ sở để tái sử dụng.</td></tr>
+      <tr><td>pile</td><td>ST-101</td><td>Tam giác trên đường nền, nhập và xuất hai sườn, mức nối từ trên.</td><td>Diễn đạt tồn kho ngoài trời. Quy ước dự án.</td></tr>
+      <tr><td>reclaimer / bridgeReclaimer</td><td>RC-101, gồm hình legend</td><td>Dầm ngang, chân và vòng xích, nối liệu hai đầu thấp. Vị trí cầu nối từ trên.</td><td>Hình cơ sở cần phân biệt giàn cào, xích và ray.</td></tr>
+      <tr><td>bin</td><td>BN-101</td><td>Thân thẳng, đáy thu, cổ xả dưới. Cấp vào sườn và đọc mức trên sheet Line 1.</td><td>Giữ đặc trưng chứa và xả trọng lực. Port cấp trên là đề xuất routing khi tích hợp.</td></tr>
+      <tr><td>weighFeeder</td><td>WF-201</td><td>Phễu nhỏ trên đai/puly, gờ cân dưới, dòng liệu ngang.</td><td>Ký hiệu chức năng hiện tại. Cần đối chiếu thiết bị cân/cấp liệu trước khi chuẩn hóa.</td></tr>
+      <tr><td>rawMill</td><td>RM-201</td><td>Thân nghiền đứng, hai con lăn trên bàn, liệu vào/ra sườn, nhánh khí ở phần trên và hồi liệu vào đáy trên sheet.</td><td>Gợi đúng nhóm nghiền đứng. Port đang theo sơ đồ mô phỏng.</td></tr>
+      <tr><td>separator</td><td>SP-201</td><td>Thân chóp, rotor bên trong, liệu vào bên trái, bột mịn đi phải và dòng hồi đáy.</td><td>Phân biệt được hai nhánh sản phẩm. Hình khí động chưa đối chiếu với biến thể chuẩn.</td></tr>
+      <tr><td>fan / damper</td><td>FN-201, độ mở damper ở L02 P04</td><td>Quạt tròn có tam giác và port ngang. Damper hình hộp có cánh chéo và leader đo ở dưới.</td><td>Hình chức năng. Vị trí damper là quy ước hiện tại của bản vẽ.</td></tr>
+      <tr><td>motor / shaft</td><td>CR-101-M1, motor BC-101</td><td>Vòng tròn M, nét liền đi ngang từ CR-101; BC-101 tích hợp motor và nhánh nối puly.</td><td>Nhận ra truyền động. Cần mô tả port shaft riêng và xác nhận chữ loại motor.</td></tr>
+      <tr><td>point / dcs</td><td>Đo, hiển thị, switch trên các sheet đã vẽ</td><td>Vòng tròn hiện trường, vòng trong khung và gạch ngang cho hiển thị. Route kết thúc tại biên.</td><td>Hình học có căn cứ từ ví dụ ISA đời trước. Chức năng phần mềm Explorer cần ghi rõ.</td></tr>
+      <tr><td>connector / trip / trạng thái</td><td>Đầu sheet, phản hồi trip và chấm RUN</td><td>Ngũ giác, thoi I, chấm trạng thái. Connector có hai đầu tuyến, thoi nhận phản hồi, chấm không có port.</td><td>Quy ước dự án. Trip và trạng thái ngoài phạm vi làm mới; đường chấm diễn đạt phản hồi.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <details>
+    <summary>Hình equipment trong sơ đồ điều hướng Factory, Zone và Line</summary>
+    <p><code>machineTypes</code> và <code>machine()</code> chọn hình theo tiền tố Equipment ID, với ngoại lệ <code>SP-502</code>. Chúng là pictogram chức năng của Explorer. Điểm nối thuộc nút bố cục sơ đồ, các chi tiết đầu vào/ra trên icon chỉ giúp nhận diện thiết bị.</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Nhóm hình</th><th>Áp dụng</th><th>Đặc trưng đang dùng</th></tr></thead>
+      <tbody>
+        <tr><td>crusher, belt, stockpile, reclaimer</td><td>CR, BC, ST, RC</td><td>Buồng rotor, đai nghiêng, mặt đống và dầm cầu có bánh.</td></tr>
+        <tr><td>silo, feeder</td><td>BN/SL và WF/KF/FD</td><td>Vỏ chứa có đỉnh, đáy thu, cổ xả. Feeder có phễu trên đai.</td></tr>
+        <tr><td>vrm, mill, separator</td><td>RM, CM, SP phân ly</td><td>Buồng nghiền đứng với bàn ngang, thân nghiền ngang và thân phân ly có rotor.</td></tr>
+        <tr><td>fan, cyclone, calciner</td><td>FN/CF, PH, PC</td><td>Vỏ quạt xoắn, cụm cyclone hai thân và buồng tiền nung có dấu ngọn lửa.</td></tr>
+        <tr><td>kiln, cooler</td><td>KL, CL</td><td>Thân quay nghiêng trên gối đỡ và hộp làm nguội có mũi tên gió đi lên.</td></tr>
+        <tr><td>packer, loader, spout, scale</td><td>PK, LD, SP-502, WS</td><td>Đầu đóng bao, cơ cấu tải và xe, vòi rót thuôn, xe trên bàn cân.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+  <h2 id="sources">Căn cứ và giới hạn xác minh</h2>
+  <p>Phân loại <b>ADAPTED</b> dùng cho hình dựa trên tham chiếu có điều chỉnh. <b>PROJECT-SPECIFIC</b> dùng cho hình cơ khí giản lược hoặc quy ước Explorer. Chỉ gắn <b>STANDARD</b> sau khi kiểm tra điều, bảng, hình và phiên bản trực tiếp. Gallery chưa gắn nhãn STANDARD cho symbol nào.</p>
+  <p>Cột Reference Symbol cho ký hiệu ISO dùng hình vector chuyển từ bản vẽ lại BK-2020-04-PID-1 của Steven Baltakatei Sandoval. Các nét mảnh cạnh hình là vị trí nối ưu tiên trong PDF. Bản đề xuất giữ thân hình và khai báo điểm nối theo renderer. Các đường tròn Bézier được biểu diễn bằng SVG circle, tọa độ được tịnh tiến và làm tròn. Đường nét sáng phục vụ nền tối. Bộ PDF là bản vẽ lại độc lập theo ISO 10628-2:2012. Văn bản ISO chính thức có trang xuất bản riêng.
+    <a href="https://upload.wikimedia.org/wikipedia/commons/f/f4/ISO_10628-2_2012_Symbols.pdf">Bản vẽ lại 7 trang</a> ·
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+  </p>
+  <p>Đã kiểm tra trực quan cả bảy trang. Trang 1 chứa các hình kho và thiết bị chứa. Trang 4 phân biệt X8084 có dấu X, X8085 có hai nét đứng và các hình dành riêng cho từng cơ cấu đập. Trang 5 có 3821, C0082 và các hình vận chuyển để đối chiếu với RC-101. Các trang 2, 3, 6 và 7 không có hình toàn thiết bị thích hợp hơn cho năm thiết bị Z01–L01.</p>
+  <p>Phạm vi ANSI/ISA-5.1:2024 đã xác nhận từ ISA. Các glyph tham chiếu cho điểm đo dùng hình học vòng tròn hiện trường và vòng tròn có gạch ngang trong khung của ví dụ hình 7-11 trong sách ISA. Đây là hình chép lại bằng SVG, không phải ảnh cắt của bảng năm 2024. Mã chức năng dựa trên hình 7-9. DIN 28004-1 đã rút, dùng làm tài liệu lịch sử.
+    <a href="https://www.iso.org/standard/51841.html">ISO 10628-2:2012</a> ·
+    <a href="https://www.iso.org/standard/51840.html">ISO 10628-1:2014</a> ·
+    <a href="https://www.isa.org/standard/isa-5-1">ANSI/ISA-5.1:2024</a> ·
+    <a href="https://www.dinmedia.de/en/standard/din-28004-1/1384419">DIN 28004-1:1988-05</a>
+  </p>
+</main>
+<script src="PidSymbols.js"></script>
+<script>
+/* Frozen comparison from Explorer; proposals always come from PidSymbols.js. */
+const legacy = {
+  crusher: {"viewBox":[-92,-71,184,142],"svg":"<path d=\"M-82 -54H82L49 54H-49Z\"/><path d=\"M-49 -54V54M49 -54V54M-33 -36L33 36M33 -36L-33 36M0 -65V-54M0 54V65M65 0H75\" fill=\"none\"/>"},
+  belt: {"viewBox":[-185,-65,370,90],"svg":"<rect x=\"-175\" y=\"-11\" width=\"350\" height=\"22\" rx=\"11\"/><circle cx=\"-161\" r=\"7\"/><circle cx=\"159\" r=\"7\"/><path d=\"M-29 -11V-18H29V-11\" fill=\"none\"/><g><title>Motor đầu dẫn động băng tải</title><path d=\"M139 -41H159V-10\" fill=\"none\"/><circle cx=\"123\" cy=\"-41\" r=\"16\"/><text x=\"123\" y=\"-35\" class=\"pid-label\">M</text></g>"},
+  pile: {"viewBox":[-91,-45,182,90],"svg":"<path d=\"M-78 30L0 -35 78 30Z\"/><path d=\"M-82 34H82\" fill=\"none\"/>"},
+  bridgeReclaimer: {"viewBox":[-82,-49,164,90],"svg":"<path d=\"M-67 -26H67V-16H-67ZM-57 -16V16M57 -16V16M-67 16H67\"/><rect x=\"-45\" y=\"4\" width=\"90\" height=\"13\" rx=\"6.5\"/><path d=\"M-32 4L-24 13M-16 4L-8 13M0 4L8 13M16 4L24 13M32 4L40 13\" fill=\"none\"/>"},
+  bin: {"viewBox":[-73,-65,146,130],"svg":"<path d=\"M-62 -53H62V13L18 42V54H-18V42L-62 13Z\"/>"},
+  motor: {"viewBox":[-42,-42,84,84],"svg":"<circle r=\"32\"/><text y=\"6\" class=\"pid-label\">M</text>"},
+  field: {"viewBox":[-35,-35,70,70],"svg":"<circle r=\"26\"/>"},
+  display: {"viewBox":[-35,-35,70,70],"svg":"<rect x=\"-26\" y=\"-26\" width=\"52\" height=\"52\"/><circle r=\"26\"/><path d=\"M-26 0H26\"/>"},
+  connector: {"viewBox":[-82,-28,168,56],"svg":"<path d=\"M-75 -20H56L76 0 56 20H-75Z\"/>"},
+  shaft: {"viewBox":[-66,-26,132,52],"svg":"<path d=\"M-60 0H60\"/>"}
+};
+const sources = {
+  crusherIso: ['Bản vẽ lại, trang 4 · nhóm 11 · X8085', 'https://upload.wikimedia.org/wikipedia/commons/f/f4/ISO_10628-2_2012_Symbols.pdf#page=4'],
+  belt: ['Bản vẽ lại, trang 5 · nhóm 18 · 3821', 'https://upload.wikimedia.org/wikipedia/commons/f/f4/ISO_10628-2_2012_Symbols.pdf#page=5'],
+  storage: ['Bản vẽ lại, trang 1 · nhóm 1 · 2065, 2064, X2062', 'https://upload.wikimedia.org/wikipedia/commons/f/f4/ISO_10628-2_2012_Symbols.pdf#page=1'],
+  stockyard: ['SCHADE, Longitudinal Stockyards, trang 5', 'https://aumund.com/wp-content/uploads/2023/07/SCHADE-Performance-in-Stockyard-Technologies.pdf#page=5'],
+  reclaimer: ['BEUMER FAM, Bridge-Type Reclaimers', 'https://www.beumergroup.com/products-systems/stockyard-systems/bridge-type-reclaimers/'],
+  motor: ['Bản vẽ lại, trang 5 · nhóm 20 · C0082', 'https://upload.wikimedia.org/wikipedia/commons/f/f4/ISO_10628-2_2012_Symbols.pdf#page=5'],
+  shaft: ['WEG, bản vẽ kích thước motor, hình chiếu trục', 'https://static.weg.net/medias/documents/h37/h7d/ZCW_10003466506_en.pdf#page=1'],
+  isa: ['ISA, Control Loop Foundation, hình 7-9 và 7-11', 'https://www.isa.org/getmedia/e122051e-8c8c-48be-97ef-5d344c585771/Chapter7_Control#page=17'],
+  connector: ['ISO 10628-1:2014, phạm vi trình bày sơ đồ', 'https://www.iso.org/standard/51840.html']
+};
+const equipment = [
+  ['Rotor crusher','rotorCrusher','crusher','CR-101','rotor_crusher_v1','ADAPTED',['crusherIso'],'X8085 gồm thân vát và hai nét đứng. Dùng ký hiệu máy đập chung vì model chưa xác nhận cơ cấu búa, va đập hay hàm. Cấp và xả nối trực tiếp vào thân.',null,null,null,'X8085'],
+  ['Băng tải đai','beltConveyor','belt','BC-101','belt_conveyor_v1','ADAPTED',['belt'],'3821 giữ tỷ lệ đường kính puly và khoảng cách tâm, cùng hai tiếp tuyến. Tuyến liệu, motor và đường đo là các phần riêng của sơ đồ.',null,null,null,'3821'],
+  ['Đống liệu','stockpile','pile','ST-101','stockpile_v1','ADAPTED',['storage'],'2065 giữ đường nền, đỉnh và các đoạn nét đứt trên mái. Bổ sung tọa độ neo liệu và đo mức.',null,null,null,'2065'],
+  ['Máy thu hồi cầu cào','bridgeScraper','bridgeReclaimer','RC-101','reclaimer_v1','PROJECT-SPECIFIC',['reclaimer','stockyard'],'Không tìm thấy máy thu hồi cầu cào trong bảy trang. X8062 mô tả băng xích kín, không biểu thị cầu chạy và giàn cào. Hình đề xuất giữ dầm giàn, bánh chạy, giàn cào và xích có lưỡi.'],
+  ['Phễu trung gian','bufferBin','bin','BN-101','feed_bin_v1','ADAPTED',['storage'],'Chọn 2064: bunker đáy côn, miệng trên không có nét đóng. X2062 là bồn kín đáy côn; model BN-101 mô phỏng chứa và xả liệu, chưa xác nhận mái kín. Nối thẳng vào cửa cấp và đỉnh đáy côn.',null,null,null,'2064']
+];
+const instruments = [
+  ['Motor điện','electricMotor','motor','CR-101.main_motor; BC-101.belt_drive','','ADAPTED',['motor','shaft'],'C0082 giữ vòng tròn M. Các dấu vị trí nối nguồn chuyển thành port trục và neo chỉ thị theo mô hình.',null,null,null,'C0082'],
+  ['Trục truyền động','mechanicalDrive','shaft','CR-101; BC-101','','PROJECT-SPECIFIC',['shaft'],'Giữ nét liền mảnh theo quy ước cơ khí. Hai đầu có tọa độ để nối đúng trục.'],
+  ['Dòng điện · II / IT','explorerIndicator','display','CR-101.main_motor; BC-101.belt_drive','','ADAPTED',['isa'],'II cho chỉ thị. Dùng hình trường IT khi thực sự có chức năng truyền; dòng BC-101 là giá trị ước tính.', 'II','1015'],
+  ['Tốc độ · ST / SI','fieldInstrument','field','CR-101.rotor; BC-101.belt; RC-101.scraper_chain','','ADAPTED',['isa'],'Vòng trường khi có chức năng truyền. SI dùng khung hiển thị cho tốc độ suy ra từ mô hình.', 'ST','1012'],
+  ['Nhiệt độ · TT / TI','fieldInstrument','field','CR-101.drive_end_bearing','','ADAPTED',['isa'],'TT cho điểm truyền nhiệt độ gối đỡ. TI dùng cùng khung chỉ thị nếu chỉ trình bày giá trị.', 'TT','1013A'],
+  ['Độ rung · VT','fieldInstrument','field','CR-101.vibration_sensor','','ADAPTED',['isa'],'Dùng vòng trường cho tín hiệu rung từ đầu đo đã mô hình hóa.', 'VT','1011'],
+  ['Lưu lượng · FI','explorerIndicator','display','BC-101.belt_scale; RC-101.reclaim_belt_scale','','ADAPTED',['isa'],'FI cho hiển thị t/h. WIT là alias của sơ đồ cũ. Nguồn RC-101 là outlet solver.', 'FI','1062','WIT'],
+  ['Mức liệu · LI / LT','explorerIndicator','display','ST-101.level_sensor; BN-101.level_sensor','','ADAPTED',['isa'],'LI hiển thị %. LT dùng hình trường khi tài liệu cần mô tả chức năng truyền của sensor.', 'LI','1051'],
+  ['Vị trí · ZI / ZT','explorerIndicator','display','RC-101.bridge_travel; RC-101.harrow_encoder','','ADAPTED',['isa'],'ZI dùng cho vị trí solver. Dạng ZT dùng vòng trường khi nguồn xác nhận transmitter, ví dụ encoder giàn cào nếu vẽ chi tiết.', 'ZI','1064'],
+  ['Công tắc vị trí · ZS','fieldInstrument','absent','BC-101.misalignment_switch','','ADAPTED',['isa'],'Vòng trường cho công tắc lệch băng có condition trong catalog. Sheet hiện tại thể hiện điều kiện qua trạng thái thiết bị.', 'ZS','1023'],
+  ['Đầu nối sang Line','offPage','connector','BN-101 → WF-201','','PROJECT-SPECIFIC',['connector'],'Thêm khuyết ở đầu vào để phân biệt đầu nhận và đầu chỉ hướng khi xem ký hiệu độc lập.', 'WF-201']
+];
+
+const isaReference = {
+  fieldInstrument: {viewBox:[-35,-35,70,70], svg:'<circle r="26"/>'},
+  explorerIndicator: {viewBox:[-35,-35,70,70], svg:'<rect x="-26" y="-26" width="52" height="52"/><circle r="26"/><path d="M-26 0H26"/>'}
+};
+
+function drawing(shape, code, loop, kind) {
+  const showPorts = kind === 'proposed';
+  const boxed = shape === pidSymbolLibrary.explorerIndicator || shape === legacy.display;
+  const lines = code ? '<text y="'+(loop ? -8 : 5)+'">'+code+'</text>' : '';
+  const number = loop ? '<text y="'+(boxed ? 17 : 15)+'">'+loop+'</text>' : '';
+  const ports = showPorts ? '<g class="ports" hidden>'+Object.entries(shape.ports).map(([name,[x,y]])=>
+    '<circle cx="'+x+'" cy="'+y+'" r="3.5"><title>'+name+'</title></circle>').join('')+'</g>' : '';
+  return '<svg class="drawing" viewBox="'+shape.viewBox.join(' ')+'" role="img" aria-label="'+kind+' symbol">'+
+    '<g class="geometry'+(kind==='reference'?' reference-geometry':'')+'">'+shape.svg+lines+number+'</g>'+ports+'</svg>';
+}
+
+function renderRow([name,key,old,assets,model,basis,refs,reason,code,loop,oldCode,referenceCode]) {
+  const shape = pidSymbolLibrary[key];
+  const current = legacy[old];
+  const links = refs.map(ref=>'<a href="'+sources[ref][1]+'">'+sources[ref][0]+'</a>').join(' · ');
+  const ports = Object.entries(shape.ports).map(([label,xy])=>label+' ('+xy.join(', ')+')').join(' · ');
+  const reference = referenceCode ? pidIsoReferences[referenceCode] : isaReference[key];
+  const previous = current ? drawing(current,oldCode || code,loop,'current') :
+    '<p class="drawing no-reference">Sheet Line 1 chưa đặt vòng riêng.</p>';
+  const referenceDrawing = reference ? drawing(reference,null,null,'reference') :
+    '<p class="drawing no-reference">Chưa có ký hiệu tương đương trong nguồn.</p>';
+  return '<article id="'+key+(code ? '-'+code : '')+'"><div><h3>'+name+'</h3><p><code>'+assets+
+    '</code></p><div class="compare"><figure><figcaption>Trước chuẩn hóa</figcaption>'+previous+
+    '</figure><figure><figcaption>Reference Symbol</figcaption>'+referenceDrawing+
+    '</figure><figure><figcaption>Đã duyệt</figcaption>'+drawing(shape,code,loop,'proposed')+'</figure></div></div>'+
+    '<div><span class="basis">'+basis+'</span><p>'+reason+'</p><p class="port-list">'+ports+
+    (shape.label?' · ID ('+shape.label.join(', ')+')':'')+'</p><p class="reference">'+links+'</p></div></article>';
+}
+
+document.querySelector('#equipment-rows').innerHTML = equipment.map(renderRow).join('');
+document.querySelector('#instrumentation-rows').innerHTML = instruments.map(renderRow).join('');
+document.querySelector('#mapping-rows').innerHTML = equipment.map(([,key,,asset,model])=>
+  '<tr><td><code>'+model+'</code></td><td>'+asset+'</td><td><a href="#'+key+'"><code>'+key+'</code></a></td></tr>').join('');
+document.querySelector('#port-toggle').addEventListener('change', event=>{
+  document.querySelectorAll('.ports').forEach(group=>group.toggleAttribute('hidden', !event.target.checked));
+});
+</script>
+</html>
