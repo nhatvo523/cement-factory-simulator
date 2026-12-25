@@ -3,6 +3,7 @@
 [Tài liệu và báo cáo kỹ thuật](docs/README.md).
 
 - `UI/Explorer.html` mở trực tiếp trong trình duyệt để tra cứu sơ đồ và đặc tả.
+- `UI/DigitalTwin3D.html` giao diện 3D Digital Twin của dây chuyền mô phỏng.
 - `src/factory_sim/` chứa backend Python và các model dùng chung.
 - `configs/model_types/` đăng ký model, cổng, đơn vị và phạm vi tham số.
 - `configs/plants/` khai báo thiết bị cụ thể, kết nối và tồn kho ban đầu.
@@ -118,6 +119,52 @@ docker compose down
 
 Phiên live nằm trong RAM và mất khi dừng container. `docker compose down` gỡ container, còn các JSON xuất tại `/app/runs` nằm trong volume `cement-factory-runs`. Dùng `docker compose up -d` để mở lại demo.
 
+### Tổng hợp các service trong `compose.yaml`
+
+Mọi cổng host mặc định chỉ mở trên loopback `127.0.0.1` (có thể đổi qua biến môi trường tương ứng):
+
+| Service | Profile | Cổng host mặc định (Biến đổi cổng) | Nguồn / Chức năng |
+| --- | --- | --- | --- |
+| `demo` | *(mặc định)* | `8000` (`DEMO_PORT`) | Explorer + backend nhà máy 01 (`bulk_material_line.json`) |
+| `cement-factory-demo-02` | `demo-02` | `8001` | Explorer + backend bản sao `bulk_material_line_x120.json` |
+| `digital-twin-3d` | `digital-twin-3d` | `8002` (`DIGITAL_TWIN_3D_PORT`) | Giao diện 3D (`UI/DigitalTwin3D.html`) dùng chung volume `cement-factory-runs` |
+| `test` | `test` | — (`network_mode: none`) | Chạy bộ test tự động offline |
+| `mosquitto` | `telemetry` | `1883` (`MQTT_PORT`) | MQTT broker cho nhà máy 01 và 02 |
+| `tdengine` | `telemetry` | `6060` (`TDENGINE_UI_PORT`) | Cơ sở dữ liệu chuỗi thời gian TDengine + taosExplorer UI |
+| `telemetry` | `telemetry` | — | Bridge đồng bộ live Explorer → MQTT + TDengine |
+| `opcua` | `telemetry` | `4840` (`OPCUA_PORT`) | OPC UA server (`urn:cement-factory-sim:telemetry` & `factory-02`) |
+| `grafana` | `telemetry` | `3000` (`GRAFANA_PORT`) | Dashboard Grafana (`admin` / `GRAFANA_ADMIN_PASSWORD:-admin`) |
+| `s7comm` | `s7comm` | `1102` (`S7COMM_PORT`) | Gateway Siemens S7comm nối `demo` (tùy chọn `S7COMM_SESSION`) |
+| `s7comm-demo-02` | `s7comm-demo-02` | `1103` (`S7COMM_DEMO02_PORT`) | Gateway S7comm nối `cement-factory-demo-02`, mapping `/app/s7comm_zone2.json` (`S7COMM_DEMO02_SESSION`) |
+| `modbus-tcp` | `modbus` | `1502` (`MODBUS_TCP_PORT`) | Gateway Modbus TCP nối `demo` (`MODBUS_TCP_SESSION`) |
+| `modbus-tcp-demo-02` | `modbus-demo-02` | `1503` (`MODBUS_TCP_DEMO02_PORT`) | Gateway Modbus TCP nối `cement-factory-demo-02`, mapping `configs/operating_profiles/modbus_demo02_zone3_line1.json` (`MODBUS_TCP_DEMO02_SESSION`) |
+| `mc-zone2` | `mc-zone2` | `1504` → `5000` (`MC_ZONE2_PORT`) | Gateway Mitsubishi MC Protocol cho Zone 2 của `demo-02`, mapping `/app/mc_zone2.json` (`MC_ZONE2_SESSION`) |
+| `slmp-zone4` | `slmp-zone4` | `1505` → `5000` (`SLMP_ZONE4_PORT`) | Gateway Mitsubishi SLMP cho Zone 4 của `demo-02`, mapping `/app/slmp_zone4.json` (`SLMP_ZONE4_SESSION`) |
+
+### Chạy Digital Twin 3D
+
+```powershell
+docker volume create cement-factory-runs
+docker compose --profile digital-twin-3d up -d --build digital-twin-3d
+```
+
+Mở [DigitalTwin3D](http://127.0.0.1:8002/). Để đổi cổng host, đặt `DIGITAL_TWIN_3D_PORT` trước lệnh `up`.
+
+### Các container giao thức PLC (S7comm, Modbus TCP, MC Protocol, SLMP)
+
+Các gateway PLC chạy theo từng profile riêng và tự chờ service nguồn (`demo` hoặc `cement-factory-demo-02`) ở trạng thái `healthy`:
+
+```powershell
+# Nhà máy 01 (nguồn: demo)
+docker compose --profile s7comm up -d --build s7comm
+docker compose --profile modbus up -d --build modbus-tcp
+
+# Bản sao nhà máy 02 (nguồn: cement-factory-demo-02)
+docker compose --profile demo-02 --profile s7comm-demo-02 --profile modbus-demo-02 --profile mc-zone2 --profile slmp-zone4 up -d --build
+```
+
+Có thể chỉ định phiên live cụ thể bằng các biến `S7COMM_SESSION`, `S7COMM_DEMO02_SESSION`, `MODBUS_TCP_SESSION`, `MODBUS_TCP_DEMO02_SESSION`, `MC_ZONE2_SESSION`, `SLMP_ZONE4_SESSION` (mặc định để trống để bám phiên đang chạy).
+
 ## Hiện trạng mô phỏng
 
 - **4 zone, 7 dây chuyền, 33 cụm thiết bị, 68 kịch bản và 448 tag.**
@@ -201,7 +248,24 @@ $env:CEMENT_FACTORY_LAN_IP = Read-Host 'IPv4 LAN của máy chạy Docker'
 docker compose -f compose.yaml -f compose.lan.yaml --profile telemetry --profile demo-02 up -d cement-factory-demo-02 opcua
 ```
 
-Cho phép TCP inbound trên card mạng LAN từ subnet nội bộ qua các cổng 8000, 8001, 1883 và 4840. Từ máy đọc dữ liệu, thay `127.0.0.1` bằng IP LAN trong địa chỉ Explorer, MQTT và OPC UA. Dùng lại các topic MQTT và namespace OPC UA của từng nhà máy.
+`compose.lan.yaml` mở bind LAN cho các service: `demo` (`8000`), `cement-factory-demo-02` (`8001`), `mosquitto` (`1883`), `opcua` (`4840`), `s7comm` (`1102`), `s7comm-demo-02` (`1103`), `modbus-tcp` (`1502`), `modbus-tcp-demo-02` (`1503`), `mc-zone2` (`1504`) và `slmp-zone4` (`1505`). Cho phép TCP inbound trên card mạng LAN từ subnet nội bộ qua đúng các cổng bạn bật. Từ máy đọc dữ liệu, thay `127.0.0.1` bằng IP LAN trong địa chỉ Explorer, MQTT, OPC UA và PLC gateway. Lưu ý `digital-twin-3d` mặc định chỉ bind loopback `127.0.0.1:8002`.
+
+## Stack triển khai Factorix (`compose.factorix-01.yaml` & `compose.factorix-02.yaml`)
+
+Hai file Compose riêng dùng cho kịch bản demo Factorix gọn nhẹ (chạy sidecar dùng chung namespace mạng của `factory-01` / `factory-02`, lưu `/app/runs` bằng `tmpfs` 32 MiB và đặt `MQTT_PUBLISH_ONLY=1` không ghi TDengine). Trước khi chạy lần đầu, tạo external network dùng chung:
+
+```powershell
+docker network create factorix-demo-lan
+```
+
+- **Nhà máy 01 (`compose.factorix-01.yaml`):** plant `configs/plants/bulk_material_line.json`, mở HTTP trên `127.0.0.1:8085`, kèm sidecar `mosquitto`, `telemetry` (`FactorixCement/HCM/CementFactory01`), `opcua` (`opc.tcp://factory-01:4840/telemetry/`), `s7comm` (`/app/s7comm_zone1.json`) và `modbus-tcp` (`configs/operating_profiles/s7comm_zone1.json`).
+  ```powershell
+  docker compose -f compose.factorix-01.yaml up -d --build
+  ```
+- **Nhà máy 02 (`compose.factorix-02.yaml`):** plant `configs/plants/bulk_material_line_x120.json`, mở HTTP trên `127.0.0.1:8086`, kèm sidecar `mosquitto`, `telemetry` (`FactorixCement/HCM/CementFactory02`), `opcua` (`opc.tcp://factory-02:4840/telemetry/`), `s7comm` (`/app/s7comm_zone2.json`), `modbus-tcp` (`configs/operating_profiles/modbus_demo02_zone3_line1.json`), `mc-zone2` (`5000`) và `slmp-zone4` (`5001`).
+  ```powershell
+  docker compose -f compose.factorix-02.yaml up -d --build
+  ```
 
 ## Đọc telemetry qua OPC UA
 
